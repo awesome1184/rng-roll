@@ -877,61 +877,137 @@ export class RollSoundEngine {
     this.playNoteBlock(1318.51, 0.18, 0.32, 'sine', 1760.0, false, 0.075, 0.12);
   }
 
+  /**
+   * Short, filtered noise-and-resonance impact inspired by the punchy game-audio
+   * texture in the reference clip. The noise buffer is generated locally; no
+   * external audio is fetched or copied into the game.
+   */
+  private rollNoiseBuffer: AudioBuffer | null = null;
+
+  private playMechanicalRollTick(
+    startOffsetSec: number,
+    progress: number,
+    step: number
+  ): void {
+    if (!Number.isFinite(startOffsetSec) || startOffsetSec < 0 || this.muted) return;
+
+    const ctx = this.ensureContext();
+    if (!ctx || !this.dryBus) return;
+
+    if (!this.rollNoiseBuffer) {
+      const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * 0.055));
+      const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+      const samples = buffer.getChannelData(0);
+      let seed = 0x51f15e + step;
+      for (let i = 0; i < sampleCount; i++) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        samples[i] = ((seed / 0xffffffff) * 2 - 1) * (1 - i / sampleCount);
+      }
+      this.rollNoiseBuffer = buffer;
+    }
+
+    const at = ctx.currentTime + startOffsetSec;
+    const p = Math.max(0, Math.min(1, progress));
+    const pan = Math.sin(step * 0.72) * 0.22;
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = this.rollNoiseBuffer;
+    const bandpass = ctx.createBiquadFilter();
+    bandpass.type = 'bandpass';
+    bandpass.Q.value = 1.1;
+    bandpass.frequency.setValueAtTime(1050 + p * 550, at);
+
+    const noiseGain = ctx.createGain();
+    const noisePeak = 0.115 + p * 0.045;
+    noiseGain.gain.setValueAtTime(0.0001, at);
+    noiseGain.gain.linearRampToValueAtTime(noisePeak, at + 0.002);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.045);
+
+    const noisePanner = this.createOptionalPanner(ctx, pan, at);
+    noise.connect(bandpass);
+    bandpass.connect(noiseGain);
+    if (noisePanner) {
+      noiseGain.connect(noisePanner);
+      noisePanner.connect(this.dryBus);
+    } else {
+      noiseGain.connect(this.dryBus);
+    }
+    this.registerVoiceCleanup(noise, [noise, bandpass, noiseGain, noisePanner]);
+    noise.start(at);
+    noise.stop(at + 0.058);
+
+    // A compact, slightly falling resonant body gives each tick some weight.
+    const body = ctx.createOscillator();
+    const bodyFilter = ctx.createBiquadFilter();
+    const bodyGain = ctx.createGain();
+    const bodyPanner = this.createOptionalPanner(ctx, pan * 0.7, at);
+    const pitches = [196.0, 220.0, 246.94, 293.66, 261.63, 220.0, 174.61, 261.63];
+    const pitch = pitches[step % pitches.length] * (1 + p * 0.06);
+
+    body.type = 'triangle';
+    body.frequency.setValueAtTime(pitch, at);
+    body.frequency.exponentialRampToValueAtTime(Math.max(90, pitch * 0.76), at + 0.052);
+    bodyFilter.type = 'lowpass';
+    bodyFilter.frequency.setValueAtTime(1450 + p * 350, at);
+    bodyFilter.Q.value = 0.75;
+    bodyGain.gain.setValueAtTime(0.0001, at);
+    bodyGain.gain.linearRampToValueAtTime(0.105 + p * 0.035, at + 0.003);
+    bodyGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
+
+    body.connect(bodyFilter);
+    bodyFilter.connect(bodyGain);
+    if (bodyPanner) {
+      bodyGain.connect(bodyPanner);
+      bodyPanner.connect(this.dryBus);
+    } else {
+      bodyGain.connect(this.dryBus);
+    }
+    this.registerVoiceCleanup(body, [body, bodyFilter, bodyGain, bodyPanner]);
+    body.start(at);
+    body.stop(at + 0.105);
+  }
+
   public startRollSequence(totalDurationMs = 12000): void {
     this.stop();
     if (!Number.isFinite(totalDurationMs) || totalDurationMs <= 0) return;
     const ctx = this.ensureContext();
-    if (!ctx || !this.dryBus || !this.wetBus || this.muted) return;
+    if (!ctx || !this.dryBus || this.muted) return;
 
     const totalSec = totalDurationMs / 1000;
-
-    // Stage 1 (0% -> 16%): Ascending crystalline plucks (880 -> 1760 Hz)
-    const stage1Freqs = [880, 1040, 1240, 1400, 1580, 1760];
-    const stage1End = totalSec * 0.16;
-    const stage1Step = stage1End / stage1Freqs.length;
-
-    stage1Freqs.forEach((freq, idx) => {
-      const pan =
-        stage1Freqs.length > 1 ? -0.28 + (idx / (stage1Freqs.length - 1)) * 0.56 : 0;
-      this.playNoteBlock(freq, 0.19, 0.44, 'sine', freq * 1.5, true, idx * stage1Step, pan);
-    });
-
-    // Stage 2 (16% -> 52%): Rhythmic Hypixel note-block arpeggio (320, 480, 550, 660 Hz)
-    const stage2Start = stage1End;
-    const stage2End = totalSec * 0.52;
-    const arpPattern = [320, 480, 550, 660, 480, 320, 550, 660];
-    const tickIntervalSec = 0.14;
+    const tonalPattern = [293.66, 392.0, 440.0, 523.25, 440.0, 349.23, 392.0, 493.88];
+    let offset = 0;
     let step = 0;
-    for (let offset = stage2Start; offset < stage2End; offset += tickIntervalSec) {
-      const freq = arpPattern[step % arpPattern.length];
-      const harmonic = freq === 480 ? 660 : freq === 550 ? 320 : freq * 1.5;
-      const pan = (step % 2 === 0 ? -1 : 1) * 0.22;
-      this.playNoteBlock(freq, 0.16, 0.52, 'triangle', harmonic, true, offset, pan);
+
+    // Keep the pulse regular and smooth: it tightens gradually without the
+    // timing gaps/stutters present in the recorded gameplay footage.
+    while (offset < totalSec) {
+      const progress = Math.min(1, offset / totalSec);
+      this.playMechanicalRollTick(offset, progress, step);
+
+      // Add a restrained mid-range game-like tone under every third impact.
+      if (step % 3 === 1) {
+        const note = tonalPattern[Math.floor(step / 3) % tonalPattern.length];
+        const pan = Math.sin(step * 0.55) * 0.16;
+        this.playNoteBlock(
+          note,
+          0.135 + progress * 0.025,
+          0.17 + progress * 0.035,
+          'triangle',
+          undefined,
+          false,
+          offset,
+          pan
+        );
+      }
+
+      // A quiet low thud every few beats keeps the sound grounded.
+      if (step % 6 === 0) {
+        this.playNoteBlock(110, 0.11, 0.085 + progress * 0.025, 'sine', undefined, false, offset, 0);
+      }
+
+      offset += 0.155 - progress * 0.065;
       step++;
     }
-
-    // Stage 3 (52% -> 99%): Bright A4-E5 fifths shimmer with warm harmonic sustain & gentle velocity build
-    const stage3Start = stage2End;
-    const stage3End = totalSec * 0.99;
-    const stage3Span = Math.max(0.001, stage3End - stage3Start);
-    const shimmerPattern = [660, 440, 660, 440, 550, 660, 440, 660];
-    const shimmerIntervalSec = 0.122;
-    let sStep = 0;
-    for (let offset = stage3Start; offset < stage3End; offset += shimmerIntervalSec) {
-      const progress = Math.min(1, Math.max(0, (offset - stage3Start) / stage3Span));
-      const freq = shimmerPattern[sStep % shimmerPattern.length];
-      const harmonic = freq === 440 ? 660 : freq === 550 ? 825 : 550;
-      const durationSec = 0.19 + progress * 0.04;
-      const velocity = 0.44 + progress * 0.18;
-      const pan = Math.sin(sStep * 0.9) * 0.34;
-      this.playNoteBlock(freq, durationSec, velocity, 'triangle', harmonic, true, offset, pan);
-      sStep++;
-    }
-
-    // Stage 3 tension swell (52% -> 99%): Rising sub-bass tension swell
-    const swellStart = stage3Start;
-    const swellDuration = stage3End - stage3Start;
-    this.scheduleSubBassSwell(swellStart, swellDuration);
   }
 
   public playBadgeChime(index: number): void {
