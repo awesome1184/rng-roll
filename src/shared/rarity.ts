@@ -1,8 +1,9 @@
 import { RarityTierId, RarityTierInfo } from './types';
 
 /**
- * 7-tier Rarity System calibrated strictly on empirical EP percentiles across [0, 999_999_999]
- * via scripts/calibrate.mjs (N = 200,000 deterministic SplitMix64 draws).
+ * Seven rarity tiers. Thresholds are recalibrated with scripts/calibrate.ts, which samples
+ * the real evaluateRoll() implementation using uniform deterministic inputs. This preserves
+ * the live rule that every matching badge contributes its full EP independently.
  */
 export const RARITY_TIERS: readonly RarityTierInfo[] = [
   {
