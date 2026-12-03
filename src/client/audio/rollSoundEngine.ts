@@ -139,6 +139,7 @@ export class RollSoundEngine {
       this.masterGain = null;
       this.dryBus = null;
       this.wetBus = null;
+      this.rollNoiseBuffer = null;
     }
 
     if (!this.ctx) {
