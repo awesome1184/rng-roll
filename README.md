@@ -1,31 +1,71 @@
-# RNG Roll — Reddit Game of the Day Hackathon
+# RNG Roll — Reddit Game of the Day
 
-**One number. A billion possibilities.**  
-RNG Roll is a daily mathematical discovery game built natively for Reddit using **Devvit Web (v0.15)** and **Interactive Posts**. Every day at `00:00 UTC`, players roll a cryptographically uniform integer from `0` to `999,999,999`, uncover mathematical and digit-pattern badges, earn Entropy Points (EP), and compete on the daily community leaderboard.
+**One number. A billion possibilities.**
 
-## What Makes RNG Roll Distinct from RNGdle
-- **1,000x Larger Number Space (`0–999,999,999`)**: Moves from `10^6` to `10^9` (`1,000,000,000` uniform outcomes), unlocking 9-digit pangrams, 9-digit palindromic primes, large-scale factorizations, and base-2 / base-16 patterns.
-- **Information-Theoretic EP Economy**: Replaces linear `100 / P` scoring (which explodes at `10^-9`) with `EP(b) = round(5 + 3.0 * (-log2(p_b))^2.4)` and explicit **Badge-Family Stacking** so overlapping properties display as *Additional Discoveries* (`+0 EP`) without inflating scores.
-- **Empirically Calibrated 7-Tier Rarity**: `Trash → Common → Uncommon → Rare → Epic → Anomaly → Mythic` thresholds are calibrated via `scripts/calibrate.mjs` against the actual EP distribution over `[0, 999,999,999]`, strictly independent of integer magnitude.
-- **Native Reddit Integration**: Atomic Redis daily roll enforcement, 4-tab Daily Leaderboards, Community Overview with a Collective Daily Category Goal, one-click Reddit comment sharing, and optional achievement user flair.
-- **Synthesized Web Audio Engine**: Custom zero-dependency 3-stage Web Audio API synthesizer (ascending crystalline plucks, rhythmic note-block arpeggio, and fifths shimmer) synchronized to the ~16s roll choreography with mute & skip controls.
+![RNG Roll interactive post preview](assets/rng-roll-post-preview.png)
+
+RNG Roll is a daily mathematical discovery game built natively for Reddit with Devvit Web 0.15.6 and interactive posts. Every day at **00:00 UTC**, each player gets one ranked roll: a cryptographically uniform integer from **0 to 999,999,999**. The game analyzes the number, reveals every matching mathematical or digit-pattern badge, awards Entropy Points (EP), and updates the community leaderboard.
+
+## The rules that matter
+
+- **One official roll per Reddit account per UTC day.** Practice Mode is unlimited and never affects ranked state.
+- **Full independent badge awards.** Every matching badge awards its full EP value. Overlapping properties are separate discoveries; there is no family cap, superseding badge, or zero-point overlap rule.
+- **One scoring implementation.** Badge values use the formula in `src/shared/epFormula.ts`:
+  `EP = round(4 + 0.9 × bits^1.5 + 0.000035 × bits^7.5)`, where `bits = -log2(matchCount / 1,000,000,000)`.
+- **Rarity is based on total EP**, never on integer magnitude. The calibration script samples the actual `evaluateRoll()` implementation, including every full-value badge award.
+- **Reddit-native posts include a game preview.** The custom post uses a Reddit-hosted share image and a Markdown image in its text fallback, so the game remains recognizable in clients that cannot render the interactive post.
+
+## Game features
+
+- A large catalog of mathematical, number-theory, sequence, and digit-pattern badges.
+- Seven rarity tiers: Trash, Common, Uncommon, Rare, Epic, Anomaly, and Mythic.
+- Daily EP, rarest-badge, badge-count, and new-discovery leaderboards.
+- Player collection, statistics, streaks, and recent roll history.
+- Community overview with daily rarity distribution, popular discoveries, and a collective category goal.
+- A synthesized Web Audio roll sequence with mute and skip controls.
+- Practice Mode for unlimited unranked experimentation.
+- Reddit comment sharing and optional achievement flair.
 
 ## Architecture
-- `src/shared/`: Deterministic Miller-Rabin primality (`[2, 7, 61]` exact for `< 4.75e9`), wheel factorization, 49-badge catalog with exact combinatorial/sieve probabilities, family stacking, and rarity classifier.
-- `src/server/`: Devvit Web Express server (`@devvit/web/server`), `crypto.randomInt(0, 1_000_000_000)` CSPRNG, atomic `SET ... NX` + `WATCH/MULTI/EXEC` Redis daily lock, leaderboards, and Reddit API routes.
-- `src/client/`: Mobile-first dark-mode React UI with `tabular-nums` typography, custom geometric SVG badge icons, Web Audio synthesizer, Practice Mode, Collection, Stats, and Community views.
 
-## Commands
+- `src/shared/`: deterministic number analysis, primality and factorization helpers, badge definitions, the authoritative EP formula, and rarity classification.
+- `src/server/`: Devvit Web Express server, `crypto.randomInt(0, 1_000_000_000)` generation, Redis daily-roll locks, atomic roll/state/leaderboard persistence, and Reddit post creation.
+- `src/client/`: mobile-first React game UI, badge collection, stats, community views, animation, and Web Audio.
+- `assets/rng-roll-post-preview.png`: preview image uploaded to Reddit when the first daily post is created.
+- `scripts/calibrate.ts`: deterministic sampling through the actual `evaluateRoll()` implementation. It does not maintain a separate approximation of badge scoring.
+
+## Development
+
 ```bash
 npm install
-npm run calibrate   # Re-run empirical EP percentile calibration
-npm run test        # Run Vitest unit & math verification suite
-npm run build       # Build client (dist/client) & CJS server (dist/server/index.cjs)
-npm run dev         # Playtest on your Reddit test subreddit via Devvit CLI
+npm run typecheck
+npm run test
+npm run build
+npm run calibrate
 ```
 
-## Judge Instructions
-1. Open the pinned **RNG Roll** Interactive Post in the test subreddit.
-2. Press **Roll Daily Number** to experience the animated roll, Web Audio sequence, staggered badge reveals, and rarity classification.
-3. Toggle **Practice Mode** (top-right) to test unlimited unranked rolls without affecting your daily lock or streak.
-4. Explore **Collection**, **Stats**, and **Community** tabs, and test **Share to Reddit** to post your verified roll summary.
+Use a larger sample when updating rarity thresholds:
+
+```bash
+CALIBRATION_SAMPLES=50000 npm run calibrate -- --write
+```
+
+Calibration prints proposed percentile boundaries by default. Add `--write` to update `src/shared/rarity.ts` with the measured thresholds.
+
+Playtest with the Devvit CLI:
+
+```bash
+npx devvit playtest
+```
+
+Upload after verification:
+
+```bash
+npx devvit upload
+```
+
+## Reddit post previews
+
+Daily posts are created with the `default` interactive entrypoint. The first daily post uploads the bundled preview image to Reddit media and caches the returned `i.redd.it` URL. That URL is used for both the custom post's `styles.shareImageUrl` and the image embedded in `textFallback`. The preview does not depend on a third-party image host at runtime.
+
+The fallback also explains how to open the interactive post, so clients that cannot render Devvit Web still show a useful game preview and description.
