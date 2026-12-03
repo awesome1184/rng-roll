@@ -121,7 +121,7 @@ describe('RNG Roll — Mathematical & Digit Edge Cases', () => {
   });
 });
 
-describe('RNG Roll — Badge-Family Stacking & Rarity', () => {
+describe('RNG Roll — Independent Full-Value Badge Awards & Rarity', () => {
   it('awards EP independently to every matched badge with no supersededBy property', () => {
     const res = evaluateRoll(123_456);
     const monotonicMatches = res.matchedBadges.filter((m) => m.badge.family === 'monotonic');
