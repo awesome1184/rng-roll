@@ -1,5 +1,5 @@
 import express from 'express';
-import { createServer, context, getServerPort, reddit, redis } from '@devvit/web/server';
+import { createServer, context, getServerPort, media, reddit, redis } from '@devvit/web/server';
 import { evaluateRoll, ALL_BADGES } from '../shared/badges';
 import { getUtcDayWindow } from '../shared/utcClock';
 import { generateRollId, generateUnbiasedRoll } from './rng';
@@ -19,6 +19,30 @@ import { getRarityTierById } from '../shared/rarity';
 
 const app = express();
 app.use(express.json());
+
+const POST_PREVIEW_CACHE_KEY = 'rng:post_preview:image_url';
+const POST_PREVIEW_SOURCE_URL =
+  'https://raw.githubusercontent.com/awesome1184/rng-roll/main/assets/rng-roll-post-preview.png';
+
+/**
+ * Upload the bundled game preview to Reddit once and reuse its CDN URL.
+ * Custom-post share images must be Reddit-hosted.
+ */
+async function getGamePreviewUrl(): Promise<string> {
+  const cached = await redis.get(POST_PREVIEW_CACHE_KEY);
+  if (cached && cached.startsWith('https://i.redd.it/')) return cached;
+
+  const uploaded = await media.upload({
+    url: POST_PREVIEW_SOURCE_URL,
+    type: 'image',
+  });
+  if (!uploaded.mediaUrl.startsWith('https://i.redd.it/')) {
+    throw new Error('Reddit did not return a valid hosted preview image URL.');
+  }
+
+  await redis.set(POST_PREVIEW_CACHE_KEY, uploaded.mediaUrl, { nx: true });
+  return (await redis.get(POST_PREVIEW_CACHE_KEY)) ?? uploaded.mediaUrl;
+}
 
 async function resolveIdentity(): Promise<{
   userId: string;
@@ -385,7 +409,10 @@ app.post('/api/share-post', async (req, res) => {
     const note = typeof body?.note === 'string' ? body.note.trim().slice(0, 140) : '';
 
     const title = `[${tier.label}] Rolled ${todayRoll.formatted} (${todayRoll.totalEp.toLocaleString('en-US')} EP) — ${clock.utcDate} UTC`;
+    const previewUrl = await getGamePreviewUrl();
     const text = [
+      `![RNG Roll game preview](${previewUrl})`,
+      ``,
       `Rolled **${todayRoll.formatted}** on **RNG Roll** (${clock.utcDate} UTC)!`,
       ``,
       `* **Rarity:** ${tier.label}`,
@@ -494,6 +521,7 @@ async function createDailyRollPost(
 
   let post: Awaited<ReturnType<typeof reddit.submitCustomPost>>;
   try {
+    const previewUrl = await getGamePreviewUrl();
     post = await reddit.submitCustomPost({
       subredditName,
       title: `[Daily Roll] ${utcDate} UTC — >???,???,???< (CLICK TO ROLL)`,
@@ -503,8 +531,24 @@ async function createDailyRollPost(
         heroPrompt: '???,???,???',
         cta: 'CLICK TO ROLL',
       },
+      styles: {
+        backgroundColor: '#06080EFF',
+        backgroundColorDark: '#06080EFF',
+        height: 'TALL',
+        shareImageUrl: previewUrl,
+      },
       textFallback: {
-        text: `Official ${utcDate} UTC RNG Roll daily thread (0–999,999,999). Open on Reddit to roll and discover badges.`,
+        text: [
+          `![RNG Roll interactive game preview](${previewUrl})`,
+          '',
+          '**One number. A billion possibilities.**',
+          '',
+          `Official ${utcDate} UTC daily roll. Open this Reddit post to roll one integer from 0 to 999,999,999 and discover every matching badge.`,
+          '',
+          '**One ranked roll per UTC day. Unlimited unranked Practice Mode.**',
+          '',
+          'Explore your Collection, Stats, and the community leaderboard after rolling.',
+        ].join('\n'),
       },
     });
   } catch (err) {
@@ -533,7 +577,7 @@ async function createDailyRollPost(
           `**RNG Roll — ${utcDate} UTC Official Daily Thread**`,
           ``,
           `* Tap **CLICK TO ROLL** above to draw your 1 daily integer between \`0\` and \`999,999,999\`.`,
-          `* **1,260+ badges** — every matched badge awards full EP.`,
+          `* **${ALL_BADGES.length.toLocaleString('en-US')} badges** — every matched badge awards full EP.`,
           `* Use **Share to Reddit** after rolling to post your result here!`,
         ].join('\n'),
       });
