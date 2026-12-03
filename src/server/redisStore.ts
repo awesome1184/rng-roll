@@ -150,8 +150,11 @@ export type AtomicRollOutcome =
   | { status: 'in_progress' };
 
 /**
- * Acquires the per-user per-UTC-day lock atomically, verifies ownership,
- * and persists the official roll + stats + collection + leaderboards.
+ * Serialize a user's commits across UTC boundaries and atomically persist the
+ * daily roll, lifetime state, collection, leaderboards, and community counters.
+ *
+ * The top-result hash is watched as well, so concurrent players cannot replace
+ * a higher EP result with a lower one.
  */
 export async function commitOfficialRoll(
   userId: string,
@@ -161,42 +164,71 @@ export async function commitOfficialRoll(
   nowMs = Date.now()
 ): Promise<AtomicRollOutcome> {
   const clock = getUtcDayWindow(nowMs);
-  const lockKey = KEYS.lock(userId, clock.utcDate);
-  const pendingToken = `pending:${rollId}`;
-  const pendingExp = new Date(nowMs + 15_000);
+  const dailyLockKey = KEYS.lock(userId, clock.utcDate);
+  const dailyRollKey = KEYS.dailyRoll(userId, clock.utcDate);
+  const commitLockKey = 'rng:lock:user_commit:' + userId;
+  const topResultKey = KEYS.dailyTopResult(clock.utcDate);
+  const pendingToken = 'pending:' + rollId;
+  const pendingExp = new Date(nowMs + 25_000);
+  const dailyTtlSeconds = clock.secondsUntilReset + DAILY_STATS_TTL_BUFFER_SECONDS;
+  const dailyTtlDate = new Date(nowMs + (clock.secondsUntilReset + 86_400) * 1000);
 
-  await redis.set(lockKey, pendingToken, { nx: true, expiration: pendingExp });
-  const currentLock = await redis.get(lockKey);
-
-  if (currentLock !== pendingToken) {
+  const acquired = await redis.set(commitLockKey, pendingToken, {
+    nx: true,
+    expiration: pendingExp,
+  });
+  const lockOwner = await redis.get(commitLockKey);
+  if (acquired !== 'OK' && lockOwner !== pendingToken) {
     const existing = await getTodayRoll(userId, clock.utcDate);
-    if (existing) {
-      return { status: 'already_rolled', existing };
-    }
-    return { status: 'in_progress' };
+    return existing ? { status: 'already_rolled', existing } : { status: 'in_progress' };
+  }
+  if (lockOwner !== pendingToken) {
+    const existing = await getTodayRoll(userId, clock.utcDate);
+    return existing ? { status: 'already_rolled', existing } : { status: 'in_progress' };
   }
 
+  let txn: Awaited<ReturnType<typeof redis.watch>> | undefined;
+  let multiStarted = false;
+  let transactionClosed = false;
+
+  const releaseCommitLock = async (): Promise<void> => {
+    try {
+      if ((await redis.get(commitLockKey)) === pendingToken) {
+        await redis.del(commitLockKey);
+      }
+    } catch {
+      // The lock has a bounded TTL; a failed cleanup must not hide the main result.
+    }
+  };
+
   try {
-    // Double-check daily roll key in case lock expired right after a prior commit
+    // Watch both the per-user mutex and the community high-score record.
+    txn = await redis.watch(commitLockKey, topResultKey);
+    if ((await txn.get(commitLockKey)) !== pendingToken) {
+      await txn.unwatch();
+      transactionClosed = true;
+      const existing = await getTodayRoll(userId, clock.utcDate);
+      return existing ? { status: 'already_rolled', existing } : { status: 'in_progress' };
+    }
+
     const existing = await getTodayRoll(userId, clock.utcDate);
     if (existing) {
-      await redis.set(lockKey, `committed:${existing.rollId}`, {
-        expiration: new Date(nowMs + (clock.secondsUntilReset + 3600) * 1000),
-      });
+      await txn.unwatch();
+      transactionClosed = true;
+      await releaseCommitLock();
       return { status: 'already_rolled', existing };
     }
 
     const prevStats = await getUserStats(userId, clock.utcDate, clock.yesterdayUtcDate);
     const collection = await getUserCollection(userId);
     const nowIso = new Date(nowMs).toISOString();
-
     const newlyDiscovered: string[] = [];
     const updatedEntries: Record<string, string> = {};
 
-    for (const m of evaluated.matchedBadges) {
-      const id = m.badge.id;
-      const existingEntry = collection[id];
-      if (!existingEntry) {
+    for (const match of evaluated.matchedBadges) {
+      const id = match.badge.id;
+      const prior = collection[id];
+      if (!prior) {
         newlyDiscovered.push(id);
         const entry: BadgeDiscoveryEntry = {
           badgeId: id,
@@ -209,8 +241,8 @@ export async function commitOfficialRoll(
         updatedEntries[id] = JSON.stringify(entry);
       } else {
         const entry: BadgeDiscoveryEntry = {
-          ...existingEntry,
-          count: existingEntry.count + 1,
+          ...prior,
+          count: prior.count + 1,
           lastDiscoveredAt: nowIso,
         };
         collection[id] = entry;
@@ -218,30 +250,31 @@ export async function commitOfficialRoll(
       }
     }
 
-    // Determine rarest individual badge discovered lifetime
     let rarestBadgeId = prevStats.rarestBadgeId;
-    let rarestProb = rarestBadgeId ? getBadgeById(rarestBadgeId)?.probability ?? 1 : 1;
-    for (const m of evaluated.matchedBadges) {
-      if (m.badge.probability < rarestProb) {
-        rarestProb = m.badge.probability;
-        rarestBadgeId = m.badge.id;
+    let rarestProbability = rarestBadgeId
+      ? getBadgeById(rarestBadgeId)?.probability ?? 1
+      : 1;
+    for (const match of evaluated.matchedBadges) {
+      if (match.badge.probability < rarestProbability) {
+        rarestProbability = match.badge.probability;
+        rarestBadgeId = match.badge.id;
       }
     }
 
-    const { currentStreak, longestStreak } = computeUpdatedStreak(
+    const streak = computeUpdatedStreak(
       prevStats.lastRollDate,
       prevStats.currentStreak,
       prevStats.longestStreak,
       clock.utcDate,
       clock.yesterdayUtcDate
     );
-
     const isNewHighestEp = evaluated.totalEp > prevStats.highestEp;
-    const tierOrder = ALL_TIERS;
-    const prevBestTierIdx = prevStats.bestRarityId ? tierOrder.indexOf(prevStats.bestRarityId) : -1;
-    const currTierIdx = tierOrder.indexOf(evaluated.rarity.id);
+    const tierIndex = (tier: RarityTierId | null): number =>
+      tier ? ALL_TIERS.indexOf(tier) : -1;
     const bestRarityId =
-      currTierIdx >= prevBestTierIdx ? evaluated.rarity.id : prevStats.bestRarityId;
+      tierIndex(evaluated.rarity.id) >= tierIndex(prevStats.bestRarityId)
+        ? evaluated.rarity.id
+        : prevStats.bestRarityId;
 
     const record: OfficialRollRecord = {
       rollId,
@@ -251,8 +284,10 @@ export async function commitOfficialRoll(
       formatted: evaluated.formatted,
       totalEp: evaluated.totalEp,
       rarityId: evaluated.rarity.id,
-      badgeIds: evaluated.matchedBadges.map((m) => m.badge.id),
-      epAwardingBadgeIds: evaluated.matchedBadges.filter((m) => m.awardsEp).map((m) => m.badge.id),
+      badgeIds: evaluated.matchedBadges.map((match) => match.badge.id),
+      epAwardingBadgeIds: evaluated.matchedBadges
+        .filter((match) => match.awardsEp)
+        .map((match) => match.badge.id),
       newlyDiscoveredBadgeIds: newlyDiscovered,
       shared: false,
     };
@@ -278,8 +313,8 @@ export async function commitOfficialRoll(
           ? evaluated.value
           : prevStats.bestRollValue,
       bestRarityId,
-      currentStreak,
-      longestStreak,
+      currentStreak: streak.currentStreak,
+      longestStreak: streak.longestStreak,
       lastRollDate: clock.utcDate,
       mythicCount: prevStats.mythicCount + (evaluated.rarity.id === 'mythic' ? 1 : 0),
       totalBadgesDiscovered: Object.keys(collection).length,
@@ -287,50 +322,13 @@ export async function commitOfficialRoll(
       recentHistory: nextHistory,
     };
 
-    const dailyTtlSeconds = clock.secondsUntilReset + DAILY_STATS_TTL_BUFFER_SECONDS;
-    const dailyTtlDate = new Date(nowMs + (clock.secondsUntilReset + 86_400) * 1000);
-
-    // Commit daily roll and lock inside a watched transaction
-    const txn = await redis.watch(lockKey);
-    await txn.multi();
-    await txn.set(KEYS.dailyRoll(userId, clock.utcDate), JSON.stringify(record), {
-      expiration: dailyTtlDate,
-    });
-    await txn.set(lockKey, `committed:${rollId}`, { expiration: dailyTtlDate });
-    const execResult = await txn.exec();
-
-    if (!execResult || (Array.isArray(execResult) && execResult.length === 0)) {
-      const winner = await getTodayRoll(userId, clock.utcDate);
-      if (winner) {
-        return { status: 'already_rolled', existing: winner };
-      }
-      return { status: 'in_progress' };
-    }
-
-    // Persist lifetime stats, collection, and leaderboards
-    await redis.hSet(KEYS.userStats(userId), {
-      totalRolls: String(nextStats.totalRolls),
-      lifetimeEp: String(nextStats.lifetimeEp),
-      highestEp: String(nextStats.highestEp),
-      bestRollValue: nextStats.bestRollValue !== null ? String(nextStats.bestRollValue) : '',
-      bestRarityId: nextStats.bestRarityId ?? '',
-      currentStreak: String(nextStats.currentStreak),
-      longestStreak: String(nextStats.longestStreak),
-      lastRollDate: clock.utcDate,
-      mythicCount: String(nextStats.mythicCount),
-      totalBadgesDiscovered: String(nextStats.totalBadgesDiscovered),
-      rarestBadgeId: nextStats.rarestBadgeId ?? '',
-    });
-    await redis.set(KEYS.userHistory(userId), JSON.stringify(nextHistory));
-    if (Object.keys(updatedEntries).length > 0) {
-      await redis.hSet(KEYS.userCollection(userId), updatedEntries);
-    }
-    await cacheUserMeta(userId, username);
-
-    // Daily Leaderboards & Community Stats
     const rarestScore =
       evaluated.matchedBadges.length > 0
-        ? Math.max(...evaluated.matchedBadges.map((m) => Math.round(1_000_000_000 / m.badge.matchCount)))
+        ? Math.max(
+            ...evaluated.matchedBadges.map((match) =>
+              Math.round(1_000_000_000 / match.badge.matchCount)
+            )
+          )
         : 1;
 
     const lbEpKey = KEYS.lb(clock.utcDate, 'ep');
@@ -343,58 +341,95 @@ export async function commitOfficialRoll(
     const dailyBadgeFreqKey = KEYS.dailyBadgeFreq(clock.utcDate);
     const dailyBadgeRarityKey = KEYS.dailyBadgeRarity(clock.utcDate);
     const dailyGoalCatKey = KEYS.dailyGoalCategories(clock.utcDate);
-    const dailyTopResultKey = KEYS.dailyTopResult(clock.utcDate);
 
-    await Promise.all([
-      redis.zAdd(lbEpKey, { member: userId, score: evaluated.totalEp }),
-      redis.zAdd(lbRarestKey, { member: userId, score: rarestScore }),
-      redis.zAdd(lbBadgesKey, { member: userId, score: record.badgeIds.length }),
-      redis.zAdd(lbNewDiscKey, { member: userId, score: newlyDiscovered.length }),
-      redis.hSet(dailyPlayersKey, { [userId]: '1' }),
-      redis.hIncrBy(dailyCountersKey, 'totalRolls', 1),
-      redis.hIncrBy(dailyTiersKey, evaluated.rarity.id, 1),
-    ]);
+    const topRaw = await txn.hGetAll(topResultKey);
+    const previousTopEp = Number(topRaw.ep ?? '-1');
 
-    await Promise.all([
-      redis.expire(lbEpKey, dailyTtlSeconds),
-      redis.expire(lbRarestKey, dailyTtlSeconds),
-      redis.expire(lbBadgesKey, dailyTtlSeconds),
-      redis.expire(lbNewDiscKey, dailyTtlSeconds),
-      redis.expire(dailyPlayersKey, dailyTtlSeconds),
-      redis.expire(dailyCountersKey, dailyTtlSeconds),
-      redis.expire(dailyTiersKey, dailyTtlSeconds),
-    ]);
-
-    if (evaluated.matchedBadges.length > 0) {
-      await Promise.all(
-        evaluated.matchedBadges.flatMap((m) => [
-          redis.zIncrBy(dailyBadgeFreqKey, m.badge.id, 1),
-          redis.zAdd(dailyBadgeRarityKey, {
-            member: m.badge.id,
-            score: Math.round(1_000_000_000 / m.badge.matchCount),
-          }),
-          redis.hIncrBy(dailyGoalCatKey, m.badge.category, 1),
-        ])
-      );
-      await Promise.all([
-        redis.expire(dailyBadgeFreqKey, dailyTtlSeconds),
-        redis.expire(dailyBadgeRarityKey, dailyTtlSeconds),
-        redis.expire(dailyGoalCatKey, dailyTtlSeconds),
-      ]);
+    const categoryCounts: Record<string, number> = {};
+    for (const match of evaluated.matchedBadges) {
+      categoryCounts[match.badge.category] =
+        (categoryCounts[match.badge.category] ?? 0) + 1;
     }
 
-    const topRaw = await redis.hGetAll(dailyTopResultKey);
-    const parsedPrevTop = Number(topRaw.ep ?? '-1');
-    const prevTopEp = Number.isFinite(parsedPrevTop) ? parsedPrevTop : -1;
-    if (evaluated.totalEp > prevTopEp) {
-      await redis.hSet(dailyTopResultKey, {
+    await txn.multi();
+    multiStarted = true;
+
+    // One Redis EXEC commits the daily record and all related player/community
+    // state together. No daily roll can be consumed while these writes are pending.
+    await txn.hSet(KEYS.userStats(userId), {
+      totalRolls: String(nextStats.totalRolls),
+      lifetimeEp: String(nextStats.lifetimeEp),
+      highestEp: String(nextStats.highestEp),
+      bestRollValue: nextStats.bestRollValue !== null ? String(nextStats.bestRollValue) : '',
+      bestRarityId: nextStats.bestRarityId ?? '',
+      currentStreak: String(nextStats.currentStreak),
+      longestStreak: String(nextStats.longestStreak),
+      lastRollDate: clock.utcDate,
+      mythicCount: String(nextStats.mythicCount),
+      totalBadgesDiscovered: String(nextStats.totalBadgesDiscovered),
+      rarestBadgeId: nextStats.rarestBadgeId ?? '',
+    });
+    await txn.set(KEYS.userHistory(userId), JSON.stringify(nextHistory));
+    if (Object.keys(updatedEntries).length > 0) {
+      await txn.hSet(KEYS.userCollection(userId), updatedEntries);
+    }
+    await txn.hSet(KEYS.userMeta(userId), { username });
+
+    await txn.zAdd(lbEpKey, { member: userId, score: evaluated.totalEp });
+    await txn.zAdd(lbRarestKey, { member: userId, score: rarestScore });
+    await txn.zAdd(lbBadgesKey, { member: userId, score: record.badgeIds.length });
+    await txn.zAdd(lbNewDiscKey, { member: userId, score: newlyDiscovered.length });
+    await txn.hSet(dailyPlayersKey, { [userId]: '1' });
+    await txn.hIncrBy(dailyCountersKey, 'totalRolls', 1);
+    await txn.hIncrBy(dailyTiersKey, evaluated.rarity.id, 1);
+
+    if (evaluated.matchedBadges.length > 0) {
+      for (const match of evaluated.matchedBadges) {
+        await txn.zIncrBy(dailyBadgeFreqKey, match.badge.id, 1);
+        await txn.zAdd(dailyBadgeRarityKey, {
+          member: match.badge.id,
+          score: Math.round(1_000_000_000 / match.badge.matchCount),
+        });
+      }
+      for (const [category, count] of Object.entries(categoryCounts)) {
+        await txn.hIncrBy(dailyGoalCatKey, category, count);
+      }
+      await txn.expire(dailyBadgeFreqKey, dailyTtlSeconds);
+      await txn.expire(dailyBadgeRarityKey, dailyTtlSeconds);
+      await txn.expire(dailyGoalCatKey, dailyTtlSeconds);
+    }
+
+    await txn.expire(lbEpKey, dailyTtlSeconds);
+    await txn.expire(lbRarestKey, dailyTtlSeconds);
+    await txn.expire(lbBadgesKey, dailyTtlSeconds);
+    await txn.expire(lbNewDiscKey, dailyTtlSeconds);
+    await txn.expire(dailyPlayersKey, dailyTtlSeconds);
+    await txn.expire(dailyCountersKey, dailyTtlSeconds);
+    await txn.expire(dailyTiersKey, dailyTtlSeconds);
+
+    if (evaluated.totalEp > (Number.isFinite(previousTopEp) ? previousTopEp : -1)) {
+      await txn.hSet(topResultKey, {
         value: String(evaluated.value),
         formatted: evaluated.formatted,
         ep: String(evaluated.totalEp),
         rarityId: evaluated.rarity.id,
         username,
       });
-      await redis.expire(dailyTopResultKey, dailyTtlSeconds);
+      await txn.expire(topResultKey, dailyTtlSeconds);
+    }
+
+    await txn.set(dailyRollKey, JSON.stringify(record), { expiration: dailyTtlDate });
+    await txn.set(dailyLockKey, 'committed:' + rollId, { expiration: dailyTtlDate });
+    await txn.del(commitLockKey);
+
+    const execResult = await txn.exec();
+    transactionClosed = true;
+
+    if (!execResult || execResult.length === 0) {
+      const winner = await getTodayRoll(userId, clock.utcDate);
+      return winner
+        ? { status: 'already_rolled', existing: winner }
+        : { status: 'in_progress' };
     }
 
     return {
@@ -404,17 +439,44 @@ export async function commitOfficialRoll(
       newlyDiscovered,
       isNewHighestEp,
     };
-  } catch (err) {
-    // Conditional rollback if pending lock is still ours
+  } catch (error) {
+    if (txn && !transactionClosed) {
+      try {
+        if (multiStarted) await txn.discard();
+        else await txn.unwatch();
+      } catch {
+        // EXEC or a transport failure may already have closed the transaction.
+      }
+    }
+
+    // If EXEC reached Redis but its response was lost, recognize our own
+    // committed record rather than telling the client that the roll was unused.
     try {
-      const check = await redis.get(lockKey);
-      if (check === pendingToken) {
-        await redis.del(lockKey);
+      const persisted = await getTodayRoll(userId, clock.utcDate);
+      if (persisted?.rollId === rollId) {
+        const repairedStats = await getUserStats(
+          userId,
+          clock.utcDate,
+          clock.yesterdayUtcDate
+        );
+        return {
+          status: 'committed',
+          record: persisted,
+          stats: repairedStats,
+          newlyDiscovered: persisted.newlyDiscoveredBadgeIds,
+          isNewHighestEp: evaluated.totalEp >= repairedStats.highestEp,
+        };
       }
     } catch {
-      // Best-effort cleanup; 15s TTL will also clear it
+      // Preserve the original error if Redis is still unavailable.
     }
-    throw err;
+
+    await releaseCommitLock();
+    throw error;
+  } finally {
+    if (transactionClosed) {
+      await releaseCommitLock();
+    }
   }
 }
 
