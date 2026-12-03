@@ -8,7 +8,7 @@ RNG Roll is a daily mathematical discovery game built natively for Reddit using 
 - **Information-Theoretic EP Economy**: Replaces linear `100 / P` scoring (which explodes at `10^-9`) with `EP(b) = round(5 + 3.0 * (-log2(p_b))^2.4)` and explicit **Badge-Family Stacking** so overlapping properties display as *Additional Discoveries* (`+0 EP`) without inflating scores.
 - **Empirically Calibrated 7-Tier Rarity**: `Trash → Common → Uncommon → Rare → Epic → Anomaly → Mythic` thresholds are calibrated via `scripts/calibrate.mjs` against the actual EP distribution over `[0, 999,999,999]`, strictly independent of integer magnitude.
 - **Native Reddit Integration**: Atomic Redis daily roll enforcement, 4-tab Daily Leaderboards, Community Overview with a Collective Daily Category Goal, one-click Reddit comment sharing, and optional achievement user flair.
-- **Synthesized Web Audio Engine**: Custom zero-dependency Web Audio engine with a steady, tightening pulse, filtered percussive impacts, restrained mid-range resonance, mute & skip controls, and separate rarity-reveal sounds.
+- **Synthesized Web Audio Engine**: Custom zero-dependency 3-stage Web Audio API synthesizer (ascending crystalline plucks, rhythmic note-block arpeggio, and fifths shimmer) synchronized to the ~16s roll choreography with mute & skip controls.
 
 ## Architecture
 - `src/shared/`: Deterministic Miller-Rabin primality (`[2, 7, 61]` exact for `< 4.75e9`), wheel factorization, 49-badge catalog with exact combinatorial/sieve probabilities, family stacking, and rarity classifier.
