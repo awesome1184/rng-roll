@@ -16,7 +16,7 @@
   },
   "permissions": {
     "redis": true,
-    "media": false,
+    "media": true,
     "http": {
       "enable": false,
       "domains": []
