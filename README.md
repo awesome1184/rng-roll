@@ -5,13 +5,13 @@ RNG Roll is a daily mathematical discovery game built natively for Reddit using 
 
 ## What Makes RNG Roll Distinct from RNGdle
 - **1,000x Larger Number Space (`0–999,999,999`)**: Moves from `10^6` to `10^9` (`1,000,000,000` uniform outcomes), unlocking 9-digit pangrams, 9-digit palindromic primes, large-scale factorizations, and base-2 / base-16 patterns.
-- **Information-Theoretic EP Economy**: Replaces linear `100 / P` scoring (which explodes at `10^-9`) with `EP(b) = round(5 + 3.0 * (-log2(p_b))^2.4)` and explicit **Badge-Family Stacking** so overlapping properties display as *Additional Discoveries* (`+0 EP`) without inflating scores.
+- **Probability-weighted EP**: For a badge with probability `p`, let `b = -log2(p)`. Its award is `round(4 + 0.9 × b^1.5 + 0.000035 × b^7.5)`. Every matched badge contributes its full EP independently; related badges are grouped for discovery and presentation, not suppressed from scoring.
 - **Empirically Calibrated 7-Tier Rarity**: `Trash → Common → Uncommon → Rare → Epic → Anomaly → Mythic` thresholds are calibrated via `scripts/calibrate.mjs` against the actual EP distribution over `[0, 999,999,999]`, strictly independent of integer magnitude.
 - **Native Reddit Integration**: Atomic Redis daily roll enforcement, 4-tab Daily Leaderboards, Community Overview with a Collective Daily Category Goal, one-click Reddit comment sharing, and optional achievement user flair.
 - **Number Reveal Audio**: The supplied 12-second recording plays during the normal 12-second number spin. The original synthesized roll sequence is retained as a fallback; digit-lock ticks, badge chimes, rarity fanfares, mute, and skip controls remain separate.
 
 ## Architecture
-- `src/shared/`: Deterministic Miller-Rabin primality (`[2, 7, 61]` exact for `< 4.75e9`), wheel factorization, 1,149-badge catalog with exact combinatorial/sieve probabilities, family stacking, and rarity classifier.
+- `src/shared/`: Deterministic Miller-Rabin primality (`[2, 7, 61]` exact for `< 4.75e9`), wheel factorization, 1,149-badge catalog with exact combinatorial/sieve probabilities, related-badge families, and an EP-based rarity classifier.
 - `src/server/`: Devvit Web Express server (`@devvit/web/server`), `crypto.randomInt(0, 1_000_000_000)` CSPRNG, atomic `SET ... NX` + `WATCH/MULTI/EXEC` Redis daily lock, leaderboards, and Reddit API routes.
 - `src/client/`: Mobile-first dark-mode React UI with `tabular-nums` typography, custom geometric SVG badge icons, bundled number-reveal audio, Web Audio badge/rarity effects, Practice Mode, Collection, Stats, and Community views.
 
