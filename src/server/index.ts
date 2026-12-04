@@ -604,7 +604,7 @@ app.post('/internal/scheduler/daily-summary', async (_req, res) => {
 
     // Post yesterday's top roll recap if yesterday's daily post exists
     const yesterdayPostId = await redis.get(`rng:daily_post_id:${clock.yesterdayUtcDate}`);
-    if (yesterdayPostId) {
+    if (yesterdayPostId?.startsWith('t3_')) {
       try {
         const lb = await getDailyLeaderboard(clock.yesterdayUtcDate, 'ep', undefined, 5);
         if (lb.entries.length > 0) {
@@ -612,7 +612,7 @@ app.post('/internal/scheduler/daily-summary', async (_req, res) => {
             (e) => `${e.rank}. **u/${e.username}** — \`${e.formattedNumber ?? e.value}\` (${e.value.toLocaleString('en-US')} EP)`
           );
           await reddit.submitComment({
-            id: yesterdayPostId,
+            id: yesterdayPostId as `t3_${string}`,
             text: [`**${clock.yesterdayUtcDate} UTC Final Top Rolls**`, ``, ...lines].join('\n'),
           });
         }

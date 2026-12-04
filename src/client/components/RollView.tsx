@@ -522,7 +522,7 @@ export const RollView: React.FC<RollViewProps> = ({
             }}
           >
             <BadgeIcon kind="flame" size={14} color={stats.currentStreak > 0 ? '#F59E0B' : '#64748B'} />
-            <span className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`}>{stats.currentStreak}d Streak</span>
+            <span className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`}>{stats.currentStreak}d Streak</span>
           </span>
         </div>
 
@@ -702,7 +702,7 @@ export const RollView: React.FC<RollViewProps> = ({
               {liveRarity.label}
             </span>
             <span
-              className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`}
+              className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`}
               style={{
                 fontSize: '18px',
                 fontWeight: 700,
@@ -737,7 +737,7 @@ export const RollView: React.FC<RollViewProps> = ({
               {activeEval.rarity.label}
             </span>
             <span
-              className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`}
+              className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`}
               style={{
                 fontSize: '18px',
                 fontWeight: 700,
@@ -837,10 +837,10 @@ export const RollView: React.FC<RollViewProps> = ({
             <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>
               Best Previous EP
             </div>
-            <div className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`} style={{ fontSize: 'clamp(16px, 4.2vw, 20px)', fontWeight: 700, marginTop: '4px', whiteSpace: 'nowrap' }}>
+            <div className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`} style={{ fontSize: 'clamp(16px, 4.2vw, 20px)', fontWeight: 700, marginTop: '4px', whiteSpace: 'nowrap' }}>
               {stats.highestEp.toLocaleString('en-US')} EP
             </div>
-            <div className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`} style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+            <div className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`} style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
               {stats.bestRollValue !== null ? `#${stats.bestRollValue.toLocaleString('en-US')}` : 'No rolls yet'}
             </div>
           </div>
@@ -857,10 +857,10 @@ export const RollView: React.FC<RollViewProps> = ({
             <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>
               Lifetime EP
             </div>
-            <div className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`} style={{ fontSize: 'clamp(16px, 4.2vw, 20px)', fontWeight: 700, marginTop: '4px', color: 'var(--accent-soft)', whiteSpace: 'nowrap' }}>
+            <div className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`} style={{ fontSize: 'clamp(16px, 4.2vw, 20px)', fontWeight: 700, marginTop: '4px', color: 'var(--accent-soft)', whiteSpace: 'nowrap' }}>
               {stats.lifetimeEp.toLocaleString('en-US')}
             </div>
-            <div className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`} style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+            <div className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`} style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
               {stats.totalBadgesDiscovered} badges unlocked
             </div>
           </div>
@@ -888,7 +888,7 @@ export const RollView: React.FC<RollViewProps> = ({
             <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-secondary)' }}>
               Discovered Badges ({activeEval.matchedBadges.length})
             </span>
-            <span className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`} style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+            <span className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`} style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               {activeEval.analysis.digitCount} digits · Sum {activeEval.analysis.digitSum}
             </span>
           </div>
@@ -975,7 +975,7 @@ export const RollView: React.FC<RollViewProps> = ({
                           {m.badge.description}
                         </div>
                         <div
-                          className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`}
+                          className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`}
                           style={{
                             marginTop: '4px',
                             fontSize: '12px',
@@ -1006,7 +1006,7 @@ export const RollView: React.FC<RollViewProps> = ({
                     </div>
 
                     <div
-                      className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`}
+                      className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`}
                       style={{
                         fontSize: '13px',
                         fontWeight: 700,
@@ -1119,7 +1119,7 @@ export const RollView: React.FC<RollViewProps> = ({
 
       {/* Reset Countdown Footer */}
       <div
-        className={`tabular-nums ${showResultStage && phase !== 'rolling' ? 'number-radiant' : ''}`}
+        className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`}
         style={{
           textAlign: 'center',
           fontSize: '12px',
