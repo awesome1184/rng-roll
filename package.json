@@ -11,7 +11,7 @@
     "build:client": "npm run prepare:audio && vite build && npm run clean:audio",
     "build:server": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --root .",
     "calibrate": "node scripts/calibrate.mjs",
     "prepare:audio": "node scripts/prepare-audio.mjs",
     "clean:audio": "node scripts/clean-audio.mjs",
