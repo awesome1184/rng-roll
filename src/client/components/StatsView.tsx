@@ -10,6 +10,7 @@ interface StatsViewProps {
   badges: BadgeDefinition[];
   onSyncFlair: () => Promise<void>;
   flairStatus: string | null;
+  demoMode?: boolean;
 }
 
 export const StatsView: React.FC<StatsViewProps> = ({
@@ -19,6 +20,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
   badges,
   onSyncFlair,
   flairStatus,
+  demoMode = false,
 }) => {
   const totalBadges = badges.length;
   const pct = totalBadges > 0 ? Math.round((stats.totalBadgesDiscovered / totalBadges) * 1000) / 10 : 0;
@@ -49,11 +51,11 @@ export const StatsView: React.FC<StatsViewProps> = ({
             PLAYER PROFILE
           </div>
           <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px' }}>
-            {authenticated ? `u/${username}` : 'Guest Session'}
+            {demoMode ? 'Local Demo Player' : authenticated ? `u/${username}` : 'Guest Session'}
           </div>
         </div>
 
-        {authenticated && (
+        {authenticated && !demoMode && (
           <button
             type="button"
             onClick={onSyncFlair}

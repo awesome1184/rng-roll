@@ -7,9 +7,11 @@ import {
 import { getRarityTierById, RARITY_TIERS } from '../../shared/rarity';
 import { BadgeIcon } from './BadgeIcons';
 import { rollSoundEngine } from '../audio/rollSoundEngine';
+import { apiFetch } from '../staticDemoApi';
 
 interface CommunityViewProps {
   utcDate: string;
+  demoMode?: boolean;
 }
 
 const METRICS: Array<{ id: LeaderboardMetric; label: string }> = [
@@ -19,7 +21,7 @@ const METRICS: Array<{ id: LeaderboardMetric; label: string }> = [
   { id: 'new_disc', label: 'New Discoveries' },
 ];
 
-export const CommunityView: React.FC<CommunityViewProps> = ({ utcDate }) => {
+export const CommunityView: React.FC<CommunityViewProps> = ({ utcDate, demoMode = false }) => {
   const [metric, setMetric] = useState<LeaderboardMetric>('ep');
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [currentUserEntry, setCurrentUserEntry] = useState<LeaderboardEntry | null>(null);
@@ -30,8 +32,8 @@ export const CommunityView: React.FC<CommunityViewProps> = ({ utcDate }) => {
     let active = true;
     setLoading(true);
     Promise.all([
-      fetch(`/api/leaderboard?metric=${metric}`).then((r) => r.json()),
-      fetch('/api/community').then((r) => r.json()),
+      apiFetch(`/api/leaderboard?metric=${metric}`).then((r) => r.json()),
+      apiFetch('/api/community').then((r) => r.json()),
     ])
       .then(([lbData, commData]) => {
         if (!active) return;
@@ -62,6 +64,21 @@ export const CommunityView: React.FC<CommunityViewProps> = ({ utcDate }) => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      {demoMode && (
+        <div
+          style={{
+            background: 'var(--bg-surface)',
+            border: '1px solid var(--border-subtle)',
+            borderRadius: '12px',
+            padding: '12px 14px',
+            color: 'var(--text-secondary)',
+            fontSize: '12px',
+            lineHeight: 1.5,
+          }}
+        >
+          These rankings are shared across Reddit players and are not available in the browser-only demo.
+        </div>
+      )}
       {/* Collective Daily Goal */}
       {overview && (
         <div
@@ -255,7 +272,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({ utcDate }) => {
           </div>
         ) : entries.length === 0 ? (
           <div style={{ fontSize: '13px', color: 'var(--text-muted)', padding: '8px 0' }}>
-            No official rolls recorded yet today. Be the first!
+            {demoMode ? 'Community rankings are not available in the static demo.' : 'No official rolls recorded yet today. Be the first!'}
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column' }}>

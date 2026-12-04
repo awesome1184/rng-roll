@@ -49,3 +49,10 @@ Eight additional badges recognize the Six-Seven theme:
 A manual workflow is available at **Actions → Deploy RNG Roll to Devvit → Run workflow**. Choose a patch, minor, or major upload bump. The workflow only runs from `main` and only uploads after type-checking, tests, and client/server builds pass. Pushing commits does not automatically deploy a Devvit version.
 
 Before the first run, add a repository Actions secret named `DEVVIT_TOKEN` containing the complete contents of `~/.devvit/token` from a logged-in Devvit CLI session. Run `npx devvit login` locally to create or refresh the token. The workflow exposes that secret to the CLI as `DEVVIT_AUTH_TOKEN`. It runs `devvit upload`, which creates a private uploaded build; it does not submit the app for Reddit review. Use `npx devvit publish` separately when a version is ready for review.
+
+
+## GitHub Pages static demo
+
+The browser-only demo uses the same badge catalog and `evaluateRoll()` scoring logic as the Devvit game. It saves the demo player's daily roll, badge collection, and lifetime statistics in this browser's local storage. The daily roll resets at 00:00 UTC. Community-wide rankings, Reddit authentication, flair, and posting are intentionally unavailable in this static build; none of the demo data is sent to Reddit.
+
+Deploy manually from **Actions → Deploy RNG Roll to GitHub Pages → Run workflow**. The Pages site is `https://awesome1184.github.io/rng-roll/`. This workflow is separate from the Devvit upload workflow and does not run automatically when code is pushed.

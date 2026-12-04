@@ -3,6 +3,7 @@ import { EvaluatedRoll, OfficialRollRecord, UserStats, UtcDateString } from '../
 import { rollSoundEngine } from '../audio/rollSoundEngine';
 import { BadgeIcon } from './BadgeIcons';
 import { classifyEpToRarity, getRarityTierById } from '../../shared/rarity';
+import { apiFetch } from '../staticDemoApi';
 
 interface RollViewProps {
   utcDate: UtcDateString;
@@ -21,6 +22,7 @@ interface RollViewProps {
     isNewHighestEp: boolean
   ) => void;
   onShareComment: (note: string) => Promise<{ ok: boolean; error?: string }>;
+  demoMode?: boolean;
 }
 
 function formatCountdown(nextResetAt: string): string {
@@ -67,6 +69,7 @@ export const RollView: React.FC<RollViewProps> = ({
   discoveredBadgeIds,
   onOfficialRollComplete,
   onShareComment,
+  demoMode = false,
 }) => {
   const [countdown, setCountdown] = useState(() => formatCountdown(nextResetAt));
   const [phase, setPhase] = useState<'idle' | 'rolling' | 'revealing' | 'done'>('idle');
@@ -365,7 +368,7 @@ export const RollView: React.FC<RollViewProps> = ({
     setIsSubmitting(true);
     setErrorMsg(null);
     try {
-      const res = await fetch('/api/roll', { method: 'POST' });
+      const res = await apiFetch('/api/roll', { method: 'POST' });
       const data = await res.json();
       if (!isMountedRef.current) return;
       if (!res.ok || !data.ok) {
@@ -1043,7 +1046,7 @@ export const RollView: React.FC<RollViewProps> = ({
               </button>
 
 
-              {authenticated && (
+              {authenticated && !demoMode && (
                 <button
                   type="button"
                   onClick={() => setShareOpen((v) => !v)}

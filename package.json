@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "npm run prepare:audio && devvit playtest",
     "build": "vite build",
+    "build:pages": "npm run prepare:audio && vite build --mode static-demo && npm run clean:audio",
     "build:client": "npm run prepare:audio && vite build && npm run clean:audio",
     "build:server": "tsc --noEmit",
     "typecheck": "tsc --noEmit",

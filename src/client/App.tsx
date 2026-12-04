@@ -12,10 +12,12 @@ import { CollectionView } from './components/CollectionView';
 import { StatsView } from './components/StatsView';
 import { CommunityView } from './components/CommunityView';
 import { rollSoundEngine } from './audio/rollSoundEngine';
+import { apiFetch, IS_STATIC_DEMO } from './staticDemoApi';
 
 type TabId = 'roll' | 'collection' | 'stats' | 'community';
 
 export const App: React.FC = () => {
+  const demoMode = IS_STATIC_DEMO;
   const [tab, setTab] = useState<TabId>('roll');
   const [initData, setInitData] = useState<InitResponse | null>(null);
   const [badges, setBadges] = useState<BadgeDefinition[]>([]);
@@ -26,8 +28,8 @@ export const App: React.FC = () => {
   const refreshAll = async () => {
     try {
       const [init, coll] = await Promise.all([
-        fetch('/api/init').then((r) => r.json()),
-        fetch('/api/collection').then((r) => r.json()),
+        apiFetch('/api/init').then((r) => r.json()),
+        apiFetch('/api/collection').then((r) => r.json()),
       ]);
       if (init.ok) {
         setInitData(init);
@@ -81,7 +83,7 @@ export const App: React.FC = () => {
 
   const handleShareComment = async (note: string) => {
     try {
-      const res = await fetch('/api/share', {
+      const res = await apiFetch('/api/share', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ note }),
@@ -99,7 +101,7 @@ export const App: React.FC = () => {
   const handleSyncFlair = async () => {
     setFlairStatus('Syncing...');
     try {
-      const res = await fetch('/api/flair', { method: 'POST' });
+      const res = await apiFetch('/api/flair', { method: 'POST' });
       const data = await res.json();
       if (data.ok) {
         setFlairStatus(`Flair: ${data.flairText}`);
@@ -202,8 +204,27 @@ export const App: React.FC = () => {
       </header>
 
       <main style={{ width: '100%', maxWidth: '680px', margin: '0 auto', padding: '16px' }}>
+        {demoMode && (
+          <div
+            role="status"
+            style={{
+              marginBottom: '14px',
+              padding: '10px 12px',
+              borderRadius: '10px',
+              border: '1px solid rgba(34, 211, 238, 0.28)',
+              background: 'rgba(34, 211, 238, 0.08)',
+              color: 'var(--text-secondary)',
+              fontSize: '12px',
+              lineHeight: 1.5,
+            }}
+          >
+            <strong style={{ color: 'var(--accent-soft)' }}>STATIC DEMO</strong>
+            {' '}Rolls and badge discoveries are saved only in this browser. Reddit sharing and community-wide rankings require the Reddit app.
+          </div>
+        )}
         {tab === 'roll' && (
           <RollView
+            demoMode={demoMode}
             utcDate={initData.clock.utcDate}
             nextResetAt={initData.clock.nextResetAt}
             authenticated={initData.user.authenticated}
@@ -223,6 +244,7 @@ export const App: React.FC = () => {
 
         {tab === 'stats' && (
           <StatsView
+            demoMode={demoMode}
             username={initData.user.username}
             authenticated={initData.user.authenticated}
             stats={initData.stats}
@@ -232,7 +254,7 @@ export const App: React.FC = () => {
           />
         )}
 
-        {tab === 'community' && <CommunityView utcDate={initData.clock.utcDate} />}
+        {tab === 'community' && <CommunityView demoMode={demoMode} utcDate={initData.clock.utcDate} />}
       </main>
     </div>
   );
