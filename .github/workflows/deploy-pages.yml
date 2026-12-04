@@ -2,15 +2,6 @@ name: Deploy RNG Roll to GitHub Pages
 
 on:
   workflow_dispatch:
-  # Temporary, narrowly scoped trigger so this repair deploys once. Remove after the Pages run succeeds.
-  push:
-    branches: [main]
-    paths:
-      - package.json
-      - src/**
-      - vite.config.ts
-      - tsconfig.json
-      - tests/**
 
 permissions:
   contents: read
