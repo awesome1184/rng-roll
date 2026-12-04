@@ -4,6 +4,7 @@
  *   - Master DynamicsCompressor + subtle 92ms room-reverb delay network
  *   - Percussive pitch-drop transient + warm triangle body + harmonic shimmer
  *   - Sample-accurate AudioContext scheduling with StereoPannerNode width
+ *   - Bundled 12-second number-reveal recording, with the original synth sequence as fallback
  *   - 3-stage Hypixel-inspired roll progression + final-25% sub-bass tension swell
  *   - Crisp digit-lock ticks, UI tactile click, skip whoosh, copy confirm ping
  *   - Tier-scaled reveal fanfare with layered sub-bass + stereo chord shimmer
@@ -33,6 +34,9 @@ export const DEFAULT_RARITY_JINGLE_URLS: Record<RarityTierId, string> = {
 };
 
 const JINGLE_DEFAULT_VOLUME = 0.72;
+const NUMBER_REVEAL_DEFAULT_VOLUME = 0.82;
+// Vite emits this bundled recording as a static client asset.
+const NUMBER_REVEAL_URL = new URL('../assets/number_reveal.mp3', import.meta.url).href;
 const MASTER_DEFAULT_GAIN = 0.42;
 
 const RARITY_FALLBACK_FREQS: Record<RarityTierId, number> = {
@@ -61,10 +65,13 @@ export class RollSoundEngine {
   private activeJingleSource: AudioBufferSourceNode | null = null;
   private activeJingleGain: GainNode | null = null;
   private jinglePlaybackToken = 0;
+  private numberRevealAudio: HTMLAudioElement | null = null;
+  private numberRevealPlaybackToken = 0;
 
   constructor() {
     if (typeof window !== 'undefined' && typeof Audio !== 'undefined') {
       this.preloadRarityJingles();
+      this.preloadNumberReveal();
     }
   }
 
@@ -84,6 +91,10 @@ export class RollSoundEngine {
         this.masterGain.gain.setTargetAtTime(target, now, 0.02);
       }
     }
+    if (this.numberRevealAudio) {
+      this.numberRevealAudio.muted = muted;
+      this.numberRevealAudio.volume = muted ? 0 : NUMBER_REVEAL_DEFAULT_VOLUME;
+    }
     if (this.activeJingleAudio) {
       this.activeJingleAudio.muted = muted;
       this.activeJingleAudio.volume = muted ? 0 : JINGLE_DEFAULT_VOLUME;
@@ -98,6 +109,10 @@ export class RollSoundEngine {
         this.activeJingleGain.gain.setTargetAtTime(target, now, 0.01);
       }
     }
+  }
+
+  private isAudioContextRunning(ctx: AudioContext): boolean {
+    return ctx.state === 'running';
   }
 
   private safeDisconnect(...nodes: Array<AudioNode | null | undefined>): void {
@@ -194,6 +209,65 @@ export class RollSoundEngine {
       }
     }
     return this.ctx;
+  }
+
+  private preloadNumberReveal(): void {
+    if (this.numberRevealAudio || typeof Audio === 'undefined') return;
+    const audio = new Audio(NUMBER_REVEAL_URL);
+    audio.preload = 'auto';
+    audio.muted = this.muted;
+    audio.volume = this.muted ? 0 : NUMBER_REVEAL_DEFAULT_VOLUME;
+    try {
+      audio.load?.();
+    } catch {
+      // The bundled sound can still load when playback is requested.
+    }
+    this.numberRevealAudio = audio;
+  }
+
+  /** Play the supplied 12-second recording during the number-roll animation. */
+  public startRollSequence(totalDurationMs = 12000): void {
+    this.stop();
+    if (!Number.isFinite(totalDurationMs) || totalDurationMs <= 0 || this.muted) return;
+    this.preloadNumberReveal();
+    const audio = this.numberRevealAudio;
+    if (!audio) {
+      this.startSynthRollSequence(totalDurationMs);
+      return;
+    }
+
+    const token = this.numberRevealPlaybackToken;
+    let fallbackStarted = false;
+    const startSynthFallback = () => {
+      if (fallbackStarted || token !== this.numberRevealPlaybackToken || this.muted) return;
+      fallbackStarted = true;
+      audio.onerror = null;
+      audio.onended = null;
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch {
+        // Ignore media reset errors.
+      }
+      this.startSynthRollSequence(totalDurationMs);
+    };
+
+    try {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.muted = false;
+      audio.volume = NUMBER_REVEAL_DEFAULT_VOLUME;
+      audio.onerror = startSynthFallback;
+      audio.onended = () => {
+        if (token === this.numberRevealPlaybackToken) {
+          audio.onended = null;
+          audio.onerror = null;
+        }
+      };
+      void Promise.resolve(audio.play()).catch(startSynthFallback);
+    } catch {
+      startSynthFallback();
+    }
   }
 
   public preloadRarityJingles(customUrls?: Partial<Record<RarityTierId, string>>): void {
@@ -330,7 +404,7 @@ export class RollSoundEngine {
       } catch {
         // Ignore resume rejection
       }
-      if (ctx.state !== 'running' || this.muted || token !== this.jinglePlaybackToken) {
+      if (!this.isAudioContextRunning(ctx) || this.muted || token !== this.jinglePlaybackToken) {
         return;
       }
     }
@@ -877,8 +951,7 @@ export class RollSoundEngine {
     this.playNoteBlock(1318.51, 0.18, 0.32, 'sine', 1760.0, false, 0.075, 0.12);
   }
 
-  public startRollSequence(totalDurationMs = 12000): void {
-    this.stop();
+  private startSynthRollSequence(totalDurationMs = 12000): void {
     if (!Number.isFinite(totalDurationMs) || totalDurationMs <= 0) return;
     const ctx = this.ensureContext();
     if (!ctx || !this.dryBus || !this.wetBus || this.muted) return;
@@ -979,6 +1052,18 @@ export class RollSoundEngine {
   }
 
   public stop(): void {
+    this.numberRevealPlaybackToken += 1;
+    if (this.numberRevealAudio) {
+      this.numberRevealAudio.onended = null;
+      this.numberRevealAudio.onerror = null;
+      try {
+        this.numberRevealAudio.pause();
+        this.numberRevealAudio.currentTime = 0;
+      } catch {
+        // Ignore media reset errors when metadata has not loaded yet.
+      }
+    }
+
     for (const t of this.timers) {
       clearTimeout(t);
     }

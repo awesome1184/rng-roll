@@ -5,13 +5,17 @@
   "type": "module",
   "description": "RNG Roll — Daily 9-digit mathematical discovery game for Reddit Devvit Web",
   "scripts": {
-    "dev": "devvit playtest",
+    "dev": "npm run prepare:audio && devvit playtest",
     "build": "vite build",
-    "build:client": "vite build",
+    "build:client": "npm run prepare:audio && vite build && npm run clean:audio",
     "build:server": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "calibrate": "node scripts/calibrate.mjs"
+    "calibrate": "node scripts/calibrate.mjs",
+    "prepare:audio": "node scripts/prepare-audio.mjs",
+    "clean:audio": "node scripts/clean-audio.mjs",
+    "prebuild": "npm run prepare:audio",
+    "postbuild": "npm run clean:audio"
   },
   "dependencies": {
     "@devvit/web": "^0.11.0",

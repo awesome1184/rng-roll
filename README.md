@@ -8,19 +8,19 @@ RNG Roll is a daily mathematical discovery game built natively for Reddit using 
 - **Information-Theoretic EP Economy**: Replaces linear `100 / P` scoring (which explodes at `10^-9`) with `EP(b) = round(5 + 3.0 * (-log2(p_b))^2.4)` and explicit **Badge-Family Stacking** so overlapping properties display as *Additional Discoveries* (`+0 EP`) without inflating scores.
 - **Empirically Calibrated 7-Tier Rarity**: `Trash → Common → Uncommon → Rare → Epic → Anomaly → Mythic` thresholds are calibrated via `scripts/calibrate.mjs` against the actual EP distribution over `[0, 999,999,999]`, strictly independent of integer magnitude.
 - **Native Reddit Integration**: Atomic Redis daily roll enforcement, 4-tab Daily Leaderboards, Community Overview with a Collective Daily Category Goal, one-click Reddit comment sharing, and optional achievement user flair.
-- **Synthesized Web Audio Engine**: Custom zero-dependency 3-stage Web Audio API synthesizer (ascending crystalline plucks, rhythmic note-block arpeggio, and fifths shimmer) synchronized to the ~16s roll choreography with mute & skip controls.
+- **Number Reveal Audio**: The supplied 12-second recording plays during the normal 12-second number spin. The original synthesized roll sequence is retained as a fallback; digit-lock ticks, badge chimes, rarity fanfares, mute, and skip controls remain separate.
 
 ## Architecture
-- `src/shared/`: Deterministic Miller-Rabin primality (`[2, 7, 61]` exact for `< 4.75e9`), wheel factorization, 49-badge catalog with exact combinatorial/sieve probabilities, family stacking, and rarity classifier.
+- `src/shared/`: Deterministic Miller-Rabin primality (`[2, 7, 61]` exact for `< 4.75e9`), wheel factorization, 1,149-badge catalog with exact combinatorial/sieve probabilities, family stacking, and rarity classifier.
 - `src/server/`: Devvit Web Express server (`@devvit/web/server`), `crypto.randomInt(0, 1_000_000_000)` CSPRNG, atomic `SET ... NX` + `WATCH/MULTI/EXEC` Redis daily lock, leaderboards, and Reddit API routes.
-- `src/client/`: Mobile-first dark-mode React UI with `tabular-nums` typography, custom geometric SVG badge icons, Web Audio synthesizer, Practice Mode, Collection, Stats, and Community views.
+- `src/client/`: Mobile-first dark-mode React UI with `tabular-nums` typography, custom geometric SVG badge icons, bundled number-reveal audio, Web Audio badge/rarity effects, Practice Mode, Collection, Stats, and Community views.
 
 ## Commands
 ```bash
 npm install
 npm run calibrate   # Re-run empirical EP percentile calibration
 npm run test        # Run Vitest unit & math verification suite
-npm run build       # Build client (dist/client) & CJS server (dist/server/index.cjs)
+npm run build       # Reconstruct bundled reveal audio and build client assets
 npm run dev         # Playtest on your Reddit test subreddit via Devvit CLI
 ```
 
@@ -29,3 +29,23 @@ npm run dev         # Playtest on your Reddit test subreddit via Devvit CLI
 2. Press **Roll Daily Number** to experience the animated roll, Web Audio sequence, staggered badge reveals, and rarity classification.
 3. Toggle **Practice Mode** (top-right) to test unlimited unranked rolls without affecting your daily lock or streak.
 4. Explore **Collection**, **Stats**, and **Community** tabs, and test **Share to Reddit** to post your verified roll summary.
+
+
+## Six-Seven badges
+
+Eight additional badges recognize the Six-Seven theme:
+
+- **Six-Seven** — the decimal digits contain the consecutive sequence `67`.
+- **Seven-Six** — the decimal digits contain the reversed sequence `76`.
+- **Sixty-Seven Club** — the roll is a positive multiple of 67.
+- **Digit Sum: 67** — the decimal digits sum to 67.
+- **Sixty-Seven** — the roll is exactly 67.
+- **67th Prime** — the roll is 331, the 67th prime.
+- **67 Squared** — the roll is 4,489, equal to 67².
+- **67th Triangular** — the roll is 2,278, the 67th triangular number.
+
+## GitHub Actions deployment
+
+A manual workflow is available at **Actions → Deploy RNG Roll to Devvit → Run workflow**. Choose a patch, minor, or major upload bump. The workflow only runs from `main` and only uploads after type-checking, tests, and client/server builds pass. Pushing commits does not automatically deploy a Devvit version.
+
+Before the first run, add a repository Actions secret named `DEVVIT_TOKEN` containing the complete contents of `~/.devvit/token` from a logged-in Devvit CLI session. Run `npx devvit login` locally to create or refresh the token. The workflow exposes that secret to the CLI as `DEVVIT_AUTH_TOKEN`. It runs `devvit upload`, which creates a private uploaded build; it does not submit the app for Reddit review. Use `npx devvit publish` separately when a version is ready for review.

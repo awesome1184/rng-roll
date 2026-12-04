@@ -6,6 +6,7 @@ import { PACK_MOD2 } from './badgePacks/pack_mod2';
 import { PACK_NT2 } from './badgePacks/pack_nt2';
 import { PACK_SEQ2 } from './badgePacks/pack_seq2';
 import { PACK_EVERYDAY } from './badgePacks/pack_everyday';
+import { PACK_67 } from './badgePacks/pack_67';
 import { EXTENDED_BADGES } from './badgePacks/extendedBadges';
 import { InternalBadgeDef, MATH_AND_THEORY_BADGES } from './badgePacks/mathAndTheory';
 import { PATTERNS_AND_LEGENDS_BADGES } from './badgePacks/patternsAndLegends';
@@ -40,6 +41,7 @@ const RAW_BADGES: InternalBadgeDef[] = [
   ...PACK_SEQ2,
   ...PACK_FREQ2,
   ...PACK_EVERYDAY,
+  ...PACK_67,
 ];
 
 const SEEN_IDS = new Set<string>();

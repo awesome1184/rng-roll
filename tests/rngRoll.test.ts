@@ -121,6 +121,36 @@ describe('RNG Roll — Mathematical & Digit Edge Cases', () => {
   });
 });
 
+describe('RNG Roll — Six-Seven badge pack', () => {
+  const badgeIds = (n: number) => new Set(evaluateRoll(n).matchedBadges.map((m) => m.badge.id));
+
+  it('recognizes the six-seven and reversed digit sequences', () => {
+    expect(badgeIds(167).has('sixty-seven-sequence')).toBe(true);
+    expect(badgeIds(76).has('seventy-six-sequence')).toBe(true);
+  });
+
+  it('recognizes multiples of 67 and digit sums of 67', () => {
+    expect(badgeIds(134).has('sixty-seven-multiple')).toBe(true);
+    expect(badgeIds(999_999_940).has('sixty-seven-digit-sum')).toBe(true);
+    expect(badgeIds(0).has('sixty-seven-multiple')).toBe(false);
+  });
+
+  it('recognizes the exact 67-themed mathematical landmarks', () => {
+    expect(badgeIds(67).has('sixty-seven-exact')).toBe(true);
+    expect(badgeIds(331).has('sixty-seven-th-prime')).toBe(true);
+    expect(badgeIds(4_489).has('sixty-seven-squared')).toBe(true);
+    expect(badgeIds(2_278).has('sixty-seven-th-triangular')).toBe(true);
+  });
+
+  it('publishes exact occurrence counts for the full 0–999,999,999 domain', () => {
+    const definitions = new Map(ALL_BADGES.map((badge) => [badge.id, badge]));
+    expect(definitions.get('sixty-seven-sequence')?.matchCount).toBe(77_919_950);
+    expect(definitions.get('seventy-six-sequence')?.matchCount).toBe(77_919_950);
+    expect(definitions.get('sixty-seven-multiple')?.matchCount).toBe(14_925_373);
+    expect(definitions.get('sixty-seven-digit-sum')?.matchCount).toBe(315_315);
+  });
+});
+
 describe('RNG Roll — Badge-Family Stacking & Rarity', () => {
   it('awards EP independently to every matched badge with no supersededBy property', () => {
     const res = evaluateRoll(123_456);

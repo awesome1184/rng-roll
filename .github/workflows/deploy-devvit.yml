@@ -1,0 +1,62 @@
+name: Deploy RNG Roll to Devvit
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version increment for the uploaded Devvit app
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rng-roll-devvit-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Verify and upload
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build client
+        run: npm run build
+
+      - name: Build server
+        run: npx vite build --config vite.server.config.ts
+
+      - name: Upload new Devvit version
+        env:
+          DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_TOKEN }}
+          DEVVIT_BUMP: ${{ inputs.bump }}
+        run: |
+          if [[ -z "$DEVVIT_AUTH_TOKEN" ]]; then
+            echo "::error::Missing DEVVIT_TOKEN repository secret. Add the full contents of ~/.devvit/token in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          npx --yes devvit@latest upload --bump "$DEVVIT_BUMP"
