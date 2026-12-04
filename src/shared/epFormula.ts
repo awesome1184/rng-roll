@@ -3,8 +3,12 @@ import { BadgeDefinition, MatchedBadge, RarityTierId } from './types';
 export const DOMAIN_SIZE = 1_000_000_000;
 
 /**
- * Information-theoretic EP formula:
- *   EP(b) = round(5 + 3.0 * (-log2(p_b))^2.4)
+ * Probability-weighted badge award:
+ *   p = matchCount / DOMAIN_SIZE
+ *   b = -log2(p)
+ *   EP = round(4 + 0.9 * b^1.5 + 0.000035 * b^7.5)
+ *
+ * Each matching badge contributes its full award independently.
  */
 export function computeEpFromCount(matchCount: number): number {
   const safe = Number.isNaN(matchCount) ? 1 : matchCount;

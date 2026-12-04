@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evaluateRoll, ALL_BADGES } from '../src/shared/badges';
 import { isPrime, analyzeNumber } from '../src/shared/numberAnalyzer';
 import { classifyEpToRarity } from '../src/shared/rarity';
+import { computeEpFromCount } from '../src/shared/epFormula';
 import { computeUpdatedStreak, getEffectiveStreak, getUtcDayWindow } from '../src/shared/utcClock';
 import { generateUnbiasedRoll, ROLL_MAX, ROLL_MIN } from '../src/server/rng';
 
@@ -135,6 +136,20 @@ describe('RNG Roll — Six-Seven badge pack', () => {
     expect(definitions.get('seventy-six-sequence')?.matchCount).toBe(77_919_950);
     expect(definitions.get('sixty-seven-multiple')?.matchCount).toBe(14_925_373);
     expect(definitions.get('sixty-seven-digit-sum')?.matchCount).toBe(315_315);
+  });
+});
+
+describe('RNG Roll — Entropy Point formula', () => {
+  it('matches the documented probability-weighted EP curve', () => {
+    expect(computeEpFromCount(1_000_000_000)).toBe(4);
+    expect(computeEpFromCount(500_000_000)).toBe(5);
+    expect(computeEpFromCount(100_000_000)).toBe(10);
+    expect(computeEpFromCount(1_000_000)).toBe(1111);
+  });
+
+  it('clamps out-of-domain match counts before calculating probability', () => {
+    expect(computeEpFromCount(0)).toBe(computeEpFromCount(1));
+    expect(computeEpFromCount(Number.POSITIVE_INFINITY)).toBe(4);
   });
 });
 
