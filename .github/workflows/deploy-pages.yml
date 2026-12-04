@@ -10,6 +10,7 @@ on:
       - src/**
       - vite.config.ts
       - tsconfig.json
+      - tests/**
 
 permissions:
   contents: read
