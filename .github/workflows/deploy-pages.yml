@@ -2,6 +2,11 @@ name: Deploy RNG Roll to GitHub Pages
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/pages-deploy-trigger
 
 permissions:
   contents: read
