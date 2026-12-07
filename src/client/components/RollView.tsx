@@ -482,7 +482,7 @@ export const RollView: React.FC<RollViewProps> = ({
         : 'Final digit tension...';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div className="daily-roll" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* Context Strip */}
       <div
         style={{
@@ -769,6 +769,7 @@ export const RollView: React.FC<RollViewProps> = ({
         {phase === 'idle' && (
           <button
             type="button"
+            className="roll-button"
             onClick={(e) => {
               e.stopPropagation();
               handleRoll();

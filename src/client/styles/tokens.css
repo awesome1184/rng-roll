@@ -1,21 +1,21 @@
 :root {
-  --bg-canvas: #06080E;
-  --bg-surface: #0D121E;
-  --bg-elevated: #141C2E;
-  --bg-interactive: #1B253B;
+  --bg-canvas: #111619;
+  --bg-surface: #1A2125;
+  --bg-elevated: #252E33;
+  --bg-interactive: #303A40;
 
-  --border-subtle: rgba(56, 189, 248, 0.14);
-  --border-focus: rgba(34, 211, 238, 0.6);
+  --border-subtle: #343F44;
+  --border-focus: rgba(225, 177, 91, 0.65);
 
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-primary: #F1F0E9;
+  --text-secondary: #A5AFB2;
+  --text-muted: #778489;
 
-  --accent-primary: #22D3EE;
-  --accent-primary-hover: #06B6D4;
-  --accent-soft: #67E8F9;
-  --accent-gold: #FBBF24;
-  --accent-tint: rgba(34, 211, 238, 0.13);
+  --accent-primary: #D9A94F;
+  --accent-primary-hover: #E7BD72;
+  --accent-soft: #E7C47F;
+  --accent-gold: #E7BD72;
+  --accent-tint: rgba(217, 169, 79, 0.14);
 
   /* 7-Tier Rarity Palette (Zero brown/muddy tones) */
   --rarity-trash: #7A869A;
@@ -29,8 +29,8 @@
   --status-success: #22C55E;
   --status-warning: #F59E0B;
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 * {
@@ -42,13 +42,7 @@ body {
   margin: 0;
   padding: 0;
   background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.11), transparent 65%),
-    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(251, 191, 36, 0.06), transparent 60%),
-    linear-gradient(rgba(56, 189, 248, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.032) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-  background-attachment: fixed;
+  background-image: none;
   color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -399,4 +393,119 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .number-radiant { animation: none; filter: none; }
+}
+
+
+/* A quieter, more game-like presentation: flat surfaces, one warm accent,
+   and effects reserved for the number reveal itself. */
+.rng-app {
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+}
+.rng-header {
+  background: #151B1E !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid #303A3F !important;
+  box-shadow: none !important;
+}
+.rng-wordmark {
+  color: #F1F0E9;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+.rng-range {
+  color: #A5AFB2;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.rng-nav {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 6px !important;
+}
+.rng-nav button {
+  border-radius: 5px !important;
+  padding: 7px 9px !important;
+  font-weight: 550 !important;
+}
+.demo-notice {
+  background: #20282C !important;
+  border: 1px solid #3A464B !important;
+  border-radius: 6px !important;
+  color: #C1C8C7 !important;
+}
+.demo-notice strong { color: var(--accent-soft) !important; }
+.daily-roll .hero-stage {
+  background: #171E22 !important;
+  border: 1px solid #394449 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.daily-roll .hero-stage::before,
+.daily-roll .hero-stage::after { display: none !important; }
+.daily-roll .rarity-border-persistent,
+.daily-roll .rarity-burst,
+.daily-roll .rarity-pill-upgrade {
+  animation: none !important;
+  box-shadow: none !important;
+}
+.daily-roll .number-radiant {
+  animation: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+.daily-roll .shining-number {
+  animation: none !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #AEB8B8 !important;
+  color: #AEB8B8 !important;
+}
+.daily-roll .digit-slot {
+  background: #101619 !important;
+  border: 1px solid #3A454A !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+.daily-roll .digit-slot.next-lock,
+.daily-roll .digit-slot.locked {
+  background: rgba(217, 169, 79, 0.13) !important;
+  color: #F4E7C8 !important;
+  border-color: #B9914C !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+.daily-roll .roll-progress-bar {
+  background: #293236 !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+}
+.daily-roll .roll-progress-fill {
+  background: var(--accent-primary) !important;
+  border-radius: 2px !important;
+}
+.daily-roll .roll-button {
+  background: #D9A94F !important;
+  border: 1px solid #E6BD72 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  color: #191A18 !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.015em !important;
+}
+.daily-roll .roll-button:hover:not(:disabled) {
+  background: #E7BD72 !important;
+}
+.daily-roll [style*="box-shadow"] { box-shadow: none !important; }
+.daily-roll .badge-reveal-card,
+.daily-roll .badge-row-revealed { box-shadow: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .daily-roll .hero-stage,
+  .daily-roll .digit-slot,
+  .daily-roll .roll-progress-fill { transition: none !important; }
 }

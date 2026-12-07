@@ -137,8 +137,8 @@ export const App: React.FC = () => {
   ];
 
   return (
-    <div style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', paddingBottom: '68px' }}>
-      <header
+    <div className="rng-app" style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', paddingBottom: '68px' }}>
+      <header className="rng-header"
         style={{
           position: 'sticky',
           top: 0,
@@ -162,21 +162,11 @@ export const App: React.FC = () => {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" stroke="#22D3EE" strokeWidth="1.8" fill="rgba(34,211,238,0.1)" />
-              <circle cx="12" cy="12" r="2.6" fill="#FBBF24" />
-              <circle cx="12" cy="6.5" r="1.1" fill="#67E8F9" />
-              <circle cx="12" cy="17.5" r="1.1" fill="#67E8F9" />
-            </svg>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '15px', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              RNG <span style={{ color: 'var(--accent-primary)', textShadow: '0 0 14px rgba(34, 211, 238, 0.45)' }}>Roll</span>
-            </span>
-            <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em', padding: '2px 7px', borderRadius: '4px', background: 'rgba(251, 191, 36, 0.12)', border: '1px solid rgba(251, 191, 36, 0.35)', color: '#FBBF24' }}>
-              0–999M
-            </span>
+            <span className="rng-wordmark">RNG Roll</span>
+            <span className="rng-range">0–999,999,999</span>
           </div>
 
-          <nav style={{ display: 'flex', gap: '3px', flexWrap: 'wrap', background: 'rgba(13, 18, 30, 0.9)', border: '1px solid rgba(56, 189, 248, 0.14)', padding: '3px', borderRadius: '10px' }}>
+          <nav className="rng-nav" style={{ display: 'flex', gap: '3px', flexWrap: 'wrap', background: 'rgba(13, 18, 30, 0.9)', border: '1px solid rgba(56, 189, 248, 0.14)', padding: '3px', borderRadius: '10px' }}>
             {tabs.map((t) => {
               const active = tab === t.id;
               return (
@@ -203,9 +193,10 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      <main style={{ width: '100%', maxWidth: '680px', margin: '0 auto', padding: '16px' }}>
+      <main className="rng-main" style={{ width: '100%', maxWidth: '680px', margin: '0 auto', padding: '16px' }}>
         {demoMode && (
           <div
+            className="demo-notice"
             role="status"
             style={{
               marginBottom: '14px',
