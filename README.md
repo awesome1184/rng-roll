@@ -1,58 +1,55 @@
-# RNG Roll — Reddit Game of the Day Hackathon
+# RNG Roll
 
-**One number. A billion possibilities.**  
-RNG Roll is a daily mathematical discovery game built natively for Reddit using **Devvit Web (v0.15)** and **Interactive Posts**. Every day at `00:00 UTC`, players roll a cryptographically uniform integer from `0` to `999,999,999`, uncover mathematical and digit-pattern badges, earn Entropy Points (EP), and compete on the daily community leaderboard.
+**One number. A billion possibilities.**
 
-## What Makes RNG Roll Distinct from RNGdle
-- **1,000x Larger Number Space (`0–999,999,999`)**: Moves from `10^6` to `10^9` (`1,000,000,000` uniform outcomes), unlocking 9-digit pangrams, 9-digit palindromic primes, large-scale factorizations, and base-2 / base-16 patterns.
-- **Probability-weighted EP**: For a badge with probability `p`, let `b = -log2(p)`. Its award is `round(4 + 0.9 × b^1.5 + 0.000035 × b^7.5)`. Every matched badge contributes its full EP independently; related badges are grouped for discovery and presentation, not suppressed from scoring.
-- **Empirically Calibrated 7-Tier Rarity**: `Trash → Common → Uncommon → Rare → Epic → Anomaly → Mythic` thresholds are calibrated via `scripts/calibrate.mjs` against the actual EP distribution over `[0, 999,999,999]`, strictly independent of integer magnitude.
-- **Native Reddit Integration**: Atomic Redis daily roll enforcement, 4-tab Daily Leaderboards, Community Overview with a Collective Daily Category Goal, one-click Reddit comment sharing, and optional achievement user flair.
-- **Number Reveal Audio**: The supplied 12-second recording plays during the normal 12-second number spin. The original synthesized roll sequence is retained as a fallback; digit-lock ticks, badge chimes, rarity fanfares, mute, and skip controls remain separate.
+RNG Roll gives you one random nine-digit number each day, from **0 to 999,999,999**. Your job is to see what is unusual about it. The game checks the number for mathematical properties and digit patterns, awards badges for the matches, and turns those discoveries into Entropy Points (EP).
 
-## Architecture
-- `src/shared/`: Deterministic Miller-Rabin primality (`[2, 7, 61]` exact for `< 4.75e9`), wheel factorization, 1,149-badge catalog with exact combinatorial/sieve probabilities, related-badge families, and an EP-based rarity classifier.
-- `src/server/`: Devvit Web Express server (`@devvit/web/server`), `crypto.randomInt(0, 1_000_000_000)` CSPRNG, atomic `SET ... NX` + `WATCH/MULTI/EXEC` Redis daily lock, leaderboards, and Reddit API routes.
-- `src/client/`: Mobile-first dark-mode React UI with `tabular-nums` typography, custom geometric SVG badge icons, bundled number-reveal audio, Web Audio badge/rarity effects, Practice Mode, Collection, Stats, and Community views.
+[Open RNG Roll on Devvit](https://developers.reddit.com/apps/rng-roll) · [Source code](https://github.com/awesome1184/rng-roll)
 
-## Commands
-```bash
-npm install
-npm run calibrate   # Re-run empirical EP percentile calibration
-npm run test        # Run Vitest unit & math verification suite
-npm run build       # Reconstruct bundled reveal audio and build client assets
-npm run dev         # Playtest on your Reddit test subreddit via Devvit CLI
-```
+## Your daily roll
 
-## Judge Instructions
-1. Open the pinned **RNG Roll** Interactive Post in the test subreddit.
-2. Press **Roll Daily Number** to experience the animated roll, Web Audio sequence, staggered badge reveals, and rarity classification.
-3. Toggle **Practice Mode** (top-right) to test unlimited unranked rolls without affecting your daily lock or streak.
-4. Explore **Collection**, **Stats**, and **Community** tabs, and test **Share to Reddit** to post your verified roll summary.
+1. Open the Daily tab and press **Roll Daily Number**.
+2. Watch the digits settle into place as the game analyzes the number.
+3. Badges appear for properties the number matches. Each badge has its own EP value.
+4. Your total EP determines the roll's rarity tier.
 
+You get **one official roll per Reddit account per UTC day**. Once it is used, you can still look at the result, your badges, and your stats, but you cannot generate another official result until the next reset.
 
-## Six-Seven badges
+The number is selected uniformly from the full range. A larger number is not automatically better or rarer.
 
-Eight additional badges recognize the Six-Seven theme:
+## Badges and Entropy Points
 
-- **Six-Seven** — the decimal digits contain the consecutive sequence `67`.
-- **Seven-Six** — the decimal digits contain the reversed sequence `76`.
-- **Sixty-Seven Club** — the roll is a positive multiple of 67.
-- **Digit Sum: 67** — the decimal digits sum to 67.
-- **Sixty-Seven** — the roll is exactly 67.
-- **67th Prime** — the roll is 331, the 67th prime.
-- **67 Squared** — the roll is 4,489, equal to 67².
-- **67th Triangular** — the roll is 2,278, the 67th triangular number.
+A number can match several badges at once. Badges cover different kinds of patterns, including:
 
-## GitHub Actions deployment
+- **Everyday digit patterns:** repeated digits, sequences, palindromes, and other recognizable arrangements.
+- **Number theory:** primes, factors, divisibility, and special integer sequences.
+- **Other bases:** patterns that appear when the number is written in binary, hexadecimal, or other bases.
+- **Special collections:** themed discoveries, including the Six-Seven badges.
 
-A manual workflow is available at **Actions → Deploy RNG Roll to Devvit → Run workflow**. Choose a patch, minor, or major upload bump. The workflow only runs from `main` and only uploads after type-checking, tests, and client/server builds pass. Pushing commits does not automatically deploy a Devvit version.
+Every matched badge contributes its own EP. Rarer mathematical properties are generally worth more, and multiple matches can add up to a much stronger result.
 
-Before the first run, add a repository Actions secret named `DEVVIT_TOKEN` containing the complete contents of `~/.devvit/token` from a logged-in Devvit CLI session. Run `npx devvit login` locally to create or refresh the token. The workflow exposes that secret to the CLI as `DEVVIT_AUTH_TOKEN`. It runs `devvit upload`, which creates a private uploaded build; it does not submit the app for Reddit review. Use `npx devvit publish` separately when a version is ready for review.
+## Rarity tiers
 
+Your total EP places the roll in one of seven tiers:
 
-## GitHub Pages static demo
+**Trash → Common → Uncommon → Rare → Epic → Anomaly → Mythic**
 
-The browser-only demo uses the same badge catalog and `evaluateRoll()` scoring logic as the Devvit game. It saves the demo player's daily roll, badge collection, and lifetime statistics in this browser's local storage. The daily roll resets at 00:00 UTC. Community-wide rankings, Reddit authentication, flair, and posting are intentionally unavailable in this static build; none of the demo data is sent to Reddit.
+Rarity is based on the EP earned from the badges, not on how large the number is. A small number can beat a much larger one if it has more interesting structure.
 
-Deploy manually from **Actions → Deploy RNG Roll to GitHub Pages → Run workflow**. The Pages site is `https://awesome1184.github.io/rng-roll/`. This workflow is separate from the Devvit upload workflow and does not run automatically when code is pushed.
+## Explore the other tabs
+
+- **Collection:** Browse discovered and undiscovered badges, search by name, and see what you still have to find.
+- **Stats:** Track official rolls, lifetime EP, personal records, streaks, and badge discoveries.
+- **Community:** Compare daily results and see which badges the subreddit is discovering most often.
+
+You can share your daily result to Reddit as a comment. You can also sync an achievement-based user flair when the subreddit allows it.
+
+## Practice and reset
+
+Use **Practice Mode** to experiment with extra rolls without consuming your official daily roll or changing your ranked stats.
+
+The official daily roll resets at **00:00 UTC**. Your collection and lifetime statistics carry over; only the daily result and daily rankings reset.
+
+## Browser demo
+
+The browser-only demo saves its rolls, discoveries, and statistics in that browser. It does not connect to Reddit, submit comments, set flair, or share community-wide rankings. Official results are recorded by the Reddit app.
