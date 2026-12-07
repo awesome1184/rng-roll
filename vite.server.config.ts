@@ -7,6 +7,12 @@ export default defineConfig({
       '@shared': path.resolve(__dirname, 'src/shared'),
     },
   },
+  // Devvit runs the server as a single CommonJS bundle. Vite externalizes
+  // dependencies by default for SSR, which leaves require("express") in the
+  // uploaded artifact and fails when the compute container starts.
+  ssr: {
+    noExternal: true,
+  },
   build: {
     ssr: path.resolve(__dirname, 'src/server/index.ts'),
     outDir: path.resolve(__dirname, 'dist/server'),
