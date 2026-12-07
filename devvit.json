@@ -27,9 +27,6 @@
       "asUser": ["SUBMIT_COMMENT", "SUBMIT_POST"]
     }
   },
-  "triggers": {
-    "onAppInstall": "/internal/triggers/app-install"
-  },
   "scheduler": {
     "tasks": {
       "daily-summary": {
