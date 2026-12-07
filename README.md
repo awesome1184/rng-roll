@@ -46,8 +46,6 @@ You can share your daily result to Reddit as a comment. You can also sync an ach
 
 ## Practice and reset
 
-Use **Practice Mode** to experiment with extra rolls without consuming your official daily roll or changing your ranked stats.
-
 The official daily roll resets at **00:00 UTC**. Your collection and lifetime statistics carry over; only the daily result and daily rankings reset.
 
 ## Browser demo
