@@ -1,0 +1,884 @@
+Badges compiled from awesome1184/rng-roll main as of 2026-12-08
+Non-exact badges: 877
+Exact-number-only badges excluded: 271
+Missing examples: 1
+Rarity and EP use src/shared/epFormula.ts.
+
+Badge ID,Badge,Category,Matching rolls (1B domain),Rarity,EP,Example roll,Explanation,Source file
+dr-1,The Monad Echo,math,111111111,Common,9,1,"Digital root equals 1 (n > 0, n ≡ 1 mod 9).",badgePacks/mathAndTheory.ts
+dr-2,The Dyad Pulse,math,111111111,Common,9,2,"Digital root equals 2 (n > 0, n ≡ 2 mod 9).",badgePacks/mathAndTheory.ts
+dr-3,The Triad Spark,math,111111111,Common,9,3,"Digital root equals 3 (n > 0, n ≡ 3 mod 9).",badgePacks/mathAndTheory.ts
+dr-4,The Tetrad Anchor,math,111111111,Common,9,4,"Digital root equals 4 (n > 0, n ≡ 4 mod 9).",badgePacks/mathAndTheory.ts
+dr-5,The Pentad Drift,math,111111111,Common,9,5,"Digital root equals 5 (n > 0, n ≡ 5 mod 9).",badgePacks/mathAndTheory.ts
+dr-6,The Hexad Bloom,math,111111111,Common,9,6,"Digital root equals 6 (n > 0, n ≡ 6 mod 9).",badgePacks/mathAndTheory.ts
+dr-7,The Heptad Veil,math,111111111,Common,9,7,"Digital root equals 7 (n > 0, n ≡ 7 mod 9).",badgePacks/mathAndTheory.ts
+dr-8,The Octad Loop,math,111111111,Common,9,8,"Digital root equals 8 (n > 0, n ≡ 8 mod 9).",badgePacks/mathAndTheory.ts
+dr-9,The Ennead Crown,math,111111111,Common,9,9,"Digital root equals 9 (n > 0, divisible by 9).",badgePacks/mathAndTheory.ts
+pythagorean-prime,Pythagorean Beacon,number-theory,25423491,Uncommon,24,5,Prime congruent to 1 mod 4 (expressible as a² + b²).,badgePacks/mathAndTheory.ts
+gaussian-prime,Gaussian Fortress,number-theory,25424042,Uncommon,24,3,Prime congruent to 3 mod 4.,badgePacks/mathAndTheory.ts
+eisenstein-prime,Eisenstein Lattice,number-theory,25424150,Uncommon,24,2,Prime congruent to 2 mod 3.,badgePacks/mathAndTheory.ts
+hexagonal-prime,Hexagonal Prime,number-theory,25423383,Uncommon,24,7,Prime congruent to 1 mod 6.,badgePacks/mathAndTheory.ts
+clockwork-prime,Clockwork Prime,number-theory,6356000,Rare,126,23,Prime congruent to 23 mod 24.,badgePacks/mathAndTheory.ts
+seven-tailed-prime,Seven-Tailed Prime,number-theory,12711500,Uncommon,53,7,Prime ending in digit 7.,badgePacks/mathAndTheory.ts
+mod8-one,Octal Spark,math,125000000,Common,9,1,Remainder 1 modulo 8.,badgePacks/mathAndTheory.ts
+mod8-seven,Seven-Eighths Ghost,math,125000000,Common,9,7,Remainder 7 modulo 8.,badgePacks/mathAndTheory.ts
+mod12-zenith,Midnight Chime,math,83333334,Uncommon,11,12,Divisible by 12.,badgePacks/mathAndTheory.ts
+mod12-one,Clock-One Lane,number-theory,83333334,Uncommon,11,1,Remainder 1 modulo 12.,badgePacks/mathAndTheory.ts
+mod12-eleven,Clock-Eleven Lane,number-theory,83333333,Uncommon,11,11,Remainder 11 modulo 12.,badgePacks/mathAndTheory.ts
+mod24-full,Full Day Cycle,math,41666667,Uncommon,16,24,Divisible by 24.,badgePacks/mathAndTheory.ts
+mod24-mirror,Twenty-Four Mirror,number-theory,83333333,Uncommon,11,1,Congruent to ±1 mod 24.,badgePacks/mathAndTheory.ts
+mod64-bound,64-Bit Boundary,math,15625000,Uncommon,41,64,Divisible by 64.,badgePacks/mathAndTheory.ts
+mod97-iban,IBAN Sentinel,math,10309279,Uncommon,68,1,Remainder 1 modulo 97 (ISO 7064).,badgePacks/mathAndTheory.ts
+mod100-end,Century Stamp,math,10000000,Rare,71,100,Divisible by 100 (ends in 00).,badgePacks/mathAndTheory.ts
+mod360-circle,Full Circle 360,math,2777778,Rare,351,360,Divisible by 360.,badgePacks/mathAndTheory.ts
+mod999-tri,Triplet Nine-Nine-Nine,number-theory,1001002,Rare,1110,999,Divisible by 999.,badgePacks/mathAndTheory.ts
+mod1000-gate,Millennium Gate,math,1000000,Rare,1111,1000,"Divisible by 1,000.",badgePacks/mathAndTheory.ts
+mod1001-chord,Scheherazade's Chord,number-theory,999001,Rare,1112,1001,"Divisible by 1,001 (7 × 11 × 13).",badgePacks/mathAndTheory.ts
+luhn-valid,Luhn Verified,math,100000000,Uncommon,10,18,Passes the Luhn mod-10 payment card checksum.,badgePacks/mathAndTheory.ts
+isbn10-valid,Librarian's Seal,math,90909091,Uncommon,10,19,Weighted positional sum ∑(L − i)·dᵢ ≡ 0 mod 11.,badgePacks/mathAndTheory.ts
+tail-sum-mirror,Tail-Sum Mirror,math,100000000,Uncommon,10,1,Last digit matches the last digit of its digit sum.,badgePacks/mathAndTheory.ts
+fermat-pseudo-2,Fermat's Masquerade,number-theory,5597,Anomaly,72008,341,Composite odd n satisfying 2^(n−1) ≡ 1 mod n.,badgePacks/mathAndTheory.ts
+sunzi-riddle,Sunzi's Riddle,number-theory,9523810,Rare,75,23,Satisfies n ≡ 23 mod 105 (CRT classic).,badgePacks/mathAndTheory.ts
+even,Even Tide,number-theory,500000000,Trash,5,2,Divisible by 2.,badgePacks/mathAndTheory.ts
+odd,Odd Spark,number-theory,500000000,Trash,5,1,Odd integer (n mod 2 = 1).,badgePacks/mathAndTheory.ts
+mult-3,Triple Step,number-theory,333333334,Common,6,3,Divisible by 3.,badgePacks/mathAndTheory.ts
+mult-4,Fourfold Frame,number-theory,250000000,Common,7,4,Divisible by 4.,badgePacks/mathAndTheory.ts
+mult-5,Five-Star Beat,number-theory,200000000,Common,7,5,Divisible by 5.,badgePacks/mathAndTheory.ts
+mult-6,Hex Harmonic,number-theory,166666667,Common,8,6,Divisible by 6.,badgePacks/mathAndTheory.ts
+mult-7,Heptagonal Beat,number-theory,142857143,Common,8,7,Divisible by 7.,badgePacks/mathAndTheory.ts
+mult-8,Octave Pulse,number-theory,125000000,Common,9,8,Divisible by 8.,badgePacks/mathAndTheory.ts
+mult-10,Decade Anchor,number-theory,100000000,Uncommon,10,10,Divisible by 10.,badgePacks/mathAndTheory.ts
+mult-11,Alternating Zero,number-theory,90909091,Uncommon,10,11,Divisible by 11.,badgePacks/mathAndTheory.ts
+mult-13,Baker's Dozen,number-theory,76923077,Uncommon,11,13,Divisible by 13.,badgePacks/mathAndTheory.ts
+mult-15,Quarter-Hour,number-theory,66666667,Uncommon,12,15,Divisible by 15.,badgePacks/mathAndTheory.ts
+mult-17,Gauss's Heptadecagon,number-theory,58823530,Uncommon,13,17,Divisible by Fermat prime 17.,badgePacks/mathAndTheory.ts
+mult-19,Metonic Cycle,number-theory,52631579,Uncommon,14,19,Divisible by 19.,badgePacks/mathAndTheory.ts
+mult-23,Enigma Twenty-Three,number-theory,43478261,Uncommon,16,23,Divisible by 23.,badgePacks/mathAndTheory.ts
+mult-25,Quarter Century,number-theory,40000000,Uncommon,17,25,Divisible by 25.,badgePacks/mathAndTheory.ts
+mult-29,Lunar Twenty-Nine,number-theory,34482759,Uncommon,19,29,Divisible by 29.,badgePacks/mathAndTheory.ts
+mult-37,Repunit Breaker,number-theory,27027028,Uncommon,23,37,Divisible by 37.,badgePacks/mathAndTheory.ts
+mult-42,Cosmic Divisor,number-theory,23809524,Uncommon,26,42,Divisible by 42.,badgePacks/mathAndTheory.ts
+mult-50,Half-Century,number-theory,20000000,Uncommon,31,50,Divisible by 50.,badgePacks/mathAndTheory.ts
+mult-73,Sheldon's Echo,number-theory,13698631,Uncommon,48,73,Divisible by 73.,badgePacks/mathAndTheory.ts
+mult-111,Repunit Echo,number-theory,9009010,Rare,81,111,Divisible by 111.,badgePacks/mathAndTheory.ts
+mult-137,Fine-Structure Key,number-theory,7299271,Rare,106,137,Divisible by 137.,badgePacks/mathAndTheory.ts
+zero-one,Identity Element,math,2,Mythic,3166090,1,Additive (0) or multiplicative (1) identity.,badgePacks/mathAndTheory.ts
+prime,Prime Number,math,50847534,Uncommon,14,2,Indivisible integer ≥ 2.,badgePacks/mathAndTheory.ts
+composite,Composite Number,math,949152464,Trash,4,4,Integer ≥ 4 with proper factors.,badgePacks/mathAndTheory.ts
+semiprime,Semiprime Pair,number-theory,160788536,Common,8,4,Product of exactly 2 primes (Ω(n) = 2).,badgePacks/mathAndTheory.ts
+sphenic,Tri-Prime Weaver,number-theory,203800000,Common,7,30,Sphenic: product of 3 distinct primes.,badgePacks/mathAndTheory.ts
+squarefree,Pure Radical,number-theory,607927102,Trash,5,1,Squarefree (no repeated prime factors).,badgePacks/mathAndTheory.ts
+squareful,Square-Rooted,number-theory,392072875,Trash,5,4,Contains at least one squared prime factor.,badgePacks/mathAndTheory.ts
+omega-dist-4,Quad-Prime Mosaic,number-theory,269496000,Common,6,210,Exactly 4 distinct prime factors.,badgePacks/mathAndTheory.ts
+omega-dist-5,Penta-Prime Codex,number-theory,114505667,Common,9,2310,Exactly 5 distinct prime factors.,badgePacks/mathAndTheory.ts
+omega-dist-6p,Hexa-Prime Leviathan,number-theory,26131333,Uncommon,24,102334155,6 or more distinct prime factors.,badgePacks/mathAndTheory.ts
+omega-big-3,Cubic Factor (Ω=3),number-theory,229773667,Common,7,8,Total prime exponent sum Ω(n) = 3.,badgePacks/mathAndTheory.ts
+omega-big-4,Quartic Factor (Ω=4),number-theory,212777000,Common,7,16,Total prime exponent sum Ω(n) = 4.,badgePacks/mathAndTheory.ts
+omega-big-5,Quintic Factor (Ω=5),number-theory,150626000,Common,8,32,Total prime exponent sum Ω(n) = 5.,badgePacks/mathAndTheory.ts
+omega-big-6,Sextic Factor (Ω=6),number-theory,91537333,Uncommon,10,64,Total prime exponent sum Ω(n) = 6.,badgePacks/mathAndTheory.ts
+omega-big-7,Septic Factor (Ω=7),number-theory,50787000,Uncommon,14,128,Total prime exponent sum Ω(n) = 7.,badgePacks/mathAndTheory.ts
+omega-big-8p,Octic+ Cascade (Ω≥8),number-theory,52868333,Uncommon,14,256,Total prime exponent sum Ω(n) ≥ 8.,badgePacks/mathAndTheory.ts
+powerful,Powerful Titan,number-theory,67230,Epic,12857,1,Every prime factor has exponent ≥ 2.,badgePacks/mathAndTheory.ts
+achilles,Achilles' Heel,number-theory,34561,Anomaly,21216,72,Powerful number that is not a perfect power.,badgePacks/mathAndTheory.ts
+blum-int,Blum's Vault,number-theory,38382333,Uncommon,17,21,Product of two distinct primes both ≡ 3 mod 4.,badgePacks/mathAndTheory.ts
+twin-prime,Twin Prime,number-theory,6849011,Rare,115,3,Prime p where p − 2 or p + 2 is prime.,badgePacks/mathAndTheory.ts
+cousin-prime,Cousin Prime,number-theory,6849359,Rare,115,3,Prime p where p − 4 or p + 4 is prime.,badgePacks/mathAndTheory.ts
+sexy-prime,Hex-Gap Prime,number-theory,12939931,Uncommon,52,5,Prime p where p − 6 or p + 6 is prime.,badgePacks/mathAndTheory.ts
+isolated-prime,Lone Wolf Prime,number-theory,43998523,Uncommon,15,2,Prime with neither p − 2 nor p + 2 prime.,badgePacks/mathAndTheory.ts
+sophie-germain,Sophie's Torch,number-theory,3308859,Rare,284,2,Prime p where 2p + 1 is prime.,badgePacks/mathAndTheory.ts
+safe-prime,Safe Citadel,number-theory,1775675,Rare,592,5,Prime p where (p − 1)/2 is prime.,badgePacks/mathAndTheory.ts
+chen-prime,Chen's Twin,number-theory,14176573,Uncommon,46,2,Prime p where p + 2 is prime or semiprime.,badgePacks/mathAndTheory.ts
+emirp,Mirror Emirp,math,4809260,Rare,179,13,Non-palindromic prime whose reversal is also prime.,badgePacks/mathAndTheory.ts
+palindromic-prime,Palindromic Prime,math,5953,Anomaly,69301,2,Prime that reads the same forwards and backwards.,badgePacks/mathAndTheory.ts
+left-trunc-prime,Left-Shear Prime,math,2166,Anomaly,126876,2,Zero-free prime remaining prime as leading digits are stripped.,badgePacks/mathAndTheory.ts
+right-trunc-prime,Right-Shear Prime,math,83,Mythic,676452,2,Remains prime as trailing digits are stripped.,badgePacks/mathAndTheory.ts
+circular-prime,Ouroboros Prime,math,55,Mythic,815484,2,Every cyclic digit rotation is prime.,badgePacks/mathAndTheory.ts
+cuban-prime,Cuban Prime,number-theory,3325,Anomaly,98766,7,Prime difference of two consecutive cubes.,badgePacks/mathAndTheory.ts
+pierpont-prime,Pierpont Prime,number-theory,65,Mythic,756317,2,Prime p where p − 1 is 3-smooth.,badgePacks/mathAndTheory.ts
+smith-number,Agent Smith,math,25073000,Uncommon,25,4,Composite whose digit sum equals digit sum of its prime factors.,badgePacks/mathAndTheory.ts
+hoax-number,The Great Hoax,math,29799667,Uncommon,21,22,Composite whose digit sum equals digit sum of distinct prime factors.,badgePacks/mathAndTheory.ts
+smooth-3,Harmonic Triad (3-Smooth),number-theory,306,Mythic,361914,1,All prime factors ≤ 3.,badgePacks/mathAndTheory.ts
+smooth-5,Hamming Regular (5-Smooth),number-theory,1529,Anomaly,154588,1,All prime factors ≤ 5.,badgePacks/mathAndTheory.ts
+smooth-7,Humble Seven (7-Smooth),number-theory,5193,Anomaly,75419,1,All prime factors ≤ 7.,badgePacks/mathAndTheory.ts
+smooth-11,Eleven-Bound (11-Smooth),number-theory,12866,Anomaly,42202,1,All prime factors ≤ 11.,badgePacks/mathAndTheory.ts
+smooth-13,Thirteen-Bound (13-Smooth),number-theory,27364,Anomaly,25103,1,All prime factors ≤ 13.,badgePacks/mathAndTheory.ts
+rough-5,Five-Rough Granite,number-theory,333333332,Common,6,5,Coprime to 6 (all prime factors ≥ 5).,badgePacks/mathAndTheory.ts
+rough-7,Seven-Rough Bastion,number-theory,266666665,Common,6,7,Coprime to 30 (all prime factors ≥ 7).,badgePacks/mathAndTheory.ts
+rough-11,Eleven-Rough Monolith,number-theory,228571427,Common,7,11,Coprime to 210 (all prime factors ≥ 11).,badgePacks/mathAndTheory.ts
+rough-13,Thirteen-Rough Obelisk,number-theory,207792206,Common,7,13,Coprime to 2310 (all prime factors ≥ 13).,badgePacks/mathAndTheory.ts
+lpf-gt-1000,Millennial Core,number-theory,940722333,Trash,4,1009,"Largest prime factor > 1,000.",badgePacks/mathAndTheory.ts
+lpf-gt-100000,Centum-Kilo Core,number-theory,565909000,Trash,5,514229,"Largest prime factor > 100,000.",badgePacks/mathAndTheory.ts
+lpf-lt-100,Century-Capped,number-theory,2932333,Rare,329,2,All prime factors < 100.,badgePacks/mathAndTheory.ts
+unusual-num,Top-Heavy Unusual,number-theory,670893000,Trash,4,6,Composite whose largest prime factor > √n.,badgePacks/mathAndTheory.ts
+mono-tail-pf,Mono-Tail Factors,math,43356000,Uncommon,16,39,2+ distinct prime factors all ending in the same digit.,badgePacks/mathAndTheory.ts
+deficient,Lean Divisor,number-theory,752389040,Trash,4,1,Deficient: proper divisor sum < n.,badgePacks/mathAndTheory.ts
+abundant,Overflowing Divisors,number-theory,247610954,Common,7,12,Abundant: proper divisor sum > n.,badgePacks/mathAndTheory.ts
+perfect-num,Perfect Number,number-theory,5,Mythic,2228491,6,Proper divisors sum exactly to n.,badgePacks/mathAndTheory.ts
+highly-composite,Highly Composite,number-theory,66,Mythic,751100,1,More divisors than any smaller positive integer.,badgePacks/mathAndTheory.ts
+div-count-ge-32,Divisor Hydra (32+),number-theory,65000000,Uncommon,12,840,Has at least 32 positive divisors.,badgePacks/mathAndTheory.ts
+div-count-ge-100,Centurion Divisors,number-theory,3500000,Rare,265,14930352,Has at least 100 positive divisors.,badgePacks/mathAndTheory.ts
+perfect-square,Perfect Square,math,31623,Anomaly,22629,1,Square of an integer (k²).,badgePacks/mathAndTheory.ts
+perfect-cube,Perfect Cube,math,1000,Mythic,195351,1,Cube of an integer (k³).,badgePacks/mathAndTheory.ts
+fibonacci,Fibonacci Number,math,44,Mythic,900750,1,Member of the Fibonacci sequence.,badgePacks/mathAndTheory.ts
+lucas,Shadow of Fibonacci,math,44,Mythic,900750,1,"Lucas number (2, 1, 3, 4, 7, 11, ...).",badgePacks/mathAndTheory.ts
+pell,Silver Ratio Climber,math,25,Mythic,1152190,1,"Pell number (0, 1, 2, 5, 12, 29, ...).",badgePacks/mathAndTheory.ts
+pell-lucas,Twin Silver Echo,math,23,Mythic,1193992,2,Pell-Lucas number.,badgePacks/mathAndTheory.ts
+tribonacci,Three-Step Echo,math,35,Mythic,996115,1,Tribonacci number (sum of previous 3).,badgePacks/mathAndTheory.ts
+tetranacci,Fourfold Cascade,math,33,Mythic,1022005,1,Tetranacci number (sum of previous 4).,badgePacks/mathAndTheory.ts
+pentanacci,Five-Memory Chain,math,32,Mythic,1035775,1,Pentanacci number (sum of previous 5).,badgePacks/mathAndTheory.ts
+padovan,Spiral Architect,math,72,Mythic,721960,1,Padovan sequence P(n−2) + P(n−3).,badgePacks/mathAndTheory.ts
+perrin,Plastic Pseudoprime,math,71,Mythic,726577,2,"Perrin sequence (3, 0, 2, ...).",badgePacks/mathAndTheory.ts
+jacobsthal,Double-Back Ladder,math,31,Mythic,1050151,1,Jacobsthal J(n−1) + 2J(n−2).,badgePacks/mathAndTheory.ts
+jacobsthal-lucas,Alternating Power Twin,math,30,Mythic,1065179,1,Jacobsthal-Lucas 2^n + (−1)^n.,badgePacks/mathAndTheory.ts
+leonardo,Heap Master,math,42,Mythic,919468,1,Leonardo number L(n−1) + L(n−2) + 1.,badgePacks/mathAndTheory.ts
+narayana,Eternal Herd,math,54,Mythic,822221,1,Narayana’s cows a(n−1) + a(n−3).,badgePacks/mathAndTheory.ts
+catalan,Bracket Weaver,math,18,Mythic,1324587,1,"Catalan number C(2k,k)/(k+1).",badgePacks/mathAndTheory.ts
+bell,Set Partitioner,math,14,Mythic,1471160,1,Bell number (set partitions).,badgePacks/mathAndTheory.ts
+motzkin,Chord Crosser,math,22,Mythic,1216810,1,Motzkin number (non-crossing circle chords).,badgePacks/mathAndTheory.ts
+fubini,Podium Tie-Maker,math,10,Mythic,1689283,1,Ordered Bell (Fubini) number.,badgePacks/mathAndTheory.ts
+sylvester,Egyptian Fraction Giant,math,6,Mythic,2073928,2,Sylvester’s sequence.,badgePacks/mathAndTheory.ts
+primorial,Primorial Titan,math,9,Mythic,1763106,2,Product of the first k primes (p#).,badgePacks/mathAndTheory.ts
+euclid-num,Euclid's Proof,math,9,Mythic,1763106,3,Primorial plus 1 (p# + 1).,badgePacks/mathAndTheory.ts
+kummer-num,Kummer's Shadow,math,9,Mythic,1763106,1,Primorial minus 1 (p# − 1).,badgePacks/mathAndTheory.ts
+factorial,Factorial Milestone,math,12,Mythic,1567852,1,Exact factorial k!.,badgePacks/mathAndTheory.ts
+double-factorial,Double Factorial,math,19,Mythic,1294765,1,Double factorial k!!.,badgePacks/mathAndTheory.ts
+superfactorial,Superfactorial,math,6,Mythic,2073928,1,Product of first k factorials.,badgePacks/mathAndTheory.ts
+hyperfactorial,Hyperfactorial,math,5,Mythic,2228491,1,Product 1^1 · 2^2 · ... · k^k.,badgePacks/mathAndTheory.ts
+factorion,Factorion,math,4,Mythic,2431168,1,Equals sum of factorials of its digits.,badgePacks/mathAndTheory.ts
+triangular,Bowling Pin,math,44721,Anomaly,17543,1,Triangular number k(k+1)/2.,badgePacks/mathAndTheory.ts
+pentagonal,Five-Sided Figurate,math,25820,Anomaly,26161,1,Pentagonal number k(3k−1)/2.,badgePacks/mathAndTheory.ts
+hexagonal,Honeycomb Frame,math,22360,Anomaly,28950,1,Hexagonal number k(2k−1).,badgePacks/mathAndTheory.ts
+heptagonal,Septagon Builder,math,20000,Anomaly,31285,1,Heptagonal number k(5k−3)/2.,badgePacks/mathAndTheory.ts
+octagonal,Stop-Sign Figurate,math,18257,Anomaly,33315,1,Octagonal number k(3k−2).,badgePacks/mathAndTheory.ts
+nonagonal,Enneagon Lattice,math,16903,Anomaly,35118,1,Nonagonal number k(7k−5)/2.,badgePacks/mathAndTheory.ts
+decagonal,Tenfold Ring,math,15811,Anomaly,36748,1,Decagonal number k(4k−3).,badgePacks/mathAndTheory.ts
+centered-tri,Tri-Core Ripple,math,25820,Anomaly,26161,1,Centered triangular number.,badgePacks/mathAndTheory.ts
+centered-sq,Diamond Quilt,math,22361,Anomaly,28949,1,Centered square number 2k²+2k+1.,badgePacks/mathAndTheory.ts
+centered-hex,Hex-Tile Hive,math,18257,Anomaly,33315,1,Centered hexagonal number 3k(k+1)+1.,badgePacks/mathAndTheory.ts
+star-num,Six-Pointed Star,math,12910,Anomaly,42106,1,Star number 6k(k+1)+1.,badgePacks/mathAndTheory.ts
+pronic,Almost Square,math,31623,Anomaly,22629,2,Pronic number k(k+1).,badgePacks/mathAndTheory.ts
+lazy-caterer,Pizza Slicer,math,44721,Anomaly,17543,1,Lazy caterer k(k+1)/2 + 1.,badgePacks/mathAndTheory.ts
+cake-num,3D Bakery Cut,math,1818,Anomaly,140220,1,Cake number (k³+5k+6)/6.,badgePacks/mathAndTheory.ts
+tetrahedral,Cannonball Stack,math,1816,Anomaly,140307,1,Tetrahedral number.,badgePacks/mathAndTheory.ts
+sq-pyramidal,Pharaoh's Pyramid,math,1441,Anomaly,159792,1,Square pyramidal number.,badgePacks/mathAndTheory.ts
+centered-cube,Crystal Lattice,math,794,Mythic,221174,1,Centered cube k³+(k+1)³.,badgePacks/mathAndTheory.ts
+octahedral,Eight-Faced Gem,math,1144,Anomaly,181533,1,Octahedral number.,badgePacks/mathAndTheory.ts
+stella-oct,Star Tetrahedron,math,793,Mythic,221323,1,Stella octangula number.,badgePacks/mathAndTheory.ts
+dodecahedral,Dodecahedral Solid,math,606,Mythic,255140,1,Dodecahedral figurate.,badgePacks/mathAndTheory.ts
+icosahedral,Icosahedral Solid,math,737,Mythic,230122,1,Icosahedral figurate.,badgePacks/mathAndTheory.ts
+pentatope,4D Simplex,math,392,Mythic,319437,1,"Pentatope number C(k+3,4).",badgePacks/mathAndTheory.ts
+sq-triangular,Euler's Double Figurate,math,7,Mythic,1950583,1,Both a square and a triangular number.,badgePacks/mathAndTheory.ts
+mersenne,Mersenne Beacon,math,10,Mythic,1689283,3,Mersenne number 2^p − 1.,badgePacks/mathAndTheory.ts
+fermat,Constructible Titan,math,5,Mythic,2228491,3,Fermat number 2^(2^k)+1.,badgePacks/mathAndTheory.ts
+repunit,Decimal Repunit,math,8,Mythic,1848928,11,"All-1s decimal number (11, 111, ...).",badgePacks/mathAndTheory.ts
+cullen,Cullen Giant,math,26,Mythic,1132970,1,Cullen number k·2^k + 1.,badgePacks/mathAndTheory.ts
+woodall,Woodall Shadow,math,25,Mythic,1152190,1,Woodall number k·2^k − 1.,badgePacks/mathAndTheory.ts
+thabit,Thabit Ibn Qurra,math,29,Mythic,1080913,2,Thabit number 3·2^k − 1.,badgePacks/mathAndTheory.ts
+carol,Carol Number,math,14,Mythic,1471160,7,(2^k − 1)² − 2.,badgePacks/mathAndTheory.ts
+kynea,Kynea Number,math,15,Mythic,1429587,7,(2^k + 1)² − 2.,badgePacks/mathAndTheory.ts
+pow3,Power of Three,math,19,Mythic,1294765,1,Exact power of 3 (3^k).,badgePacks/mathAndTheory.ts
+pow5,Power of Five,math,13,Mythic,1516979,1,Exact power of 5 (5^k).,badgePacks/mathAndTheory.ts
+pow6,Power of Six,math,12,Mythic,1567852,1,Exact power of 6 (6^k).,badgePacks/mathAndTheory.ts
+pow7,Power of Seven,math,11,Mythic,1624825,1,Exact power of 7 (7^k).,badgePacks/mathAndTheory.ts
+pow11,Power of Eleven,math,9,Mythic,1763106,1,Exact power of 11 (11^k).,badgePacks/mathAndTheory.ts
+pow12,Power of Twelve,math,9,Mythic,1763106,1,Exact power of 12 (12^k).,badgePacks/mathAndTheory.ts
+happy-num,Blissful Transmuter,number-theory,145674807,Common,8,1,Happy number: iterated sum of squared digits reaches 1.,badgePacks/mathAndTheory.ts
+sad-num,Melancholy Loop,number-theory,854325192,Trash,4,2,Unhappy number: trapped in the 4-cycle.,badgePacks/mathAndTheory.ts
+narcissistic,Mirror of Narcissus,number-theory,32,Mythic,1035775,1,Armstrong number: sum of d_i^L = n.,badgePacks/mathAndTheory.ts
+munchausen,Baron's Bootstraps,number-theory,4,Mythic,2431168,1,Equals sum of d_i^d_i (with 0^0=0).,badgePacks/mathAndTheory.ts
+automorphic,Self-Echoing Square,number-theory,18,Mythic,1324587,1,Automorphic: n² ends in n.,badgePacks/mathAndTheory.ts
+trimorphic,Cubic Chimera,number-theory,98,Mythic,626445,1,Trimorphic: n³ ends in n.,badgePacks/mathAndTheory.ts
+kaprekar,Kaprekar Split,number-theory,102,Mythic,614893,1,Square splits into two parts summing to n.,badgePacks/mathAndTheory.ts
+spy-num,Double Agent (Spy),digits,550,Mythic,268385,1,Digit sum equals digit product.,badgePacks/mathAndTheory.ts
+zuckerman,Zuckerman Crucible,number-theory,8403,Anomaly,55737,1,Divisible by its non-zero digit product.,badgePacks/mathAndTheory.ts
+harshad,Harshad Vessel,number-theory,61574509,Uncommon,12,1,Divisible by its digit sum.,badgePacks/mathAndTheory.ts
+moran,Moran Elixir,number-theory,4935949,Rare,173,18,Harshad number where n / digitSum is prime.,badgePacks/mathAndTheory.ts
+strong-harshad,Recursive Harshad,number-theory,3376096,Rare,277,1,Harshad where n / digitSum is also Harshad.,badgePacks/mathAndTheory.ts
+mult-pers-2,Double Distillation,digits,435846750,Trash,5,25,Multiplicative persistence ≥ 2.,badgePacks/mathAndTheory.ts
+mult-pers-3,Triple Distillation,digits,103401734,Common,10,39,Multiplicative persistence ≥ 3.,badgePacks/mathAndTheory.ts
+mult-pers-4,Quadruple Crucible,digits,45545645,Uncommon,15,77,Multiplicative persistence ≥ 4.,badgePacks/mathAndTheory.ts
+mult-pers-5,Quintessential Essence,digits,20864720,Uncommon,30,679,Multiplicative persistence ≥ 5.,badgePacks/mathAndTheory.ts
+mult-pers-6,Hexagonal Alembic,digits,6961650,Rare,112,6788,Multiplicative persistence ≥ 6.,badgePacks/mathAndTheory.ts
+mult-pers-8,Philosopher's Persistence,digits,1984431,Rare,521,28492776,Multiplicative persistence ≥ 8.,badgePacks/mathAndTheory.ts
+add-pers-1,Single Reduction,digits,48610,Anomaly,16479,10,"Additive persistence = 1 (n ≥ 10, digitSum < 10).",badgePacks/mathAndTheory.ts
+add-pers-2,Twin Reduction,digits,999951380,Trash,4,19,Additive persistence ≥ 2.,badgePacks/mathAndTheory.ts
+add-pers-3,Deep Reduction,digits,344444445,Common,6,199,Additive persistence ≥ 3.,badgePacks/mathAndTheory.ts
+prod-prime,Prime Catalyst,digits,180,Mythic,469699,2,Digit product is prime.,badgePacks/mathAndTheory.ts
+prod-square,Square Tincture,digits,33437963,Uncommon,19,1,Non-zero digit product is a perfect square.,badgePacks/mathAndTheory.ts
+prod-cube,Cubic Tincture,digits,7726831,Rare,98,1,Non-zero digit product is a perfect cube.,badgePacks/mathAndTheory.ts
+prod-gt-sum,Multiplicative Surge,digits,435845323,Trash,5,23,Digit product > digit sum.,badgePacks/mathAndTheory.ts
+prod-div-100,Centurion Vial,digits,107187380,Common,9,455,Non-zero digit product divisible by 100.,badgePacks/mathAndTheory.ts
+prod-pow2,Binary Potency,digits,349524,Epic,3160,1,Non-zero digit product is a power of 2.,badgePacks/mathAndTheory.ts
+prod-factorial,Factorial Brew,digits,3936954,Rare,230,1,Non-zero digit product equals a factorial k!.,badgePacks/mathAndTheory.ts
+prod-million,Megaproduct Reactor,digits,130004298,Common,9,334745777,"Digit product exceeds 1,000,000.",badgePacks/mathAndTheory.ts
+sum-prime,Prime Ash,digits,245108055,Common,7,2,Digit sum is prime.,badgePacks/mathAndTheory.ts
+sum-square,Quadrature Ash,digits,80085576,Uncommon,11,1,Digit sum is a positive perfect square.,badgePacks/mathAndTheory.ts
+sum-cube,Cubic Ash,digits,15069844,Uncommon,43,1,Digit sum is a positive perfect cube.,badgePacks/mathAndTheory.ts
+sum-fib,Golden Ash,digits,50309310,Uncommon,14,1,Digit sum is a positive Fibonacci number.,badgePacks/mathAndTheory.ts
+sum-tri,Triangular Ash,digits,113028032,Common,9,1,Digit sum is a positive triangular number.,badgePacks/mathAndTheory.ts
+sum-pow2,Octave Ash,digits,30505023,Uncommon,21,1,Digit sum is a power of 2.,badgePacks/mathAndTheory.ts
+sum-le-10,Featherweight Sum,digits,92369,Epic,10000,1,Digit sum ≤ 10.,badgePacks/mathAndTheory.ts
+sum-ge-50,Heavyweight Sum,digits,150720250,Common,8,599074578,Digit sum ≥ 50.,badgePacks/mathAndTheory.ts
+sum-ge-60,Sexagesimal Furnace,digits,6000000,Rare,136,866988873,Digit sum ≥ 60.,badgePacks/mathAndTheory.ts
+sum-ge-72,Extreme High Sum,digits,48620,Anomaly,16477,896969997,Digit sum ≥ 72.,badgePacks/mathAndTheory.ts
+iso-date,ISO Timekeeper,special,73049,Epic,12049,19250624,Valid YYYYMMDD date (1900–2099).,badgePacks/patternsAndLegends.ts
+us-date,American Almanac,special,73049,Epic,12049,10271976,Valid MMDDYYYY date (1900–2099).,badgePacks/patternsAndLegends.ts
+clock-hhmmss,Chronometer,special,86400,Epic,10550,1,Valid 24-hour HHMMSS timestamp.,badgePacks/patternsAndLegends.ts
+clock-hhmm,Military Watch,special,1440,Anomaly,159854,1,Valid 24-hour HHMM clock time.,badgePacks/patternsAndLegends.ts
+mb-pop-1,Single Bit Spark,special,30,Mythic,1065179,1,Exact binary popcount of 1 (power of 2).,badgePacks/patternsAndLegends.ts
+mb-pop-2,Dual-Bit Beacon,special,435,Mythic,302920,3,Exact binary popcount of 2.,badgePacks/patternsAndLegends.ts
+mb-pop-3,Tri-Bit Triad,special,4060,Anomaly,87631,7,Exact binary popcount of 3.,badgePacks/patternsAndLegends.ts
+mb-pop-4,Nibble of Ones,special,27404,Anomaly,25077,15,Exact binary popcount of 4.,badgePacks/patternsAndLegends.ts
+mb-pop-8,Byte-Weight Champion,special,5837932,Rare,140,255,Exact binary popcount of 8.,badgePacks/patternsAndLegends.ts
+mb-pop-16,Half-Word Heavy,special,134932379,Common,9,102334155,Exact binary popcount of 16.,badgePacks/patternsAndLegends.ts
+mb-pop-20p,Bit-Dense Titan,special,40457817,Uncommon,16,468557684,Binary popcount ≥ 20.,badgePacks/patternsAndLegends.ts
+mb-bitlen-8,Eight-Bit Classic,special,128,Mythic,552762,128,Binary length = 8 bits.,badgePacks/patternsAndLegends.ts
+mb-bitlen-16,Sixteen-Bit Era,special,32768,Anomaly,22054,46368,Binary length = 16 bits.,badgePacks/patternsAndLegends.ts
+mb-bitlen-20,Megabyte Threshold,special,524288,Rare,2145,832040,Binary length = 20 bits.,badgePacks/patternsAndLegends.ts
+mb-bitlen-24,True-Color Address,special,8388608,Rare,89,9227465,Binary length = 24 bits.,badgePacks/patternsAndLegends.ts
+mb-bitlen-29,Twenty-Nine-Bit Bound,special,268435456,Common,6,433494437,Binary length = 29 bits.,badgePacks/patternsAndLegends.ts
+mb-bitlen-30,Thirty-Bit Ceiling,special,463129088,Trash,5,701408733,Binary length = 30 bits.,badgePacks/patternsAndLegends.ts
+mb-b3-pal,Ternary Mirror,special,70488,Epic,12391,1,Palindrome in base 3.,badgePacks/patternsAndLegends.ts
+mb-b3-rep,Ternary Monolith,special,38,Mythic,960883,1,Repdigit in base 3.,badgePacks/patternsAndLegends.ts
+mb-b3-cantor,Cantor Dust,special,524288,Rare,2145,1,Base 3 uses only 0s and 1s.,badgePacks/patternsAndLegends.ts
+mb-b4-pal,Quaternary Symmetry,special,77418,Epic,11511,1,Palindrome in base 4.,badgePacks/patternsAndLegends.ts
+mb-b5-pal,Quinary Reflection,special,79624,Epic,11258,1,Palindrome in base 5.,badgePacks/patternsAndLegends.ts
+mb-b6-pal,Senary Mirror,special,68089,Epic,12730,1,Palindrome in base 6.,badgePacks/patternsAndLegends.ts
+mb-b7-pal,Septenary Echo,special,76305,Epic,11643,1,Palindrome in base 7.,badgePacks/patternsAndLegends.ts
+mb-b8-pal,Octal Palindrome,special,63284,Epic,13474,1,Palindrome in base 8.,badgePacks/patternsAndLegends.ts
+mb-b8-rep,Octal Uniform,special,70,Mythic,731285,1,Repdigit in base 8.,badgePacks/patternsAndLegends.ts
+mb-b8-no0,Octal No-Zero,special,303865128,Common,6,1,No 0 in base 8.,badgePacks/patternsAndLegends.ts
+mb-b12-pal,Duodecimal Mirror,special,68960,Epic,12605,1,Palindrome in base 12.,badgePacks/patternsAndLegends.ts
+mb-b12-gross,Gross-Aligned,special,6944444,Rare,113,144,Ends in 00 in base 12 (multiple of 144).,badgePacks/patternsAndLegends.ts
+mb-b16-pal,Hexadecimal Mirror,special,80794,Epic,11128,1,Palindrome in hex.,badgePacks/patternsAndLegends.ts
+mb-b16-letters,Hexspeak Pure,special,335922,Epic,3279,10,Hex uses only A–F.,badgePacks/patternsAndLegends.ts
+mb-b16-digits,BCD Impostor,special,40000000,Uncommon,17,1,Hex uses only 0–9.,badgePacks/patternsAndLegends.ts
+mb-b16-ff,Full-Byte Finale,special,3906250,Rare,232,255,Hex ends in FF.,badgePacks/patternsAndLegends.ts
+mb-b16-nibble,Nibble Twin,special,16384,Anomaly,35871,17,Every byte has equal high/low nibbles.,badgePacks/patternsAndLegends.ts
+mb-b16-rep,Hexadecimal Repdigit,special,93,Mythic,641851,17,All hex digits identical (length ≥ 2).,badgePacks/patternsAndLegends.ts
+mb-b16-word,Hexspeak Word,special,21,Mythic,1241093,2989,"Iconic Hexspeak word (0xBEEF, 0xCAFE, 0xC0FFEE).",badgePacks/patternsAndLegends.ts
+mb-b36-pal,Alphanumeric Mirror,special,68089,Epic,12730,1,Palindrome in base 36.,badgePacks/patternsAndLegends.ts
+mb-pow2-m1,Mersenne Mask,special,29,Mythic,1080913,1,2^k − 1 (solid wall of 1s in binary).,badgePacks/patternsAndLegends.ts
+mb-pow2-p1,Fermat Neighbor,special,30,Mythic,1065179,2,2^k + 1.,badgePacks/patternsAndLegends.ts
+mb-gray-fixed,Gray Fixed Point,special,2,Mythic,3166090,1,Fixed point of Gray code: n ^ (n >>> 1) === n.,badgePacks/patternsAndLegends.ts
+mb-bin-pal,Bitwise Palindrome,special,63284,Epic,13474,1,Binary representation is a palindrome.,badgePacks/patternsAndLegends.ts
+mb-align-256,Byte-Aligned,special,3906250,Rare,232,256,Divisible by 256.,badgePacks/patternsAndLegends.ts
+mb-align-4k,Page-Aligned (4K),special,244141,Epic,4386,4096,"Divisible by 4,096.",badgePacks/patternsAndLegends.ts
+mb-align-64k,64K Segment Aligned,special,15259,Anomaly,37642,185794560,"Divisible by 65,536.",badgePacks/patternsAndLegends.ts
+mb-align-1m,Megabyte Aligned,special,954,Mythic,200399,1048576,"Divisible by 1,048,576.",badgePacks/patternsAndLegends.ts
+mb-zebra-bits,Zebra Bits,special,30,Mythic,1065179,1,Alternating 1s and 0s in binary.,badgePacks/patternsAndLegends.ts
+mb-fibbinary,Fibbinary,special,2178309,Rare,468,1,No two adjacent 1 bits in binary.,badgePacks/patternsAndLegends.ts
+mb-no-00-bin,No Double Zero,special,3131741,Rare,304,1,"Binary contains no ""00"".",badgePacks/patternsAndLegends.ts
+mb-bal-bits,50/50 Bitstream,special,96374691,Uncommon,10,2,Equal 0s and 1s in binary.,badgePacks/patternsAndLegends.ts
+mb-twin-bytes,Twin Low Bytes,special,3906250,Rare,232,257,Lowest two bytes are identical.,badgePacks/patternsAndLegends.ts
+mb-twin-words,32-Bit Mirror Halves,special,15259,Anomaly,37642,65537,Upper 16 bits equal lower 16 bits.,badgePacks/patternsAndLegends.ts
+mb-xor-words,XOR-Complement Halves,special,15259,Anomaly,37642,180352320,Upper and lower 16-bit halves XOR to 0xFFFF.,badgePacks/patternsAndLegends.ts
+mb-ascii-3,3-Char ASCII String,special,857375,Rare,1306,7555935,3 printable ASCII bytes packed.,badgePacks/patternsAndLegends.ts
+mb-ascii-4,4-Char ASCII Word,special,24006500,Uncommon,26,540299901,4 printable ASCII bytes packed.,badgePacks/patternsAndLegends.ts
+mb-bi-pal,Bilingual Palindrome,special,31,Mythic,1050151,1,Palindrome in both binary and decimal.,badgePacks/patternsAndLegends.ts
+mb-oct-hex-pal,Octal-Hex Twin,special,151,Mythic,511037,1,Palindrome in both octal and hex.,badgePacks/patternsAndLegends.ts
+mb-pop-eq-dsum,Cross-Base Sum Match,special,509802,Rare,2204,1,Binary popcount equals decimal digit sum.,badgePacks/patternsAndLegends.ts
+mb-even-parity-bytes,Parity-Checked Quad,special,62914560,Uncommon,12,3,All 4 bytes have even bit parity.,badgePacks/patternsAndLegends.ts
+mb-null-free-bytes,Null-Free 32-Bit Word,special,971719830,Trash,4,24157817,None of the 4 bytes is 0x00.,badgePacks/patternsAndLegends.ts
+mb-collatz-pow2,Collatz Express,special,15,Mythic,1429587,1,3n + 1 is an exact power of 2.,badgePacks/patternsAndLegends.ts
+dg-two-pair,Twin Doublers,digits,856938060,Trash,4,11,At least 2 distinct digits appear ≥ 2 times.,badgePacks/patternsAndLegends.ts
+dg-3kind,Triplet Syndicate,digits,483349600,Trash,5,1,At least one digit appears ≥ 3 times.,badgePacks/patternsAndLegends.ts
+dg-4kind,Quad Squad,digits,83072800,Uncommon,11,1,At least one digit appears ≥ 4 times.,badgePacks/patternsAndLegends.ts
+dg-5kind,Pentagram Hand,digits,8909200,Rare,82,1,At least one digit appears ≥ 5 times.,badgePacks/patternsAndLegends.ts
+dg-6kind,Hexa-Dominion,digits,642340,Rare,1754,1,At least one digit appears ≥ 6 times.,badgePacks/patternsAndLegends.ts
+dg-7kind,Septet Sovereign,digits,29980,Anomaly,23516,1,At least one digit appears ≥ 7 times.,badgePacks/patternsAndLegends.ts
+dg-8kind,Octet & Outlier,digits,820,Mythic,217398,1,At least one digit appears ≥ 8 times.,badgePacks/patternsAndLegends.ts
+dg-full-house,Full House,digits,409234860,Trash,5,11,At least 3 of one digit and 2 of another.,badgePacks/patternsAndLegends.ts
+dg-double-trio,Twin Triplets,digits,46170180,Uncommon,15,111,Two distinct digits appear ≥ 3 times each.,badgePacks/patternsAndLegends.ts
+dg-all-pairs,Noah's Ark + 1,digits,28576800,Uncommon,22,15902591,Four distinct pairs and one singleton.,badgePacks/patternsAndLegends.ts
+dg-no-singletons,Buddy System,digits,7753510,Rare,98,11,Every appearing digit appears ≥ 2 times.,badgePacks/patternsAndLegends.ts
+dg-set-straight-4,Pocket Straight (4+),digits,425088720,Trash,5,123,Contains ≥ 4 consecutive digit ranks anywhere.,badgePacks/patternsAndLegends.ts
+dg-set-straight-5,Royal Hand (5+),digits,192946320,Common,7,1234,Contains ≥ 5 consecutive digit ranks anywhere.,badgePacks/patternsAndLegends.ts
+dg-contig-4,Four-Step Escalator,digits,3898672,Rare,233,123,4+ adjacent digits stepping +1.,badgePacks/patternsAndLegends.ts
+dg-palindrome,Mirror Citadel,digits,109989,Epic,8679,11,Canonical palindrome (length ≥ 2).,badgePacks/patternsAndLegends.ts
+dg-near-pal,Cracked Mirror,digits,3600000,Rare,256,1,9-digit frame differs at only 1 mirror pair.,badgePacks/patternsAndLegends.ts
+dg-strobo,Upside-Down Oracle,digits,1875,Anomaly,137783,10000,"Strobogrammatic in 9-digit frame (0,1,6,8,9).",badgePacks/patternsAndLegends.ts
+dg-10comp-sym,Decade Equilibrium,digits,6561,Anomaly,65212,644753664,Symmetric pairs sum to 10 in 9-digit frame.,badgePacks/patternsAndLegends.ts
+dg-9comp-wings,Nine-Complement Wings,digits,100000,Epic,9379,9999,Outer mirror pairs sum to 9.,badgePacks/patternsAndLegends.ts
+dg-periodic-triad,Triad Carousel,digits,1000,Mythic,195351,111111111,ABC-ABC-ABC repeating 3-digit motif.,badgePacks/patternsAndLegends.ts
+dg-clone-halves,Clone Halves,digits,100000,Epic,9379,10000,First 4 digits equal last 4 digits.,badgePacks/patternsAndLegends.ts
+dg-fulcrum,Fulcrum Scale,digits,48160300,Uncommon,14,10000,Sum of first 4 digits equals last 4.,badgePacks/patternsAndLegends.ts
+dg-flip-only,Gyroscope Glyphs,digits,1953125,Rare,531,1,"Uses only {0,1,6,8,9}.",badgePacks/patternsAndLegends.ts
+dg-beghilosz,Beghilosz,digits,134217728,Common,9,1,Calculator-word digits only (no 2 or 6).,badgePacks/patternsAndLegends.ts
+dg-curved-only,Calligrapher's Arc,digits,40353607,Uncommon,16,2,"Only curved digits (0,2,3,5,6,8,9).",badgePacks/patternsAndLegends.ts
+dg-straight-only,Ruler & Compass-Free,digits,19683,Anomaly,31633,1,"Only straight-line digits (1,4,7).",badgePacks/patternsAndLegends.ts
+dg-closed-loop,Closed-Loop Vault,digits,262144,Epic,4114,6,"Only enclosed-loop digits (0,6,8,9).",badgePacks/patternsAndLegends.ts
+dg-open-stroke,Open-Air Glyphs,digits,1953125,Rare,531,1,"Only open digits (1,2,3,5,7).",badgePacks/patternsAndLegends.ts
+dg-all-even-d,Even Horizon,digits,1953125,Rare,531,2,All canonical digits are even.,badgePacks/patternsAndLegends.ts
+dg-all-odd-d,Odd Regiment,digits,1953125,Rare,531,1,All canonical digits are odd.,badgePacks/patternsAndLegends.ts
+dg-all-prime-d,Prime Purity,digits,262144,Epic,4114,2,"All canonical digits are prime (2,3,5,7).",badgePacks/patternsAndLegends.ts
+dg-all-comp-d,Composite Alloy,digits,262144,Epic,4114,4,"All canonical digits are composite (4,6,8,9).",badgePacks/patternsAndLegends.ts
+dg-all-fib-d,Golden Sequence Digits,digits,10077696,Uncommon,70,1,"All digits in {0,1,2,3,5,8}.",badgePacks/patternsAndLegends.ts
+dg-parity-zigzag,Checkerboard Parity,digits,3906250,Rare,232,30703810,9-digit frame strictly alternates even/odd.,badgePacks/patternsAndLegends.ts
+dg-sawtooth,Sawtooth Blade,digits,27692234,Uncommon,23,62608681,9-digit frame strictly zigzags up/down.,badgePacks/patternsAndLegends.ts
+dg-span-le-2,Narrow Band,digits,153880,Epic,6558,1,Digit span (max − min) ≤ 2.,badgePacks/patternsAndLegends.ts
+dg-repdigit,Repdigit,digits,72,Mythic,721960,11,Canonical length ≥ 2 and all digits identical.,badgePacks/patternsAndLegends.ts
+dg-pangram,Non-Zero Pangram,digits,362880,Epic,3051,153694278,9-digit permutation of 1..9.,badgePacks/patternsAndLegends.ts
+dg-strict-asc,Strictly Ascending,digits,466,Mythic,292407,123,Canonical digits strictly increase (L ≥ 3).,badgePacks/patternsAndLegends.ts
+dg-strict-desc,Strictly Descending,digits,967,Mythic,198937,210,Canonical digits strictly decrease (L ≥ 3).,badgePacks/patternsAndLegends.ts
+tb-l-eq-m,Twin Left-Mid,digits,1000000,Rare,1111,1,Left triplet equals middle triplet.,badgePacks/patternsAndLegends.ts
+tb-m-eq-r,Echo Tail,digits,1000000,Rare,1111,1001,Middle triplet equals right triplet.,badgePacks/patternsAndLegends.ts
+tb-l-eq-r,Bookend Twins,digits,1000000,Rare,1111,1000,Left triplet equals right triplet.,badgePacks/patternsAndLegends.ts
+tb-asc,Ascending Triplets,digits,166167000,Common,8,1002,Triplets strictly increase (L < M < R).,badgePacks/patternsAndLegends.ts
+tb-desc,Descending Triplets,digits,166167000,Common,8,969323029,Triplets strictly decrease (L > M > R).,badgePacks/patternsAndLegends.ts
+tb-peak,Summit Triplet,digits,332833500,Common,6,1000,Middle triplet > both outer triplets.,badgePacks/patternsAndLegends.ts
+tb-valley,Canyon Triplet,digits,332833500,Common,6,701408733,Middle triplet < both outer triplets.,badgePacks/patternsAndLegends.ts
+tb-fib,Fibonacci Triplet,digits,500500,Rare,2244,1001,Left + Middle = Right triplet.,badgePacks/patternsAndLegends.ts
+tb-keystone,Arch Keystone,digits,500500,Rare,2244,1001,Left + Right = Middle triplet.,badgePacks/patternsAndLegends.ts
+tb-arith,Arithmetic Triplet,digits,500000,Epic,2247,1002,Middle triplet is average of outer two.,badgePacks/patternsAndLegends.ts
+tb-pythag,Pythagorean Triplet,digits,1756,Anomaly,143003,3004005,L² + M² = R².,badgePacks/patternsAndLegends.ts
+tb-all-prime,Triple Prime Pillar,digits,4741632,Rare,182,181997601,All three triplets are prime.,badgePacks/patternsAndLegends.ts
+tb-all-even,All-Even Triplets,digits,125000000,Common,9,2,All three triplets are even.,badgePacks/patternsAndLegends.ts
+tb-all-odd,All-Odd Triplets,digits,125000000,Common,9,9227465,All three triplets are odd.,badgePacks/patternsAndLegends.ts
+tb-alt-par,Alternating Parity Blocks,digits,250000000,Common,7,1000,Triplets alternate even/odd.,badgePacks/patternsAndLegends.ts
+tb-sum-prime,Prime Triplet Sum,digits,136011532,Common,8,2,L + M + R is prime.,badgePacks/patternsAndLegends.ts
+tb-sum-sq,Square Triplet Sum,digits,13652416,Uncommon,48,1,L + M + R is a perfect square.,badgePacks/patternsAndLegends.ts
+tb-coprime,Coprime Pillars,digits,286579633,Common,6,1346269,All 3 triplets positive and pairwise coprime.,badgePacks/patternsAndLegends.ts
+unique-mode,Solo Champion,digits,511235551,Trash,5,1,Strictly unique most-frequent digit.,badgePacks/patternsAndLegends.ts
+bal-parity-d,Even-Odd Equilibrium,digits,24894045,Uncommon,25,10,Equal count of even and odd digits.,badgePacks/patternsAndLegends.ts
+heavy-odd-d,Odd Majority,digits,102440030,Common,10,1,Over 66% of digits are odd.,badgePacks/patternsAndLegends.ts
+heavy-even-d,Even Majority,digits,89609000,Uncommon,10,2,Over 66% of digits are even.,badgePacks/patternsAndLegends.ts
+adj-equal-d,Double Take,digits,564151950,Trash,5,11,At least one adjacent equal digit pair.,badgePacks/patternsAndLegends.ts
+adj-sum10-d,Ten-Bridge Pair,digits,526195071,Trash,5,19,Adjacent pair summing to 10.,badgePacks/patternsAndLegends.ts
+first-eq-last-d,Matching Bookends,digits,99999999,Uncommon,10,11,First and last digits match (L ≥ 2).,badgePacks/patternsAndLegends.ts
+has-triple-run-d,Triple Threat,digits,62190729,Uncommon,12,111,Contains 3 identical digits in a row.,badgePacks/patternsAndLegends.ts
+has-3step-d,Mini Straight,digits,99737737,Uncommon,10,123,Contains 3 consecutive +1 or −1 digits.,badgePacks/patternsAndLegends.ts
+distinct-le-4,Minimalist Palette,digits,47793808,Uncommon,15,1,Uses 4 or fewer distinct digits.,badgePacks/patternsAndLegends.ts
+distinct-ge-8,Rich Palette,digits,63685440,Uncommon,12,370248451,Uses 8 or more distinct digits.,badgePacks/patternsAndLegends.ts
+distinct-eq-9,Nine-Digit Rainbow,digits,3265920,Rare,289,102354876,All 9 digits are distinct.,badgePacks/patternsAndLegends.ts
+sum-halves-eq,Balanced Scales,digits,48731001,Uncommon,14,11,Left and right half digit sums match (L ≥ 2).,badgePacks/patternsAndLegends.ts
+prime-twin-low,Twin Prime (Lower),number-theory,3424506,Rare,273,3,Both n and n+2 are prime.,badgePacks/extendedBadges.ts
+prime-twin-high,Twin Prime (Upper),number-theory,3424506,Rare,273,5,Both n and n−2 are prime.,badgePacks/extendedBadges.ts
+prime-cousin,Cousin Prime,number-theory,3420000,Rare,273,3,Both n and n+4 are prime.,badgePacks/extendedBadges.ts
+prime-mod10-1,Unit-One Prime,number-theory,12710000,Uncommon,53,11,Prime ending in digit 1.,badgePacks/extendedBadges.ts
+prime-mod10-3,Unit-Three Prime,number-theory,12710000,Uncommon,53,3,Prime ending in digit 3.,badgePacks/extendedBadges.ts
+prime-mod10-9,Unit-Nine Prime,number-theory,12710000,Uncommon,53,19,Prime ending in digit 9.,badgePacks/extendedBadges.ts
+prime-tail-3,Prime-Tailed Prime,number-theory,12700000,Uncommon,53,1013,n is prime and its last 3 digits form a prime.,badgePacks/extendedBadges.ts
+prime-head-3,Prime-Headed Prime,number-theory,9500000,Rare,76,1013,n is prime and its first 3 digits form a prime.,badgePacks/extendedBadges.ts
+prime-sum-prime,Additive Prime,number-theory,13500000,Uncommon,49,2,Both n and its digit sum are prime.,badgePacks/extendedBadges.ts
+prime-plus1-pow2,Near Power-of-Two Prime,number-theory,18,Mythic,1324587,2,Prime within ±1 of a power of 2.,badgePacks/extendedBadges.ts
+semiprime-square,Square of a Prime,number-theory,3401,Anomaly,97448,4,Equals p² for some prime p.,badgePacks/extendedBadges.ts
+cube-of-prime,Cube of a Prime,number-theory,168,Mythic,485574,8,Equals p³ for some prime p.,badgePacks/extendedBadges.ts
+fourth-of-prime,Fourth Power of Prime,number-theory,40,Mythic,939460,16,Equals p⁴ for some prime p.,badgePacks/extendedBadges.ts
+div-count-6,Sextet of Divisors,number-theory,38000000,Uncommon,17,12,Has exactly 6 positive divisors.,badgePacks/extendedBadges.ts
+div-count-12,Dozen Divisors,number-theory,55000000,Uncommon,13,60,Has exactly 12 positive divisors.,badgePacks/extendedBadges.ts
+div-count-ge-64,Factor Rich (64+),number-theory,12000000,Uncommon,57,7560,Has 64 or more positive divisors.,badgePacks/extendedBadges.ts
+div-count-ge-128,Factor Titan (128+),number-theory,1600000,Rare,665,14930352,Has 128 or more positive divisors.,badgePacks/extendedBadges.ts
+aliquot-prime-sum,Prime Aliquot Sum,number-theory,68000000,Uncommon,12,4,Sum of proper divisors is prime.,badgePacks/extendedBadges.ts
+mod-99,Ninety-Nine Multiple,number-theory,10101010,Uncommon,70,99,Divisible by 99 (9 × 11).,badgePacks/extendedBadges.ts
+mod-101,One-Oh-One Multiple,number-theory,9900990,Rare,72,101,Divisible by 101.,badgePacks/extendedBadges.ts
+mod-420,Primorial-7 Multiple,number-theory,2380952,Rare,421,420,Divisible by 420 (2²·3·5·7).,badgePacks/extendedBadges.ts
+mod-777,Lucky-777 Multiple,number-theory,1287001,Rare,847,777,Divisible by 777.,badgePacks/extendedBadges.ts
+mod-1337,Leet Multiple,number-theory,747943,Rare,1503,1337,"Divisible by 1,337.",badgePacks/extendedBadges.ts
+mod-2520,Ten-Factorial LCM,number-theory,396825,Epic,2805,2520,"Divisible by 2,520 (LCM of 1..10).",badgePacks/extendedBadges.ts
+all-sq-digits,Square-Digit Purist,digits,262144,Epic,4114,1,"Every digit is a square (0, 1, 4, 9).",badgePacks/extendedBadges.ts
+has-four-7s,Quad Sevens,digits,750000,Rare,1499,7777,Contains at least four 7s.,badgePacks/extendedBadges.ts
+has-four-0s,Quad Zeros,digits,750000,Rare,1499,10000,Contains at least four 0s.,badgePacks/extendedBadges.ts
+has-four-9s,Quad Nines,digits,750000,Rare,1499,9999,Contains at least four 9s.,badgePacks/extendedBadges.ts
+has-four-1s,Quad Ones,digits,750000,Rare,1499,1111,Contains at least four 1s.,badgePacks/extendedBadges.ts
+three-pair-digits,Three Pair Hand,digits,36000000,Uncommon,18,102334155,At least three distinct digits appear ≥ 2 times each.,badgePacks/extendedBadges.ts
+desc-4-run,Four-Step Drop,digits,1400000,Rare,772,3210,"Contains 4 consecutive −1 digits (e.g., 6543).",badgePacks/extendedBadges.ts
+mirror-outer-2,Double Bookends,digits,9900000,Rare,72,1001,First 2 digits mirror the last 2 digits (L ≥ 4).,badgePacks/extendedBadges.ts
+mirror-outer-3,Triple Bookends,digits,990000,Rare,1123,167761,First 3 digits mirror the last 3 digits (L ≥ 6).,badgePacks/extendedBadges.ts
+echo-pair-edges,Echoing Ends,digits,9900000,Rare,72,1010,First 2 digits equal last 2 digits in order (L ≥ 4).,badgePacks/extendedBadges.ts
+repeat-half-exact,Twin Halves,digits,99990,Epic,9380,11,Even-length number whose first half equals its second half.,badgePacks/extendedBadges.ts
+range-le-3,Tight Digit Span (≤ 3),digits,14000000,Uncommon,47,1,Max digit minus min digit is ≤ 3.,badgePacks/extendedBadges.ts
+range-eq-9,Full 0-to-9 Span,digits,387000000,Trash,5,90,Contains both digit 0 and digit 9.,badgePacks/extendedBadges.ts
+ends-777,Triple Seven Tail,digits,1000000,Rare,1111,777,Ends in 777.,badgePacks/extendedBadges.ts
+ends-666,Beast Tail,digits,1000000,Rare,1111,666,Ends in 666.,badgePacks/extendedBadges.ts
+ends-420,420 Tail,digits,1000000,Rare,1111,420,Ends in 420.,badgePacks/extendedBadges.ts
+ends-1337,Leet Tail,digits,100000,Epic,9379,1337,Ends in 1337.,badgePacks/extendedBadges.ts
+ends-42,Answer Tail,digits,10000000,Rare,71,42,Ends in 42.,badgePacks/extendedBadges.ts
+ends-69,Sixty-Nine Tail,digits,10000000,Rare,71,69,Ends in 69.,badgePacks/extendedBadges.ts
+starts-777,Triple Seven Opener,digits,1111111,Rare,993,777,Starts with 777.,badgePacks/extendedBadges.ts
+starts-42,Answer Opener,digits,11111111,Uncommon,62,42,Starts with 42.,badgePacks/extendedBadges.ts
+starts-314,Pi Opener,digits,1111111,Rare,993,314,Starts with 314.,badgePacks/extendedBadges.ts
+starts-271,Euler Opener,digits,1111111,Rare,993,271,Starts with 271.,badgePacks/extendedBadges.ts
+starts-161,Phi Opener,digits,1111111,Rare,993,161,Starts with 161.,badgePacks/extendedBadges.ts
+has-007-sub,Secret Agent 007,digits,6900000,Rare,113,1007,"Decimal digits contain substring ""007"".",badgePacks/extendedBadges.ts
+distinct-eq-3,Tri-Digit Palette,digits,4300000,Rare,206,102,Uses exactly 3 distinct digits.,badgePacks/extendedBadges.ts
+distinct-eq-4,Quad-Digit Palette,digits,43000000,Uncommon,16,1023,Uses exactly 4 distinct digits.,badgePacks/extendedBadges.ts
+distinct-eq-5,Pent-Digit Palette,digits,180000000,Common,8,10234,Uses exactly 5 distinct digits.,badgePacks/extendedBadges.ts
+distinct-eq-6,Hex-Digit Palette,digits,330000000,Common,6,1346269,Uses exactly 6 distinct digits.,badgePacks/extendedBadges.ts
+distinct-eq-7,Sept-Digit Palette,digits,260000000,Common,6,2178309,Uses exactly 7 distinct digits.,badgePacks/extendedBadges.ts
+distinct-eq-8,Oct-Digit Palette,digits,60400000,Uncommon,13,370248451,Uses exactly 8 distinct digits.,badgePacks/extendedBadges.ts
+len-le-6,Sub-Millionaire,digits,1000000,Rare,1111,1,"Fewer than 7 digits (n < 1,000,000).",badgePacks/extendedBadges.ts
+popcount-eq-15,Mid-Popcount 15,special,155000000,Common,8,710647,Binary has exactly 15 one-bits.,badgePacks/extendedBadges.ts
+popcount-ge-24,Bitwise Overload (24+),special,480000,Epic,2337,33554431,Binary has 24 or more 1-bits.,badgePacks/extendedBadges.ts
+popcount-prime,Prime Bit-Weight,special,390000000,Trash,5,3,Number of 1-bits in binary is prime.,badgePacks/extendedBadges.ts
+bin-ends-0000,16-Byte Aligned,special,62500000,Uncommon,12,16,Binary ends in 0000 (divisible by 16).,badgePacks/extendedBadges.ts
+bin-ends-1111,Low-Nibble Full,special,62500000,Uncommon,12,15,Binary ends in 1111 (n ≡ 15 mod 16).,badgePacks/extendedBadges.ts
+hex-has-cafe-dead,Hex Café / Beef / Dead,special,480000,Epic,2337,191630816,"Hex string contains DEAD, BEEF, CAFE, or CODE.",badgePacks/extendedBadges.ts
+mod11-check,ISBN-11 Weighted Check,special,90909090,Uncommon,10,15,Weighted digit sum Σ(i·dᵢ) ≡ 0 mod 11.,badgePacks/extendedBadges.ts
+harshad-hex,Hex Harshad,math,72000000,Uncommon,11,1,n is divisible by the sum of its hexadecimal digits.,badgePacks/extendedBadges.ts
+harshad-bin,Binary Harshad,math,180000000,Common,8,1,n is divisible by its binary popcount.,badgePacks/extendedBadges.ts
+happy-prime,Happy Prime,math,7100000,Rare,109,7,Both prime and a Happy number (iterated digit-square sum reaches 1).,badgePacks/extendedBadges.ts
+sq-sum-prime,Prime Digit-Squares,digits,175000000,Common,8,11,Sum of squared digits Σdᵢ² is prime.,badgePacks/extendedBadges.ts
+sq-sum-square,Pythagorean Digit-Squares,digits,42000000,Uncommon,16,1,Sum of squared digits Σdᵢ² is a perfect square.,badgePacks/extendedBadges.ts
+cube-sum-prime,Prime Digit-Cubes,digits,110000000,Common,9,11,Sum of cubed digits Σdᵢ³ is prime.,badgePacks/extendedBadges.ts
+dsum-eq-9,Digit Sum 9,digits,75000,Epic,11802,9,Digits sum to exactly 9.,badgePacks/extendedBadges.ts
+dsum-eq-18,Digit Sum 18,digits,3200000,Rare,296,99,Digits sum to exactly 18.,badgePacks/extendedBadges.ts
+dsum-eq-21,Blackjack Digit Sum,digits,7200000,Rare,108,399,Digits sum to exactly 21.,badgePacks/extendedBadges.ts
+dsum-eq-27,Digit Sum 27,digits,22000000,Uncommon,28,999,Digits sum to exactly 27 (3³).,badgePacks/extendedBadges.ts
+dsum-eq-37,Prime-Sum 37,digits,44000000,Uncommon,15,19999,Digits sum to exactly 37.,badgePacks/extendedBadges.ts
+dsum-eq-42,Answer Digit Sum,digits,45000000,Uncommon,15,15994428,Digits sum to exactly 42.,badgePacks/extendedBadges.ts
+dsum-eq-45,45-Sum Harmony,digits,42000000,Uncommon,16,7761798,Digits sum to 45 (T₉ = 0+1+...+9).,badgePacks/extendedBadges.ts
+dsum-eq-64,Octave-64 Digit Sum,digits,1800000,Rare,582,648687898,Digits sum to 64 (2⁶ = 4³ = 8²).,badgePacks/extendedBadges.ts
+dsum-eq-69,Sixty-Nine Digit Sum,digits,250000,Epic,4294,686999778,Digits sum to 69.,badgePacks/extendedBadges.ts
+dsum-eq-73,Sheldon Digit Sum,digits,24000,Anomaly,27547,969899977,Digits sum to 73.,badgePacks/extendedBadges.ts
+dsum-eq-77,Lucky-77 Digit Sum,digits,750,Mythic,227994,979899989,Digits sum to 77.,badgePacks/extendedBadges.ts
+first-eq-sum-rest,Head Equals Tail Sum,digits,2200000,Rare,462,11,First digit equals the sum of all remaining digits (L ≥ 2).,badgePacks/extendedBadges.ts
+last-eq-sum-rest,Tail Equals Head Sum,digits,2200000,Rare,462,11,Last digit equals the sum of all preceding digits (L ≥ 2).,badgePacks/extendedBadges.ts
+mid-eq-ends-sum,Center Keystone,digits,24000000,Uncommon,26,110,Odd-length number where center digit equals first + last digit.,badgePacks/extendedBadges.ts
+outer-prod-eq-mid,Bookend Product Center,digits,18000000,Uncommon,35,100,Odd-length number where center digit equals first × last digit.,badgePacks/extendedBadges.ts
+mod-distinct-0,Palette-Divisible,math,240000000,Common,7,1,n > 0 is divisible by its count of distinct digits.,badgePacks/extendedBadges.ts
+mod-len-0,Length-Divisible,math,111111111,Common,9,1,n > 0 is divisible by its decimal digit length.,badgePacks/extendedBadges.ts
+sum-eq-len,Sum Matches Length,digits,120000,Epic,8078,1,Digit sum equals its decimal digit count.,badgePacks/extendedBadges.ts
+sum-eq-2x-len,Double-Length Sum,digits,2800000,Rare,348,2,Digit sum equals twice its decimal digit count.,badgePacks/extendedBadges.ts
+sum-eq-3x-len,Triple-Length Sum,digits,15000000,Uncommon,43,3,Digit sum equals 3× its decimal digit count.,badgePacks/extendedBadges.ts
+sum-eq-5x-len,Midpoint-Five Average,digits,45000000,Uncommon,15,5,Digit sum equals 5× its decimal digit count.,badgePacks/extendedBadges.ts
+sum-eq-7x-len,High-Seven Average,digits,5000000,Rare,171,7,Digit sum equals 7× its decimal digit count.,badgePacks/extendedBadges.ts
+prime-plus-rev-prime,Symmetric Prime Sum,number-theory,50000000,Uncommon,14,1,n + reverse(n) is a prime number.,badgePacks/extendedBadges.ts
+diff-rev-div99,Mirror-Diff 99,math,100000000,Uncommon,10,100,|n − reverse(n)| is a positive multiple of 99.,badgePacks/extendedBadges.ts
+sq-free-odd,Odd Squarefree,number-theory,202642367,Common,7,1,Odd integer not divisible by any square > 1.,badgePacks/extendedBadges.ts
+omega-eq-2,Exact 2 Prime Factors,number-theory,220000000,Common,7,6,Has exactly 2 distinct prime factors.,badgePacks/extendedBadges.ts
+omega-eq-3,Exact 3 Prime Factors,number-theory,300000000,Common,6,30,Has exactly 3 distinct prime factors.,badgePacks/extendedBadges.ts
+omega-ge-5,5+ Distinct Primes,number-theory,55000000,Uncommon,13,2310,Has 5 or more distinct prime factors.,badgePacks/extendedBadges.ts
+omega-ge-7,7+ Distinct Primes,number-theory,380000,Epic,2922,543339720,Has 7 or more distinct prime factors.,badgePacks/extendedBadges.ts
+min-prime-factor-ge-101,Rough 101+,number-theory,120000000,Common,9,101,Smallest prime factor is ≥ 101.,badgePacks/extendedBadges.ts
+min-prime-factor-ge-1009,Ultra-Rough 1009+,number-theory,75000000,Uncommon,11,1009,"Smallest prime factor is ≥ 1,009.",badgePacks/extendedBadges.ts
+div-365,Solar-Year Multiple,number-theory,2739726,Rare,357,365,Divisible by 365.,badgePacks/extendedBadges.ts
+div-86400,Day-Seconds Multiple,number-theory,11574,Anomaly,45265,3628800,"Divisible by 86,400 (seconds in a day).",badgePacks/extendedBadges.ts
+adj-diff-const,Arithmetic Digit Progression,digits,140,Mythic,529783,111,Adjacent digits have constant step Δ (L ≥ 3).,badgePacks/extendedBadges.ts
+no-adj-repeats,Stutter-Free Digits,digits,387420489,Trash,5,1,No two adjacent digits are identical.,badgePacks/extendedBadges.ts
+adjacent-pairs-3,Triple Twin-Run,digits,18000000,Uncommon,35,1111,"Contains at least 3 adjacent identical pairs (e.g., 112233).",badgePacks/extendedBadges.ts
+first-gt-all-others,Kingpin Lead Digit,digits,111111111,Common,9,10,First digit is strictly greater than every other digit (L ≥ 2).,badgePacks/extendedBadges.ts
+last-gt-all-others,Anchor Final Digit,digits,111111111,Common,9,12,Last digit is strictly greater than every preceding digit (L ≥ 2).,badgePacks/extendedBadges.ts
+palindrome-square-sum,Mirror-Sum Digits,digits,45000000,Uncommon,15,1010,First + last == second + second-to-last (L ≥ 4).,badgePacks/extendedBadges.ts
+div-1234,1234 Multiple,number-theory,810372,Rare,1384,1234,"Divisible by 1,234.",badgePacks/extendedBadges.ts
+div-2026,2026 Multiple,number-theory,493583,Epic,2275,2026,"Divisible by 2,026.",badgePacks/extendedBadges.ts
+has-5-7s,Five Sevens,digits,45000,Anomaly,17462,772770474,Contains at least five 7s.,badgePacks/extendedBadges.ts
+has-5-0s,Five Zeros,digits,45000,Anomaly,17462,86400000,Contains at least five 0s.,badgePacks/extendedBadges.ts
+has-5-9s,Five Nines,digits,45000,Anomaly,17462,959099009,Contains at least five 9s.,badgePacks/extendedBadges.ts
+starts-1337,Leet Opener,digits,111111,Epic,8607,1337,Starts with 1337.,badgePacks/extendedBadges.ts
+starts-420,420 Opener,digits,1111111,Rare,993,420,Starts with 420.,badgePacks/extendedBadges.ts
+starts-666,Beast Opener,digits,1111111,Rare,993,666,Starts with 666.,badgePacks/extendedBadges.ts
+starts-911,Emergency Opener,digits,1111111,Rare,993,911,Starts with 911.,badgePacks/extendedBadges.ts
+ends-2026,2026 Tail,digits,100000,Epic,9379,2026,Ends in 2026.,badgePacks/extendedBadges.ts
+ends-1984,Orwell Tail,digits,100000,Epic,9379,1984,Ends in 1984.,badgePacks/extendedBadges.ts
+ends-9999,Quad-Nine Tail,digits,100000,Epic,9379,9999,Ends in 9999.,badgePacks/extendedBadges.ts
+ends-0000,Quad-Zero Tail,digits,99999,Epic,9379,10000,"Ends in 0000 (divisible by 10,000).",badgePacks/extendedBadges.ts
+prime-ends-777,Lucky-777 Prime,number-theory,50800,Epic,15940,1777,Prime ending in 777.,badgePacks/extendedBadges.ts
+prime-ends-314,Pi-Tail? Prime 317,number-theory,50800,Epic,15940,317,Prime ending in 317.,badgePacks/extendedBadges.ts
+prime-all-odd,Odd-Digit Prime,number-theory,120000,Epic,8078,3,Prime whose every digit is odd.,badgePacks/extendedBadges.ts
+prime-with-4-7s,Lucky-Quad Prime,number-theory,38000,Anomaly,19793,117337771,Prime containing at least four 7s.,badgePacks/extendedBadges.ts
+sq-ends-25,Quarter-Tail Square,math,6324,Anomaly,66734,25,Perfect square ending in 25.,badgePacks/extendedBadges.ts
+sq-ends-76,Automorphic-76 Square,math,1264,Anomaly,171841,576,Perfect square ending in 76.,badgePacks/extendedBadges.ts
+hex-3-distinct,Tri-Symbol Hex,special,180000,Epic,5734,1,Hex representation uses ≤ 3 distinct characters.,badgePacks/extendedBadges.ts
+oct-ends-777,Octal Triple-Seven,special,1953125,Rare,531,511,Octal representation ends in 777.,badgePacks/extendedBadges.ts
+bin-ends-10-0s,Kilobyte Aligned,special,976562,Rare,1139,1024,"Divisible by 1,024 (2¹⁰).",badgePacks/extendedBadges.ts
+dsum-eq-3,Featherweight Sum 3,digits,165,Mythic,489796,3,Digits sum to exactly 3.,badgePacks/extendedBadges.ts
+dsum-eq-5,Featherweight Sum 5,digits,1287,Anomaly,170138,5,Digits sum to exactly 5.,badgePacks/extendedBadges.ts
+dsum-eq-7,Lucky Sum 7,digits,6435,Anomaly,66010,7,Digits sum to exactly 7.,badgePacks/extendedBadges.ts
+dsum-eq-79,Near-Ceiling Sum 79,digits,45,Mythic,891827,999999997,Digits sum to 79 (only 2 below max 81).,badgePacks/extendedBadges.ts
+dsum-eq-80,One-Shy-of-Max Sum 80,digits,9,Mythic,1763106,999999998,Digits sum to 80 (eight 9s and one 8).,badgePacks/extendedBadges.ts
+prime-ends-999,"Triple-Nine? Impossible? No, 997 Prime",number-theory,50800,Epic,15940,997,Prime ending in 997.,badgePacks/extendedBadges.ts
+prime-ends-007,Bond Prime,number-theory,50800,Epic,15940,4007,Prime ending in 007.,badgePacks/extendedBadges.ts
+prime-ends-421,421 Prime,number-theory,50800,Epic,15940,421,Prime ending in 421.,badgePacks/extendedBadges.ts
+has-6-7s,Six Sevens,digits,2400,Anomaly,119584,727177477,Contains at least six 7s.,badgePacks/extendedBadges.ts
+has-6-0s,Six Zeros,digits,2400,Anomaly,119584,50005000,Contains at least six 0s.,badgePacks/extendedBadges.ts
+has-6-9s,Six Nines,digits,2400,Anomaly,119584,999995690,Contains at least six 9s.,badgePacks/extendedBadges.ts
+has-6-1s,Six Ones,digits,2400,Anomaly,119584,111111,Contains at least six 1s.,badgePacks/extendedBadges.ts
+ends-13370,Leet-Zero Tail,digits,10000,Anomaly,49812,13370,Ends in 13370.,badgePacks/extendedBadges.ts
+ends-42069,Meme Combo Tail,digits,10000,Anomaly,49812,219742069,Ends in 42069.,badgePacks/extendedBadges.ts
+ends-69420,Reverse Meme Tail,digits,10000,Anomaly,49812,769420,Ends in 69420.,badgePacks/extendedBadges.ts
+ends-00000,Five-Zero Tail,digits,9999,Anomaly,49815,86400000,"Ends in 00000 (divisible by 100,000).",badgePacks/extendedBadges.ts
+ends-99999,Five-Nine Tail,digits,10000,Anomaly,49812,922699999,Ends in 99999.,badgePacks/extendedBadges.ts
+ends-7777,Quad-Seven Tail,digits,100000,Epic,9379,7777,Ends in 7777.,badgePacks/extendedBadges.ts
+starts-12345,Five-Step Opener,digits,11111,Anomaly,46497,12345,Starts with 12345.,badgePacks/extendedBadges.ts
+starts-98765,Countdown Opener,digits,11111,Anomaly,46497,987656790,Starts with 98765.,badgePacks/extendedBadges.ts
+sixty-seven-sequence,Six-Seven,digits,77919950,Uncommon,11,67,"The decimal digits contain the consecutive sequence ""67"".",badgePacks/pack_67.ts
+seventy-six-sequence,Seven-Six,digits,77919950,Uncommon,11,76,"The decimal digits contain the consecutive sequence ""76"".",badgePacks/pack_67.ts
+sixty-seven-multiple,Sixty-Seven Club,number-theory,14925373,Uncommon,44,67,A positive multiple of 67.,badgePacks/pack_67.ts
+sixty-seven-digit-sum,Digit Sum: 67,digits,315315,Epic,3477,998988970,The sum of all decimal digits is exactly 67.,badgePacks/pack_67.ts
+base2-popcount-5,Penta-Bit Weight,special,142480,Epic,7000,31,Binary representation has exactly 5 one-bits.,badgePacks/pack_base2.ts
+base2-popcount-6,Hexa-Bit Weight,special,593450,Rare,1898,63,Binary representation has exactly 6 one-bits.,badgePacks/pack_base2.ts
+base2-popcount-25,Dense-25 Popcount,special,67911,Epic,12756,33554431,Binary representation has exactly 25 one-bits.,badgePacks/pack_base2.ts
+base2-popcount-26,Dense-26 Popcount,special,10686,Anomaly,47701,192937983,Binary representation has exactly 26 one-bits.,badgePacks/pack_base2.ts
+base2-popcount-27,Dense-27 Popcount,special,1207,Anomaly,176267,134217727,Binary representation has exactly 27 one-bits.,badgePacks/pack_base2.ts
+base2-popcount-28,Dense-28 Popcount,special,87,Mythic,661944,402653183,Binary representation has exactly 28 one-bits.,badgePacks/pack_base2.ts
+base2-popcount-29,Near-Saturated 29,special,3,Mythic,2715904,536870911,Binary representation has exactly 29 one-bits.,badgePacks/pack_base2.ts
+base2-alternating-bits,Alternating Bitstream,special,29,Mythic,1080913,2,Binary (≥ 2 bits) strictly alternates 1 and 0 (1010...).,badgePacks/pack_base2.ts
+base2-run-14-ones,Fourteen-One Burst,special,493703,Epic,2274,16383,Binary contains at least 14 consecutive 1-bits.,badgePacks/pack_base2.ts
+base2-run-14-zeros,Fourteen-Zero Gap,special,493703,Epic,2274,16384,Binary contains at least 14 consecutive 0-bits.,badgePacks/pack_base2.ts
+base2-antipalindrome,Bitwise Antipalindrome,special,30517,Anomaly,23217,2,Even-length binary where each bit is the complement of its mirror.,badgePacks/pack_base2.ts
+base2-twin-halves,Binary Twin-Halves,special,30516,Anomaly,23218,3,Even-length binary whose first half equals its second half.,badgePacks/pack_base2.ts
+base2-bin-prime-pal,Binary Prime Palindrome,special,3657,Anomaly,93316,3,n is prime and its binary representation is a palindrome.,badgePacks/pack_base2.ts
+base2-hex-pal-6plus,Long Hex Palindrome,special,76443,Epic,11626,5592405,Hexadecimal representation has ≥ 6 digits and is a palindrome.,badgePacks/pack_base2.ts
+base2-hex-repdigit,Hexadecimal Repdigit,special,93,Mythic,641851,1,Hexadecimal representation (≥ 2 digits) repeats a single hex digit.,badgePacks/pack_base2.ts
+base2-hex-coffee,Hex C0FFEE,special,107,Mythic,601318,12648430,Hexadecimal representation contains the substring C0FFEE.,badgePacks/pack_base2.ts
+base2-hex-deface,Hex DEFACE,special,107,Mythic,601318,14613198,Hexadecimal representation contains the substring DEFACE.,badgePacks/pack_base2.ts
+base2-hex-facade,Hex FACADE,special,107,Mythic,601318,16435934,Hexadecimal representation contains the substring FACADE.,badgePacks/pack_base2.ts
+base2-hex-bada55,Hex BADA55,special,107,Mythic,601318,12245589,Hexadecimal representation contains the substring BADA55.,badgePacks/pack_base2.ts
+base2-hex-decade,Hex DECADE,special,107,Mythic,601318,14600926,Hexadecimal representation contains the substring DECADE.,badgePacks/pack_base2.ts
+base2-hex-beefed,Hex BEEFED,special,107,Mythic,601318,12513261,Hexadecimal representation contains the substring BEEFED.,badgePacks/pack_base2.ts
+base2-hex-efface,Hex EFFACE,special,107,Mythic,601318,15727310,Hexadecimal representation contains the substring EFFACE.,badgePacks/pack_base2.ts
+base2-hex-strict-asc,Rising Hex Nibbles,special,21748,Anomaly,29516,4660,Hexadecimal representation (≥ 4 digits) has strictly increasing digits.,badgePacks/pack_base2.ts
+base2-hex-strict-desc,Falling Hex Nibbles,special,25636,Anomaly,26294,12816,Hexadecimal representation (≥ 4 digits) has strictly decreasing digits.,badgePacks/pack_base2.ts
+base2-hex-rep-byte-4,Quad-Byte Broadcast,special,59,Mythic,790148,286331153,32-bit integer whose 4 bytes are all identical and non-zero (0xBBBBBBBB).,badgePacks/pack_base2.ts
+base2-hex-rep-byte-3,Tri-Byte Broadcast,special,255,Mythic,396233,5592405,24-bit integer whose 3 bytes are all identical and non-zero (0xBBBBBB).,badgePacks/pack_base2.ts
+base2-hex-pow2-nibbles,Power-of-Two Nibbles,special,54612,Epic,15088,1,"Every hexadecimal digit is a power of 2 (1, 2, 4, or 8).",badgePacks/pack_base2.ts
+base2-hex-prime-pal,Hex Prime Palindrome,special,3641,Anomaly,93561,17,n is prime and its hexadecimal representation (≥ 2 digits) is a palindrome.,badgePacks/pack_base2.ts
+base2-b3-repdigit,Ternary Repdigit,special,35,Mythic,996115,1,Base-3 representation (≥ 2 digits) uses a single repeated digit.,badgePacks/pack_base2.ts
+base2-b5-pal,Quinary Palindrome,special,79619,Epic,11258,6,Base-5 representation (≥ 2 digits) is a palindrome.,badgePacks/pack_base2.ts
+base2-b5-repdigit,Quinary Repdigit,special,47,Mythic,874778,1,Base-5 representation (≥ 2 digits) uses a single repeated digit.,badgePacks/pack_base2.ts
+base2-b7-pal,Septenary Palindrome,special,76298,Epic,11644,8,Base-7 representation (≥ 2 digits) is a palindrome.,badgePacks/pack_base2.ts
+base2-b7-repdigit,Septenary Repdigit,special,57,Mythic,802507,1,Base-7 representation (≥ 2 digits) uses a single repeated digit.,badgePacks/pack_base2.ts
+base2-b9-pal,Nonary Palindrome,special,75974,Epic,11683,10,Base-9 representation (≥ 2 digits) is a palindrome.,badgePacks/pack_base2.ts
+base2-b9-repdigit,Nonary Repdigit,special,66,Mythic,751100,1,Base-9 representation (≥ 2 digits) uses a single repeated digit.,badgePacks/pack_base2.ts
+base2-b12-pal,Duodecimal Palindrome,special,68948,Epic,12606,13,Base-12 representation (≥ 2 digits) is a palindrome.,badgePacks/pack_base2.ts
+base2-b12-repdigit,Duodecimal Repdigit,special,79,Mythic,691971,1,Base-12 representation (≥ 2 digits) uses a single repeated digit.,badgePacks/pack_base2.ts
+base2-dual-pal-bin-dec,Dual Bin-Dec Palindrome,special,25,Mythic,1152190,33,"Palindrome in both binary (base 2) and decimal (base 10), n ≥ 10.",badgePacks/pack_base2.ts
+base2-dual-pal-hex-dec,Dual Hex-Dec Palindrome,special,31,Mythic,1050151,353,"Palindrome in both hexadecimal (base 16) and decimal (base 10), n ≥ 16.",badgePacks/pack_base2.ts
+base2-ascii-4byte-alnum,4-Byte Alnum ASCII,special,466560,Epic,2402,808924753,"32-bit integer (≥ 0x01000000) whose 4 bytes are all uppercase alphanumeric ASCII (0–9, A–Z).",badgePacks/pack_base2.ts
+base2-ipv4-10-0,Private IPv4 10.0.x.x,special,65536,Epic,13114,167802770,32-bit packed IPv4 address in the 10.0.0.0/16 block (high 16 bits === 0x0A00).,badgePacks/pack_base2.ts
+base2-oct-prime-pal,Octal Prime Palindrome,special,2315,Anomaly,122105,73,n is prime and its octal representation (≥ 2 digits) is a palindrome.,badgePacks/pack_base2.ts
+dig2-sub-3141,Pi-Quartet Substring,digits,599970,Rare,1878,3141,"Decimal digits contain ""3141"".",badgePacks/pack_dig2.ts
+dig2-sub-8008,Pocket-Calc Substring,digits,599670,Rare,1879,8008,"Decimal digits contain ""8008"".",badgePacks/pack_dig2.ts
+dig2-sub-9001,Over-9000 Substring,digits,599970,Rare,1878,9001,"Decimal digits contain ""9001"".",badgePacks/pack_dig2.ts
+dig2-sub-4242,Double-Answer Substring,digits,595990,Rare,1890,4242,"Decimal digits contain ""4242"".",badgePacks/pack_dig2.ts
+dig2-sub-6969,Double-Nice Substring,digits,595990,Rare,1890,6969,"Decimal digits contain ""6969"".",badgePacks/pack_dig2.ts
+dig2-sub-7777,Quad-Seven Substring,digits,549991,Rare,2046,7777,"Decimal digits contain ""7777"".",badgePacks/pack_dig2.ts
+dig2-sub-8888,Quad-Eight Substring,digits,549991,Rare,2046,8888,"Decimal digits contain ""8888"".",badgePacks/pack_dig2.ts
+dig2-sub-0000,Quad-Zero Substring,digits,450000,Epic,2488,10000,"Decimal digits contain ""0000"".",badgePacks/pack_dig2.ts
+dig2-sub-1111,Quad-One Substring,digits,549991,Rare,2046,1111,"Decimal digits contain ""1111"".",badgePacks/pack_dig2.ts
+dig2-sub-9999,Quad-Nine Substring,digits,549991,Rare,2046,9999,"Decimal digits contain ""9999"".",badgePacks/pack_dig2.ts
+dig2-starts-2026,2026 Opener,digits,111111,Epic,8607,2026,"Starts with ""2026"".",badgePacks/pack_dig2.ts
+dig2-starts-3141,Pi-Quartet Opener,digits,111111,Epic,8607,3141,"Starts with ""3141"".",badgePacks/pack_dig2.ts
+dig2-starts-1729,Taxicab Opener,digits,111111,Epic,8607,1729,"Starts with ""1729"".",badgePacks/pack_dig2.ts
+dig2-starts-9876,Countdown Quartet Opener,digits,111111,Epic,8607,9876,"Starts with ""9876"".",badgePacks/pack_dig2.ts
+dig2-starts-1111,Quad-One Opener,digits,111111,Epic,8607,1111,"Starts with ""1111"".",badgePacks/pack_dig2.ts
+dig2-starts-7777,Quad-Seven Opener,digits,111111,Epic,8607,7777,"Starts with ""7777"".",badgePacks/pack_dig2.ts
+dig2-starts-1234,Staircase Quartet Opener,digits,111111,Epic,8607,1234,"Starts with ""1234"".",badgePacks/pack_dig2.ts
+dig2-starts-8888,Quad-Eight Opener,digits,111111,Epic,8607,8888,"Starts with ""8888"".",badgePacks/pack_dig2.ts
+dig2-ends-3141,Pi-Quartet Finale,digits,100000,Epic,9379,3141,"Ends with ""3141"".",badgePacks/pack_dig2.ts
+dig2-ends-1729,Taxicab Finale,digits,100000,Epic,9379,1729,"Ends with ""1729"".",badgePacks/pack_dig2.ts
+dig2-ends-4242,Double-Answer Finale,digits,100000,Epic,9379,4242,"Ends with ""4242"".",badgePacks/pack_dig2.ts
+dig2-ends-6969,Double-Nice Finale,digits,100000,Epic,9379,6969,"Ends with ""6969"".",badgePacks/pack_dig2.ts
+dig2-ends-8008,Pocket-Calc Finale,digits,100000,Epic,9379,8008,"Ends with ""8008"".",badgePacks/pack_dig2.ts
+dig2-ends-0123,Zero-Climb Finale,digits,99999,Epic,9379,10123,"Ends with ""0123"".",badgePacks/pack_dig2.ts
+dig2-ends-3210,Liftoff Finale,digits,100000,Epic,9379,3210,"Ends with ""3210"".",badgePacks/pack_dig2.ts
+dig2-outer4-mirror,Outer-4 Mirror,digits,99000,Epic,9456,400808004,"First 4 digits mirror the last 4 digits (ABCD...DCBA, length ≥ 8).",badgePacks/pack_dig2.ts
+dig2-repeat4-block,4-Digit Repeating Block,digits,9000,Anomaly,53331,54705470,8-digit number formed by repeating a 4-digit block (ABCDABCD).,badgePacks/pack_dig2.ts
+dig2-quad-pair,Quadruple Pair (ABABABAB),digits,90,Mythic,651663,85858585,8-digit number formed by repeating a 2-digit pair four times.,badgePacks/pack_dig2.ts
+dig2-5-in-a-row,Quintet Run,digits,450000,Epic,2488,11111,Contains at least 5 identical consecutive digits.,badgePacks/pack_dig2.ts
+dig2-6-in-a-row,Sextet Run,digits,36000,Anomaly,20594,111111,Contains at least 6 identical consecutive digits.,badgePacks/pack_dig2.ts
+dig2-asc-5-run,Five-Step Climb,digits,270000,Epic,4006,12345,"Contains 5 consecutive +1 ascending digits (e.g., 23456).",badgePacks/pack_dig2.ts
+dig2-desc-5-run,Five-Step Drop,digits,280000,Epic,3876,36543208,"Contains 5 consecutive −1 descending digits (e.g., 76543).",badgePacks/pack_dig2.ts
+dig2-quad-double-pair,Quad Double-Pair (AABBCCDD),digits,9000,Anomaly,53331,55228866,8-digit number composed of 4 consecutive doubled digits (AABBCCDD).,badgePacks/pack_dig2.ts
+dig2-strobo-unpadded,Canonical Strobogrammatic,digits,2499,Anomaly,116812,1,"Unpadded decimal digits read identically when rotated 180° (0, 1, 6, 8, 9).",badgePacks/pack_dig2.ts
+dig2-bookend-pal4,Double 4-Digit Palindrome,digits,99000,Epic,9456,11111111,Both the first 4 and last 4 digits are palindromes (length ≥ 8).,badgePacks/pack_dig2.ts
+dig2-rep4-bookends,Quad-Rep Bookends,digits,990,Mythic,196419,11111111,"First 4 digits are identical and last 4 digits are identical (AAAA...BBBB, length ≥ 8).",badgePacks/pack_dig2.ts
+dig2-center-pal5,5-Digit Palindrome Core,digits,900000,Rare,1241,698141886,9-digit number with matching outer digits and a 5-digit palindrome core.,badgePacks/pack_dig2.ts
+ev-semi-clean,Semi-Clean,digits,100000000,Uncommon,10,5,Ends in a 5.,badgePacks/pack_everyday.ts
+ev-ends-99,Ninety-Nine Finish,digits,10000000,Rare,71,99,Ends in 99.,badgePacks/pack_everyday.ts
+ev-ends-7,Lucky Finish,digits,100000000,Uncommon,10,7,Ends in a 7.,badgePacks/pack_everyday.ts
+ev-gap-one,Gap One,digits,188888887,Common,7,10,The first and last digits differ by exactly 1.,badgePacks/pack_everyday.ts
+ev-gap-two,Gap Two,digits,166666665,Common,8,13,The first and last digits differ by exactly 2.,badgePacks/pack_everyday.ts
+ev-liftoff,Liftoff,digits,499999995,Trash,5,10,The first digit is larger than the last.,badgePacks/pack_everyday.ts
+ev-grounded,Grounded,digits,399999996,Trash,5,12,The first digit is smaller than the last.,badgePacks/pack_everyday.ts
+ev-neighbors,Neighbors,digits,789335841,Trash,4,10,Contains two digits that are adjacent in value (like 3 and 4).,badgePacks/pack_everyday.ts
+ev-hopscotch,Hopscotch,digits,515724390,Trash,5,101,A digit appears at every other position (2+ times).,badgePacks/pack_everyday.ts
+ev-pair,Pair,digits,994388229,Trash,4,11,Contains a pair of matching digits.,badgePacks/pack_everyday.ts
+ev-div-20,Score Multiple,number-theory,49999999,Uncommon,14,20,Divisible by 20.,badgePacks/pack_everyday.ts
+ev-starts-1,Starts with 1,digits,111111111,Common,9,1,First digit is 1.,badgePacks/pack_everyday.ts
+ev-starts-7,Lucky Opener,digits,111111111,Common,9,7,First digit is 7.,badgePacks/pack_everyday.ts
+ev-starts-9,High Opener,digits,111111111,Common,9,9,First digit is 9.,badgePacks/pack_everyday.ts
+ev-same-first-two,Twin Opener,digits,99999999,Uncommon,10,11,First two digits are identical.,badgePacks/pack_everyday.ts
+ev-same-last-two,Twin Closer,digits,99999999,Uncommon,10,11,Last two digits are identical.,badgePacks/pack_everyday.ts
+freq2-five-1s,Five Ones,digits,890920,Rare,1255,11111,Contains at least five 1s.,badgePacks/pack_freq2.ts
+freq2-five-2s,Five Twos,digits,890920,Rare,1255,22222,Contains at least five 2s.,badgePacks/pack_freq2.ts
+freq2-five-3s,Five Threes,digits,890920,Rare,1255,333833500,Contains at least five 3s.,badgePacks/pack_freq2.ts
+freq2-five-4s,Five Fours,digits,890920,Rare,1255,444712424,Contains at least five 4s.,badgePacks/pack_freq2.ts
+freq2-five-5s,Five Fives,digits,890920,Rare,1255,534555645,Contains at least five 5s.,badgePacks/pack_freq2.ts
+freq2-five-6s,Five Sixes,digits,890920,Rare,1255,166666500,Contains at least five 6s.,badgePacks/pack_freq2.ts
+freq2-five-8s,Five Eights,digits,890920,Rare,1255,888460881,Contains at least five 8s.,badgePacks/pack_freq2.ts
+freq2-six-2s,Six Twos,digits,64234,Epic,13320,212722225,Contains at least six 2s.,badgePacks/pack_freq2.ts
+freq2-six-3s,Six Threes,digits,64234,Epic,13320,333039336,Contains at least six 3s.,badgePacks/pack_freq2.ts
+freq2-six-4s,Six Fours,digits,64234,Epic,13320,414446445,Contains at least six 4s.,badgePacks/pack_freq2.ts
+freq2-six-5s,Six Fives,digits,64234,Epic,13320,585555531,Contains at least six 5s.,badgePacks/pack_freq2.ts
+freq2-six-6s,Six Sixes,digits,64234,Epic,13320,36666766,Contains at least six 6s.,badgePacks/pack_freq2.ts
+freq2-six-8s,Six Eights,digits,64234,Epic,13320,878588881,Contains at least six 8s.,badgePacks/pack_freq2.ts
+freq2-seven-7s,Hepta-Sevens,digits,2998,Anomaly,105006,7777777,Contains at least seven 7s.,badgePacks/pack_freq2.ts
+freq2-seven-0s,Hepta-Zeros,digits,666,Mythic,242792,200010000,Contains at least seven 0s.,badgePacks/pack_freq2.ts
+freq2-seven-9s,Hepta-Nines,digits,2998,Anomaly,105006,999999999,Contains at least seven 9s.,badgePacks/pack_freq2.ts
+freq2-triple-triple,Triple-Triple Hand,digits,181440,Epic,5695,110120220,Three distinct digits each appear 3 times (3+3+3).,badgePacks/pack_freq2.ts
+freq2-five-plus-triple,Five-Plus-Triple Hand,digits,348138,Epic,3172,959099009,One digit appears ≥ 5 times and another ≥ 3 times.,badgePacks/pack_freq2.ts
+freq2-five-plus-quad,Five-Plus-Quad Hand,digits,10206,Anomaly,49155,111112222,One digit appears 5 times and another 4 times (5+4).,badgePacks/pack_freq2.ts
+freq2-six-plus-pair,Six-Plus-Pair Hand,digits,175284,Epic,5867,50005000,One digit appears ≥ 6 times and another ≥ 2 times.,badgePacks/pack_freq2.ts
+freq2-six-plus-triple,Six-Plus-Triple Hand,digits,6804,Anomaly,63738,355533333,One digit appears 6 times and another 3 times (6+3).,badgePacks/pack_freq2.ts
+freq2-seven-plus-pair,Seven-Plus-Pair Hand,digits,2916,Anomaly,106735,500500000,One digit appears 7 times and another 2 times (7+2).,badgePacks/pack_freq2.ts
+freq2-quad-quad,Double-Quad Hand,digits,206955,Epic,5078,85858585,Two distinct digits each appear 4 times (4+4).,badgePacks/pack_freq2.ts
+freq2-exact-4-3-2,Poker Trio (4+3+2),digits,816480,Rare,1374,171717676,"Nine-digit hand with exact counts 4, 3, and 2.",badgePacks/pack_freq2.ts
+freq2-five-two-pair,Five-Plus-Two-Pair,digits,244944,Epic,4373,400808004,One digit appears 5 times and two others appear 2 times each (5+2+2).,badgePacks/pack_freq2.ts
+freq2-distinct-eq-2,Duo-Digit Palette,digits,40662,Anomaly,18829,10,Uses exactly 2 distinct digits.,badgePacks/pack_freq2.ts
+freq2-only-17,One-Seven Duet,digits,1022,Anomaly,193056,1,Every digit is 1 or 7.,badgePacks/pack_freq2.ts
+freq2-only-28,Two-Eight Duet,digits,1022,Anomaly,193056,2,Every digit is 2 or 8.,badgePacks/pack_freq2.ts
+freq2-only-39,Three-Nine Duet,digits,1022,Anomaly,193056,3,Every digit is 3 or 9.,badgePacks/pack_freq2.ts
+freq2-only-07,Zero-Seven Duet,digits,512,Mythic,278543,7,Every digit is 0 or 7.,badgePacks/pack_freq2.ts
+freq2-only-24,Two-Four Duet,digits,1022,Anomaly,193056,2,Every digit is 2 or 4.,badgePacks/pack_freq2.ts
+freq2-only-69,Six-Nine Duet,digits,1022,Anomaly,193056,6,Every digit is 6 or 9.,badgePacks/pack_freq2.ts
+freq2-only-13,One-Three Duet,digits,1022,Anomaly,193056,1,Every digit is 1 or 3.,badgePacks/pack_freq2.ts
+freq2-only-58,Five-Eight Duet,digits,1022,Anomaly,193056,5,Every digit is 5 or 8.,badgePacks/pack_freq2.ts
+freq2-only-123,One-Two-Three Triad,digits,29523,Anomaly,23777,1,"Every digit is 1, 2, or 3.",badgePacks/pack_freq2.ts
+freq2-only-369,Tesla 3-6-9 Triad,digits,29523,Anomaly,23777,3,"Every digit is 3, 6, or 9.",badgePacks/pack_freq2.ts
+freq2-prod-243,Product 243 (3⁵),digits,1848,Anomaly,138923,399,Digit product equals 243 (3⁵).,badgePacks/pack_freq2.ts
+freq2-prod-512,Product 512 (2⁹),digits,21033,Anomaly,30211,888,Digit product equals 512 (2⁹).,badgePacks/pack_freq2.ts
+freq2-prod-729,Product 729 (3⁶),digits,2892,Anomaly,107255,999,Digit product equals 729 (3⁶).,badgePacks/pack_freq2.ts
+freq2-prod-1024,Product 1024 (2¹⁰),digits,27864,Anomaly,24781,2888,"Digit product equals 1,024 (2¹⁰).",badgePacks/pack_freq2.ts
+freq2-prod-2187,Product 2187 (3⁷),digits,3873,Anomaly,90157,3999,"Digit product equals 2,187 (3⁷).",badgePacks/pack_freq2.ts
+freq2-prod-3125,Product 3125 (5⁵),digits,210,Mythic,435847,51151555,"Digit product equals 3,125 (5⁵).",badgePacks/pack_freq2.ts
+freq2-prod-4096,Product 4096 (2¹²),digits,38258,Anomaly,19695,8888,"Digit product equals 4,096 (2¹²).",badgePacks/pack_freq2.ts
+freq2-prod-6561,Product 6561 (3⁸),digits,4477,Anomaly,82589,9999,"Digit product equals 6,561 (3⁸).",badgePacks/pack_freq2.ts
+freq2-prod-15625,Product 15625 (5⁶),digits,120,Mythic,569842,5555551,"Digit product equals 15,625 (5⁶).",badgePacks/pack_freq2.ts
+freq2-prod-16384,Product 16384 (2¹⁴),digits,38257,Anomaly,19696,81842481,"Digit product equals 16,384 (2¹⁴).",badgePacks/pack_freq2.ts
+freq2-prod-32768,Product 32768 (2¹⁵),digits,33989,Anomaly,21476,1848448,"Digit product equals 32,768 (2¹⁵).",badgePacks/pack_freq2.ts
+freq2-prod-65536,Product 65536 (2¹⁶),digits,27864,Anomaly,24781,8282884,"Digit product equals 65,536 (2¹⁶).",badgePacks/pack_freq2.ts
+mod2-1105,Carmichael-1105 Multiple,number-theory,904977,Rare,1234,1105,"Divisible by 1,105 (5 × 13 × 17, second Carmichael number).",badgePacks/pack_mod2.ts
+mod2-1492,Voyage-1492 Multiple,special,670241,Rare,1680,1492,"Divisible by 1,492.",badgePacks/pack_mod2.ts
+mod2-1618,Golden-Scaled Multiple,math,618046,Rare,1823,1618,"Divisible by 1,618 (φ × 10³).",badgePacks/pack_mod2.ts
+mod2-1729,Taxicab Multiple,number-theory,578368,Rare,1947,1729,"Divisible by 1,729 (Hardy-Ramanujan taxicab number).",badgePacks/pack_mod2.ts
+mod2-1776,Liberty-1776 Multiple,special,563063,Rare,2000,1776,"Divisible by 1,776.",badgePacks/pack_mod2.ts
+mod2-1969,Apollo-1969 Multiple,special,507872,Rare,2213,1969,"Divisible by 1,969.",badgePacks/pack_mod2.ts
+mod2-1984,Orwell-1984 Multiple,special,504032,Rare,2229,1984,"Divisible by 1,984.",badgePacks/pack_mod2.ts
+mod2-2001,Odyssey-2001 Multiple,special,499750,Epic,2248,2001,"Divisible by 2,001.",badgePacks/pack_mod2.ts
+mod2-2048,2048-Tile Aligned,math,488281,Epic,2299,2048,"Divisible by 2,048 (2¹¹).",badgePacks/pack_mod2.ts
+mod2-2701,Sheldon-Mirror Product,number-theory,370233,Epic,2994,2701,"Divisible by 2,701 (37 × 73).",badgePacks/pack_mod2.ts
+mod2-2718,Euler-Scaled Multiple,math,367917,Epic,3012,2718,"Divisible by 2,718 (e × 10³).",badgePacks/pack_mod2.ts
+mod2-3141,Pi-Scaled 3141,math,318369,Epic,3446,3141,"Divisible by 3,141 (π × 10³).",badgePacks/pack_mod2.ts
+mod2-5040,Magnesia 7! Multiple,number-theory,198412,Epic,5269,5040,"Divisible by 5,040 (7!).",badgePacks/pack_mod2.ts
+mod2-5280,Exact-Mile Multiple,special,189393,Epic,5487,5280,"Divisible by 5,280 (feet in a mile).",badgePacks/pack_mod2.ts
+mod2-6174,Kaprekar Multiple,number-theory,161969,Epic,6278,6174,"Divisible by 6,174 (Kaprekar’s constant).",badgePacks/pack_mod2.ts
+mod2-8128,Fourth-Perfect Multiple,number-theory,123031,Epic,7913,8128,"Divisible by 8,128 (fourth perfect number).",badgePacks/pack_mod2.ts
+mod2-9001,Over-9000 Multiple,special,111098,Epic,8608,9001,"Divisible by 9,001.",badgePacks/pack_mod2.ts
+mod2-12345,Staircase-12345 Multiple,digits,81004,Epic,11105,12345,"Divisible by 12,345.",badgePacks/pack_mod2.ts
+mod2-20677,Prime-Trio 23·29·31,number-theory,48362,Anomaly,16543,20677,"Divisible by 20,677 (23 × 29 × 31).",badgePacks/pack_mod2.ts
+mod2-27720,Twelve-LCM Multiple,number-theory,36075,Anomaly,20563,27720,"Divisible by 27,720 (LCM of 1..12).",badgePacks/pack_mod2.ts
+mod2-31415,Five-Digit Pi Multiple,math,31831,Anomaly,22522,34148105,"Divisible by 31,415 (π × 10⁴).",badgePacks/pack_mod2.ts
+mod2-40320,Eight-Factorial Multiple,math,24801,Anomaly,26917,40320,"Divisible by 40,320 (8!).",badgePacks/pack_mod2.ts
+mod2-65537,Fermat-F4 Multiple,number-theory,15258,Anomaly,37644,65537,"Divisible by Fermat prime 65,537 (2¹⁶ + 1).",badgePacks/pack_mod2.ts
+mod2-142857,Phoenix-Cyclic Multiple,number-theory,7000,Anomaly,62606,13999986,"Divisible by 142,857 (cyclic 1/7 period).",badgePacks/pack_mod2.ts
+mod2-1440,Day-Minutes Multiple,special,694444,Rare,1621,1440,"Divisible by 1,440 (minutes in a day).",badgePacks/pack_mod2.ts
+mod2-1461,Quadrennial-Days Multiple,special,684462,Rare,1645,1461,"Divisible by 1,461 (days in a 4-year leap cycle).",badgePacks/pack_mod2.ts
+mod2-3600,Exact-Hour Seconds,special,277777,Epic,3904,3600,"Divisible by 3,600 (seconds in an hour).",badgePacks/pack_mod2.ts
+mod2-8760,Year-Hours Multiple,special,114155,Epic,8418,8760,"Divisible by 8,760 (hours in a 365-day year).",badgePacks/pack_mod2.ts
+mod2-10080,Week-Minutes Multiple,special,99206,Epic,9440,10080,"Divisible by 10,080 (minutes in a week).",badgePacks/pack_mod2.ts
+mod2-43200,Half-Day Seconds,special,23148,Anomaly,28256,3628800,"Divisible by 43,200 (seconds in 12 hours).",badgePacks/pack_mod2.ts
+mod2-604800,Exact-Week Seconds,special,1653,Anomaly,147966,3628800,"Divisible by 604,800 (seconds in a week).",badgePacks/pack_mod2.ts
+mod2-777-rem77,Lucky-77 Mod 777,number-theory,1287002,Rare,847,77,Congruent to 77 modulo 777.,badgePacks/pack_mod2.ts
+mod2-888-rem88,Double-Eight Mod 888,number-theory,1126127,Rare,979,88,Congruent to 88 modulo 888.,badgePacks/pack_mod2.ts
+mod2-999-rem1,One Past Triple-Nine,number-theory,1001001,Rare,1110,1,Congruent to 1 modulo 999.,badgePacks/pack_mod2.ts
+mod2-999-rem998,One Shy of Triple-Nine,number-theory,1001001,Rare,1110,998,Congruent to 998 modulo 999.,badgePacks/pack_mod2.ts
+mod2-1001-rem1,One Past Scheherazade,number-theory,999001,Rare,1112,1,"Congruent to 1 modulo 1,001.",badgePacks/pack_mod2.ts
+mod2-1001-rem42,Scheherazade’s Answer,number-theory,999001,Rare,1112,42,"Congruent to 42 modulo 1,001.",badgePacks/pack_mod2.ts
+mod2-1001-rem123,CRT Staircase 123,number-theory,999001,Rare,1112,123,"Congruent to 123 modulo 1,001 (4 mod 7, 2 mod 11, 6 mod 13).",badgePacks/pack_mod2.ts
+mod2-1337-rem42,Leet-Answer Residue,special,747944,Rare,1503,42,"Congruent to 42 modulo 1,337.",badgePacks/pack_mod2.ts
+mod2-1729-rem1,Taxicab Plus One,number-theory,578369,Rare,1947,1,"Congruent to 1 modulo 1,729.",badgePacks/pack_mod2.ts
+mod2-2048-rem2047,Eleven-Bit Mask,math,488281,Epic,2299,2047,"Congruent to 2,047 modulo 2,048 (11 trailing 1-bits).",badgePacks/pack_mod2.ts
+mod2-2520-rem1,Ten-LCM Remainder 1,number-theory,396826,Epic,2805,1,"Congruent to 1 modulo 2,520 (leaves remainder 1 for 2..10).",badgePacks/pack_mod2.ts
+mod2-2520-rem2519,Ten-LCM Minus One,number-theory,396825,Epic,2805,2519,"Congruent to 2,519 modulo 2,520 (k - 1 mod k for k = 2..10).",badgePacks/pack_mod2.ts
+mod2-4096-rem4095,Twelve-Bit Mask,math,244140,Epic,4386,4095,"Congruent to 4,095 modulo 4,096 (12 trailing 1-bits).",badgePacks/pack_mod2.ts
+mod2-4369-rem1,Fermat-Pair Unit,number-theory,228886,Epic,4645,1,"Congruent to 1 modulo 4,369 (17 × 257).",badgePacks/pack_mod2.ts
+mod2-10007-rem0,Five-Digit Prime Anchor,number-theory,99930,Epic,9384,10007,"Divisible by 10,007 (smallest 5-digit prime).",badgePacks/pack_mod2.ts
+mod2-65536-rem65535,Sixteen-Bit All-Ones,math,15258,Anomaly,37644,131071,"Congruent to 65,535 modulo 65,536 (hex ends in FFFF).",badgePacks/pack_mod2.ts
+nt2-tail-101,Binary-Tail Prime,number-theory,127460,Epic,7684,101,Prime ending in 101.,badgePacks/pack_nt2.ts
+nt2-tail-137,Alpha-Constant Prime,number-theory,127080,Epic,7703,137,Prime ending in 137 (fine-structure tail).,badgePacks/pack_nt2.ts
+nt2-tail-313,Palindrome-Tail Prime,number-theory,126650,Epic,7725,313,Prime ending in 313.,badgePacks/pack_nt2.ts
+nt2-tail-661,Hex-Loop Prime,number-theory,126940,Epic,7710,661,Prime ending in 661.,badgePacks/pack_nt2.ts
+nt2-tail-733,Twin-Seven Tail Prime,number-theory,127090,Epic,7703,733,Prime ending in 733.,badgePacks/pack_nt2.ts
+nt2-tail-887,Octet-Tail Prime,number-theory,126980,Epic,7708,887,Prime ending in 887.,badgePacks/pack_nt2.ts
+nt2-tail-1337,Leet-Tail Prime,number-theory,12662,Anomaly,42652,66171337,Prime ending in 1337.,badgePacks/pack_nt2.ts
+nt2-tail-1729,Taxicab-Tail Prime,number-theory,12725,Anomaly,42512,627211729,Prime ending in 1729 (Hardy-Ramanujan tail).,badgePacks/pack_nt2.ts
+nt2-tail-2027,Epoch-Tail Prime,number-theory,12699,Anomaly,42570,2027,Prime ending in 2027.,badgePacks/pack_nt2.ts
+nt2-tail-7777,Jackpot-Tail Prime,number-theory,12697,Anomaly,42574,137437777,Prime ending in 7777.,badgePacks/pack_nt2.ts
+nt2-triplet-2-6,"Prime Triplet (0,2,6)",number-theory,387000,Epic,2872,5,Prime p where p + 2 and p + 6 are also prime.,badgePacks/pack_nt2.ts
+nt2-triplet-4-6,"Prime Triplet (0,4,6)",number-theory,396500,Epic,2807,7,Prime p where p + 4 and p + 6 are also prime.,badgePacks/pack_nt2.ts
+nt2-quadruplet,Prime Quadruplet,number-theory,25000,Anomaly,26766,5,"Prime p where p + 2, p + 6, and p + 8 are all prime.",badgePacks/pack_nt2.ts
+nt2-sexy-quadruplet,Sexy Prime Quadruplet,number-theory,67000,Epic,12891,5,"Prime p where p + 6, p + 12, and p + 18 are all prime.",badgePacks/pack_nt2.ts
+nt2-ap4-30,Decadal Prime Quartet,number-theory,218500,Epic,4841,7,"4-term prime arithmetic progression with step 30 (p, p+30, p+60, p+90).",badgePacks/pack_nt2.ts
+nt2-cunningham-1st-3,Cunningham Spire (1st),number-theory,330000,Epic,3333,2,"3-term Cunningham chain of the first kind: p, 2p + 1, 4p + 3 all prime.",badgePacks/pack_nt2.ts
+nt2-cunningham-2nd-3,Cunningham Spire (2nd),number-theory,328000,Epic,3352,2,"3-term Cunningham chain of the second kind: p, 2p − 1, 4p − 3 all prime.",badgePacks/pack_nt2.ts
+nt2-double-sophie,Bidirectional Sophie Prime,number-theory,205500,Epic,5109,5,Prime p where both (p − 1)/2 and 2p + 1 are prime.,badgePacks/pack_nt2.ts
+nt2-twin-sophie,Twin-Sophie Nexus,number-theory,379000,Epic,2929,3,Prime p where p + 2 and 2p + 1 are both prime.,badgePacks/pack_nt2.ts
+nt2-prime-quintuplet,Prime Quintuplet,number-theory,3500,Anomaly,95795,5,"Prime p where p + 2, p + 6, p + 8, and p + 12 are all prime.",badgePacks/pack_nt2.ts
+nt2-balanced-gap6,Balanced Sexy Center,number-theory,618500,Rare,1821,53,"Consecutive primes p − 6, p, p + 6 with no primes in between.",badgePacks/pack_nt2.ts
+nt2-balanced-ge18,Deep Balanced Prime,number-theory,410500,Epic,2716,16787,Balanced prime equidistant from its immediate neighbors with gap ≥ 18.,badgePacks/pack_nt2.ts
+nt2-balanced-tail7,Lucky Balanced Prime,number-theory,391000,Epic,2844,157,Balanced prime ending in digit 7.,badgePacks/pack_nt2.ts
+nt2-gap-prev-100,Post-Desert Prime,number-theory,157500,Epic,6430,67566349,Prime preceded by a prime gap of at least 100.,badgePacks/pack_nt2.ts
+nt2-gap-next-100,Pre-Desert Prime,number-theory,166000,Epic,6148,7230331,Prime followed by a prime gap of at least 100.,badgePacks/pack_nt2.ts
+nt2-mod210-1,Primorial-One Prime,number-theory,1071000,Rare,1033,211,Prime congruent to 1 modulo 210.,badgePacks/pack_nt2.ts
+nt2-mod210-209,Primorial-Shadow Prime,number-theory,1067000,Rare,1037,419,Prime congruent to 209 modulo 210 (−1 mod 210).,badgePacks/pack_nt2.ts
+nt2-mod360-1,Full-Circle Prime,number-theory,564000,Rare,1996,1801,Prime congruent to 1 modulo 360.,badgePacks/pack_nt2.ts
+nt2-mod1001-1,Scheherazade Prime,number-theory,70484,Epic,12391,2003,"Prime congruent to 1 modulo 1,001.",badgePacks/pack_nt2.ts
+nt2-mod240-1,Dodeca-Score Prime,number-theory,810000,Rare,1385,241,Prime congruent to 1 modulo 240.,badgePacks/pack_nt2.ts
+nt2-mod256-255,Byte-Mask Prime,number-theory,374000,Epic,2966,1279,Prime congruent to 255 modulo 256 (low 8 bits all 1).,badgePacks/pack_nt2.ts
+nt2-dsum-prime-tail77,Double-Seven Sum-Prime,number-theory,461000,Epic,2430,577,Prime ending in 77 whose digit sum is also prime.,badgePacks/pack_nt2.ts
+nt2-dsum-fib-twin,Fibonacci-Sum Twin Prime,number-theory,454500,Epic,2464,3,Twin prime whose digit sum is a Fibonacci number.,badgePacks/pack_nt2.ts
+nt2-dsum-cube,Cubic-Sum Prime,number-theory,100500,Epic,9341,17,Prime whose digit sum is a cube > 1 (8 or 64).,badgePacks/pack_nt2.ts
+nt2-all-prime-digits,Prime-Digit Prime,number-theory,23169,Anomaly,28238,2,"Prime composed exclusively of prime digits {2, 3, 5, 7}.",badgePacks/pack_nt2.ts
+nt2-binary-pal-prime,Binary-Palindrome Prime,number-theory,3657,Anomaly,93316,3,Prime whose binary representation is a palindrome.,badgePacks/pack_nt2.ts
+nt2-hex-pal-prime,Hex-Palindrome Prime,number-theory,3647,Anomaly,93469,2,Prime whose hexadecimal representation is a palindrome.,badgePacks/pack_nt2.ts
+nt2-sparse-bin-prime,Sparse-Bit Prime,number-theory,16730,Anomaly,35365,2,Prime with binary Hamming weight (popcount) ≤ 6.,badgePacks/pack_nt2.ts
+nt2-landau-sq1,Landau's Form Prime,number-theory,2378,Anomaly,120223,2,Prime of the form k² + 1.,badgePacks/pack_nt2.ts
+nt2-sq-plus-2,Quadratic-Two Prime,number-theory,1237,Anomaly,173900,2,Prime of the form k² + 2.,badgePacks/pack_nt2.ts
+nt2-2p-minus-1-sq,Double-Minus-One Square Prime,number-theory,3349,Anomaly,98345,5,Prime p where 2p − 1 is a perfect square.,badgePacks/pack_nt2.ts
+nt2-pierpont-2nd,Second-Kind Pierpont Prime,number-theory,56,Mythic,808915,2,Prime p where p + 1 is 3-smooth (2^u · 3^v).,badgePacks/pack_nt2.ts
+nt2-proth-prime,Proth Prime,number-theory,5018,Anomaly,77026,3,Prime of the form k · 2^m + 1 with k odd and k < 2^m.,badgePacks/pack_nt2.ts
+nt2-carmichael,Carmichael Chameleon,number-theory,646,Mythic,246722,561,Composite passing Fermat primality for all coprime bases (Korselt criterion).,badgePacks/pack_nt2.ts
+nt2-twin-prime-sq,Twin-Prime Square,number-theory,973,Mythic,198272,9,Square of a twin prime (n = p² where p ± 2 is prime).,badgePacks/pack_nt2.ts
+nt2-fifth-of-prime,Prime Fifth Power,number-theory,18,Mythic,1324587,32,Fifth power of a prime (p⁵).,badgePacks/pack_nt2.ts
+nt2-pal-semiprime,Palindromic Semiprime,number-theory,18391,Anomaly,33148,4,Semiprime (Ω(n) = 2) whose decimal digits form a palindrome.,badgePacks/pack_nt2.ts
+seq2-centered-pent,Centered Pentagonal,math,20000,Anomaly,31285,1,Centered pentagonal number (5k² − 5k + 2)/2.,badgePacks/pack_seq2.ts
+seq2-centered-hept,Centered Heptagonal,math,16903,Anomaly,35118,1,Centered heptagonal number (7k² − 7k + 2)/2.,badgePacks/pack_seq2.ts
+seq2-centered-non,Centered Nonagonal,math,14907,Anomaly,38240,1,Centered nonagonal number (9k² − 9k + 2)/2.,badgePacks/pack_seq2.ts
+seq2-centered-dec,Centered Decagonal,math,14142,Anomaly,39618,1,Centered decagonal number 5k(k − 1) + 1.,badgePacks/pack_seq2.ts
+seq2-hendecagonal,Hendecagonal Lattice,math,14907,Anomaly,38240,1,Hendecagonal (11-gonal) number k(9k − 7)/2.,badgePacks/pack_seq2.ts
+seq2-dodecagonal,Dodecagonal Ring,math,14142,Anomaly,39618,1,Dodecagonal (12-gonal) number k(5k − 4).,badgePacks/pack_seq2.ts
+seq2-centered-tri-prime,Prime Tri-Core,number-theory,2682,Anomaly,112099,19,Centered triangular number that is prime.,badgePacks/pack_seq2.ts
+seq2-centered-sq-prime,Prime Diamond Quilt,number-theory,3349,Anomaly,98345,5,Centered square number k² + (k + 1)² that is prime.,badgePacks/pack_seq2.ts
+seq2-centered-pent-prime,Prime Pent-Core,number-theory,1683,Anomaly,146474,31,Centered pentagonal number that is prime.,badgePacks/pack_seq2.ts
+seq2-centered-hept-prime,Prime Hept-Core,number-theory,2095,Anomaly,129327,43,Centered heptagonal number that is prime.,badgePacks/pack_seq2.ts
+seq2-centered-dec-prime,Prime Deca-Core,number-theory,3377,Anomaly,97859,11,Centered decagonal number that is prime.,badgePacks/pack_seq2.ts
+seq2-poly-dual,Dual-Polygonal Figurate,math,56,Mythic,808915,1,"Belongs to 2+ distinct polygonal families (3–10 sides, excluding hexagonal ⊂ triangular).",badgePacks/pack_seq2.ts
+seq2-poly-triple,Triple-Polygonal Figurate,math,10,Mythic,1689283,1,Belongs to 3+ polygonal families among 3–10-gon numbers.,badgePacks/pack_seq2.ts
+seq2-pal-hept-dec,Palindromic Higher Polygon,math,37,Mythic,972188,1,"Heptagonal, octagonal, nonagonal, or decagonal number that is a palindrome.",badgePacks/pack_seq2.ts
+seq2-pyramidal-any,Pyramidal Stack,math,7713,Anomaly,58873,1,3D pyramidal figurate number (3–8-gonal base).,badgePacks/pack_seq2.ts
+seq2-pent-pyramidal,Pentagonal Pyramid,math,1259,Anomaly,172218,1,Pentagonal pyramidal number k²(k + 1)/2.,badgePacks/pack_seq2.ts
+seq2-hex-pyramidal,Hexagonal Pyramid,math,1144,Anomaly,181533,1,Hexagonal pyramidal number k(k + 1)(4k − 1)/6.,badgePacks/pack_seq2.ts
+seq2-hept-pyramidal,Heptagonal Pyramid,math,1062,Anomaly,189064,1,Heptagonal pyramidal number k(k + 1)(5k − 2)/6.,badgePacks/pack_seq2.ts
+seq2-oct-pyramidal,Octagonal Pyramid,math,999,Mythic,195457,1,Octagonal pyramidal number k(k + 1)(2k − 1)/2.,badgePacks/pack_seq2.ts
+seq2-centered-octahedral,Centered Octahedron,math,909,Mythic,205696,1,Centered octahedral (Haüy) number (2k + 1)(2k² + 2k + 3)/3.,badgePacks/pack_seq2.ts
+seq2-rhombic-dodecahedral,Rhombic Dodecahedron,math,630,Mythic,249995,1,Rhombic dodecahedral number (2k − 1)(2k² − 2k + 1).,badgePacks/pack_seq2.ts
+seq2-truncated-tetrahedral,Truncated Tetrahedron,math,639,Mythic,248139,1,Truncated tetrahedral number k(23k² − 27k + 10)/6.,badgePacks/pack_seq2.ts
+seq2-truncated-octahedral,Truncated Octahedron,math,397,Mythic,317385,1,Truncated octahedral number 16k³ − 33k² + 24k − 6.,badgePacks/pack_seq2.ts
+seq2-polyhedral-any,Polyhedral Crystal,math,4812,Anomaly,79031,1,"Belongs to octahedral, dodecahedral, icosahedral, stella octangula, centered octahedral, or rhombic dodecahedral figurates.",badgePacks/pack_seq2.ts
+seq2-5d-simplex,5D Pentachoron Stack,math,162,Mythic,494127,1,"5-simplex (5D figurate) number C(k + 4, 5).",badgePacks/pack_seq2.ts
+seq2-6d-simplex,6D Hexateron Stack,math,92,Mythic,645072,1,"6-simplex (6D figurate) number C(k + 5, 6).",badgePacks/pack_seq2.ts
+seq2-fourth-power,Tesseract (k⁴),math,178,Mythic,472239,1,Exact fourth power of an integer (k⁴).,badgePacks/pack_seq2.ts
+seq2-fifth-power,Penteract (k⁵),math,64,Mythic,761647,1,Exact fifth power of an integer (k⁵).,badgePacks/pack_seq2.ts
+seq2-sixth-power,Hexeract (k⁶),math,32,Mythic,1035775,1,Exact sixth power of an integer (k⁶).,badgePacks/pack_seq2.ts
+seq2-seventh-power,Hepteract (k⁷),math,20,Mythic,1267012,1,Exact seventh power of an integer (k⁷).,badgePacks/pack_seq2.ts
+seq2-perfect-power-ge3,Higher Perfect Power,math,1260,Anomaly,172142,1,Expressible as k^m with integer m ≥ 3.,badgePacks/pack_seq2.ts
+seq2-perfect-power-all,Pure Perfect Power,math,32670,Anomaly,22102,1,Expressible as k^m with integer m ≥ 2.,badgePacks/pack_seq2.ts
+seq2-k-pow-k,Self-Power Tower (k^k),math,9,Mythic,1763106,1,Equals k^k for some integer k ≥ 1.,badgePacks/pack_seq2.ts
+seq2-prime-sq-minus1,Prime-Square Shadow (p² − 1),number-theory,3401,Anomaly,97448,3,One less than the square of a prime (p² − 1).,badgePacks/pack_seq2.ts
+seq2-prime-sq-plus1,Prime-Square Echo (p² + 1),number-theory,3401,Anomaly,97448,5,One more than the square of a prime (p² + 1).,badgePacks/pack_seq2.ts
+seq2-cube-minus1,Cube Predecessor (k³ − 1),math,1000,Mythic,195351,7,One less than a perfect cube (k³ − 1).,badgePacks/pack_seq2.ts
+seq2-cube-plus1,Cube Successor (k³ + 1),math,1000,Mythic,195351,1,One more than a perfect cube (k³ + 1).,badgePacks/pack_seq2.ts
+seq2-sum-3-consec-sq,Three-Square Triad,math,18257,Anomaly,33315,5,Sum of 3 consecutive squares k² + (k + 1)² + (k + 2)².,badgePacks/pack_seq2.ts
+seq2-sum-4-consec-sq,Four-Square Quartet,math,15810,Anomaly,36750,14,Sum of 4 consecutive squares k² + ... + (k + 3)².,badgePacks/pack_seq2.ts
+seq2-sum-5-consec-sq,Five-Square Quintet,math,14141,Anomaly,39620,30,Sum of 5 consecutive squares k² + ... + (k + 4)².,badgePacks/pack_seq2.ts
+seq2-sum-3-consec-cubes,Three-Cube Triad,math,693,Mythic,237751,9,Sum of 3 consecutive cubes k³ + (k + 1)³ + (k + 2)³.,badgePacks/pack_seq2.ts
+seq2-sum-2-consec-4th,Twin Tesseract Sum,math,150,Mythic,512660,1,Sum of 2 consecutive fourth powers k⁴ + (k + 1)⁴.,badgePacks/pack_seq2.ts
+seq2-sq-minus2-prime,Near-Square Prime (k² − 2),number-theory,3243,Anomaly,100241,2,Prime number of the form k² − 2.,badgePacks/pack_seq2.ts
+seq2-leyland,Leyland Number,math,76,Mythic,704350,8,Expressible as x^y + y^x with integers x ≥ y ≥ 2.,badgePacks/pack_seq2.ts
+seq2-moser-de-bruijn,Moser–de Bruijn,math,32768,Anomaly,22054,1,Sum of distinct powers of 4 (base-4 digits only 0 and 1).,badgePacks/pack_seq2.ts
+seq2-pow2-plus-pow3,Binary–Ternary Sum,math,565,Mythic,264651,2,Sum of a power of 2 and a power of 3 (2^a + 3^b).,badgePacks/pack_seq2.ts
+seq2-prod-2-consec-primes,Adjacent Prime Product,number-theory,3400,Anomaly,97465,6,Product of two consecutive primes p_k · p_{k+1}.,badgePacks/pack_seq2.ts
+seq2-prod-3-consec-primes,Prime Trio Product,number-theory,167,Mythic,486969,30,Product of three consecutive primes p_k · p_{k+1} · p_{k+2}.,badgePacks/pack_seq2.ts
+seq2-partition-p,Euler's Partition p(k),math,114,Mythic,583741,1,Integer partition count p(k) for some k ≥ 0.,badgePacks/pack_seq2.ts
+sub-42,Towel Carrier,special,77919950,Uncommon,11,42,"9-digit padded roll contains ""42"".",badgePacks/patternsAndLegends.ts
+sub-69,Subtle Nice,special,77919950,Uncommon,11,69,"9-digit padded roll contains ""69"".",badgePacks/patternsAndLegends.ts
+sub-420,Cloudy Echo,special,6990001,Rare,112,420,"9-digit padded roll contains ""420"".",badgePacks/patternsAndLegends.ts
+sub-666,Mark Inside,special,6394870,Rare,125,666,"9-digit padded roll contains ""666"".",badgePacks/patternsAndLegends.ts
+sub-777,Triple Charm,special,6394870,Rare,125,777,"9-digit padded roll contains ""777"".",badgePacks/patternsAndLegends.ts
+sub-888,Fortune Streak,special,6394870,Rare,125,888,"9-digit padded roll contains ""888"".",badgePacks/patternsAndLegends.ts
+sub-999,Maximum Trio,special,6394870,Rare,125,999,"9-digit padded roll contains ""999"".",badgePacks/patternsAndLegends.ts
+sub-1337,Cyber Signature,special,599970,Rare,1878,1337,"9-digit padded roll contains ""1337"".",badgePacks/patternsAndLegends.ts
+sub-314,Slice of Pi,special,6990001,Rare,112,314,"9-digit padded roll contains ""314"".",badgePacks/patternsAndLegends.ts
+sub-271,Euler's Trace,special,6990001,Rare,112,271,"9-digit padded roll contains ""271"".",badgePacks/patternsAndLegends.ts
+sub-161,Golden Fragment,special,6940360,Rare,113,161,"9-digit padded roll contains ""161"".",badgePacks/patternsAndLegends.ts
+sub-007,Double-O Agent,special,6990001,Rare,112,7,"9-digit padded roll contains ""007"".",badgePacks/patternsAndLegends.ts
+sub-404,Broken Link,special,6940360,Rare,113,404,"9-digit padded roll contains ""404"".",badgePacks/patternsAndLegends.ts
+sub-911,Sirens Blaring,special,6990001,Rare,112,911,"9-digit padded roll contains ""911"".",badgePacks/patternsAndLegends.ts
+sub-808,TR-808 Kick,special,6940360,Rare,113,808,"9-digit padded roll contains ""808"".",badgePacks/patternsAndLegends.ts
+sub-909,TR-909 Hi-Hat,special,6940360,Rare,113,909,"9-digit padded roll contains ""909"".",badgePacks/patternsAndLegends.ts
+sub-1999,Party Like '99,special,599970,Rare,1878,1999,"9-digit padded roll contains ""1999"".",badgePacks/patternsAndLegends.ts
+sub-2026,Current Year Echo,special,599970,Rare,1878,2026,"9-digit padded roll contains ""2026"".",badgePacks/patternsAndLegends.ts
+sub-1729,Taxicab Sighting,special,599970,Rare,1878,1729,"9-digit padded roll contains ""1729"".",badgePacks/patternsAndLegends.ts
+sub-6174,Kaprekar's Wake,special,599970,Rare,1878,6174,"9-digit padded roll contains ""6174"".",badgePacks/patternsAndLegends.ts
+sub-123,Easy as ABC,special,6990001,Rare,112,123,"9-digit padded roll contains ""123"".",badgePacks/patternsAndLegends.ts
+sub-321,Liftoff!,special,6990001,Rare,112,321,"9-digit padded roll contains ""321"".",badgePacks/patternsAndLegends.ts
+sub-256,8-Bit Echo,special,6990001,Rare,112,256,"9-digit padded roll contains ""256"".",badgePacks/patternsAndLegends.ts
+sub-512,9-Bit Echo,special,6990001,Rare,112,512,"9-digit padded roll contains ""512"".",badgePacks/patternsAndLegends.ts
+sub-1024,Kibibyte Code,special,599970,Rare,1878,1024,"9-digit padded roll contains ""1024"".",badgePacks/patternsAndLegends.ts
+sub-69420,Meme Payload,special,50000,Anomaly,16133,69420,"9-digit padded roll contains ""69420"".",badgePacks/patternsAndLegends.ts
+sub-42069,Reverse Payload,special,50000,Anomaly,16133,42069,"9-digit padded roll contains ""42069"".",badgePacks/patternsAndLegends.ts
+sub-80085,Pocket Prank,special,50000,Anomaly,16133,80085,"9-digit padded roll contains ""80085"".",badgePacks/patternsAndLegends.ts
+sub-1776,Liberty Stamp,special,599970,Rare,1878,1776,"9-digit padded roll contains ""1776"".",badgePacks/patternsAndLegends.ts
+sub-1984,Telescreen,special,599970,Rare,1878,1984,"9-digit padded roll contains ""1984"".",badgePacks/patternsAndLegends.ts
+sub-2001,Monolith Echo,special,599970,Rare,1878,2001,"9-digit padded roll contains ""2001"".",badgePacks/patternsAndLegends.ts
+sub-1492,Caravel Trace,special,599970,Rare,1878,1492,"9-digit padded roll contains ""1492"".",badgePacks/patternsAndLegends.ts
+sub-2520,LCM Trace,special,599970,Rare,1878,2520,"9-digit padded roll contains ""2520"".",badgePacks/patternsAndLegends.ts
+sub-137,Alpha Trace,special,6990001,Rare,112,137,"9-digit padded roll contains ""137"".",badgePacks/patternsAndLegends.ts
+sub-108,Mala Trace,special,6990001,Rare,112,108,"9-digit padded roll contains ""108"".",badgePacks/patternsAndLegends.ts
+sub-365,Orbit Trace,special,6990001,Rare,112,365,"9-digit padded roll contains ""365"".",badgePacks/patternsAndLegends.ts
+has-0,Zero Touch,digits,564151951,Trash,5,10,Contains the digit 0.,badgePacks/patternsAndLegends.ts
+has-1,Ace Presence,digits,612579511,Trash,5,1,Contains the digit 1.,badgePacks/patternsAndLegends.ts
+has-2,Deuce Mark,digits,612579511,Trash,5,2,Contains the digit 2.,badgePacks/patternsAndLegends.ts
+has-3,Triad Spark Digit,digits,612579511,Trash,5,3,Contains the digit 3.,badgePacks/patternsAndLegends.ts
+has-4,Quad Trace,digits,612579511,Trash,5,4,Contains the digit 4.,badgePacks/patternsAndLegends.ts
+has-5,Cinque Beat,digits,612579511,Trash,5,5,Contains the digit 5.,badgePacks/patternsAndLegends.ts
+has-6,Hex Glimpse,digits,612579511,Trash,5,6,Contains the digit 6.,badgePacks/patternsAndLegends.ts
+has-7,Lucky Seven Digit,digits,612579511,Trash,5,7,Contains the digit 7.,badgePacks/patternsAndLegends.ts
+has-8,Octet Echo,digits,612579511,Trash,5,8,Contains the digit 8.,badgePacks/patternsAndLegends.ts
+has-9,Nine Lives,digits,612579511,Trash,5,9,Contains the digit 9.,badgePacks/patternsAndLegends.ts
+no-0,Zero-Free Zone,digits,435848049,Trash,5,1,Contains no 0 digits.,badgePacks/patternsAndLegends.ts
+no-1,Ace-Free Zone,digits,387420489,Trash,5,2,Contains no 1 digits.,badgePacks/patternsAndLegends.ts
+no-5,Five-Free Zone,digits,387420489,Trash,5,2,Contains no 5 digits.,badgePacks/patternsAndLegends.ts
+no-9,Nine-Free Zone,digits,387420489,Trash,5,2,Contains no 9 digits.,badgePacks/patternsAndLegends.ts
+ev-len-1,One Digit,digits,10,Mythic,1689283,1,Has exactly 1 decimal digit.,badgePacks/pack_everyday.ts
+ev-len-2,Two Digits,digits,90,Mythic,651663,10,Has exactly 2 decimal digits.,badgePacks/pack_everyday.ts
+ev-len-3,Three Digits,digits,900,Mythic,206802,100,Has exactly 3 decimal digits.,badgePacks/pack_everyday.ts
+ev-len-4,Four Digits,digits,9000,Anomaly,53331,1000,Has exactly 4 decimal digits.,badgePacks/pack_everyday.ts
+ev-len-5,Five Digits,digits,90000,Epic,10211,10000,Has exactly 5 decimal digits.,badgePacks/pack_everyday.ts
+ev-len-6,Six Digits,digits,900000,Rare,1241,100000,Has exactly 6 decimal digits.,badgePacks/pack_everyday.ts
+ev-len-7,Seven Digits,digits,9000000,Rare,81,1000000,Has exactly 7 decimal digits.,badgePacks/pack_everyday.ts
+ev-len-8,Eight Digits,digits,90000000,Uncommon,10,10000000,Has exactly 8 decimal digits.,badgePacks/pack_everyday.ts
+ev-len-9,Nine Digits,digits,900000000,Trash,4,100000000,Has exactly 9 decimal digits.,badgePacks/pack_everyday.ts
+ev-one-0,Ghost (Zero),digits,381367045,Trash,5,101,"Contains exactly one ""0"".",badgePacks/pack_everyday.ts
+ev-one-1,Hydrogen (1),digits,387420489,Trash,5,1,"Contains exactly one ""1"".",badgePacks/pack_everyday.ts
+ev-one-2,Helium (2),digits,387420489,Trash,5,2,"Contains exactly one ""2"".",badgePacks/pack_everyday.ts
+ev-one-3,Lithium (3),digits,387420489,Trash,5,3,"Contains exactly one ""3"".",badgePacks/pack_everyday.ts
+ev-one-4,Beryllium (4),digits,387420489,Trash,5,4,"Contains exactly one ""4"".",badgePacks/pack_everyday.ts
+ev-one-5,Boron (5),digits,387420489,Trash,5,5,"Contains exactly one ""5"".",badgePacks/pack_everyday.ts
+ev-one-6,Carbon (6),digits,387420489,Trash,5,6,"Contains exactly one ""6"".",badgePacks/pack_everyday.ts
+ev-one-7,Nitrogen (7),digits,387420489,Trash,5,7,"Contains exactly one ""7"".",badgePacks/pack_everyday.ts
+ev-one-8,Oxygen (8),digits,387420489,Trash,5,8,"Contains exactly one ""8"".",badgePacks/pack_everyday.ts
+ev-one-9,Fluorine (9),digits,387420489,Trash,5,9,"Contains exactly one ""9"".",badgePacks/pack_everyday.ts
+ev-sub-11,Double Ones,digits,71743159,Uncommon,11,11,"Contains the substring ""11"".",badgePacks/pack_everyday.ts
+ev-sub-13,Unlucky 13,digits,77919950,Uncommon,11,13,"Contains the substring ""13"".",badgePacks/pack_everyday.ts
+ev-sub-22,Double Twos,digits,71743159,Uncommon,11,22,"Contains the substring ""22"".",badgePacks/pack_everyday.ts
+ev-sub-24,Twenty-Four,digits,77919950,Uncommon,11,24,"Contains the substring ""24"".",badgePacks/pack_everyday.ts
+ev-sub-33,Double Threes,digits,71743159,Uncommon,11,33,"Contains the substring ""33"".",badgePacks/pack_everyday.ts
+ev-sub-44,Double Fours,digits,71743159,Uncommon,11,44,"Contains the substring ""44"".",badgePacks/pack_everyday.ts
+ev-sub-55,Double Fives,digits,71743159,Uncommon,11,55,"Contains the substring ""55"".",badgePacks/pack_everyday.ts
+ev-sub-88,Double Eights,digits,71743159,Uncommon,11,88,"Contains the substring ""88"".",badgePacks/pack_everyday.ts
+ev-sub-99,Double Nines,digits,71743159,Uncommon,11,99,"Contains the substring ""99"".",badgePacks/pack_everyday.ts
+ev-sub-100,Century Inside,digits,6990001,Rare,112,100,"Contains the substring ""100"".",badgePacks/pack_everyday.ts
+ev-sub-500,Half Grand Inside,digits,6990001,Rare,112,500,"Contains the substring ""500"".",badgePacks/pack_everyday.ts
+ev-pair-only-0,Double Zeros,digits,6610689,Rare,120,100,Contains exactly one pair of 0s and no other repeated digit.,badgePacks/pack_everyday.ts
+ev-pair-only-1,Snake Eyes,digits,7859139,Rare,96,11,Contains exactly one pair of 1s and no other repeated digit.,badgePacks/pack_everyday.ts
+ev-pair-only-2,Double Deuces,digits,7859139,Rare,96,22,Contains exactly one pair of 2s and no other repeated digit.,badgePacks/pack_everyday.ts
+ev-pair-only-3,Twin Threes,digits,7859139,Rare,96,33,Contains exactly one pair of 3s and no other repeated digit.,badgePacks/pack_everyday.ts
+ev-pair-only-4,Twin Fours,digits,7859139,Rare,96,44,Contains exactly one pair of 4s and no other repeated digit.,badgePacks/pack_everyday.ts
+ev-pair-only-5,High Five Pair,digits,7859139,Rare,96,55,Contains exactly one pair of 5s and no other repeated digit.,badgePacks/pack_everyday.ts
+ev-pair-only-6,Boxcars,digits,7859139,Rare,96,66,Contains exactly one pair of 6s and no other repeated digit.,badgePacks/pack_everyday.ts
+ev-pair-only-7,Lucky Pair,digits,7859139,Rare,96,77,Contains exactly one pair of 7s and no other repeated digit.,badgePacks/pack_everyday.ts
+ev-pair-only-8,Snowman Pair,digits,7859139,Rare,96,88,Contains exactly one pair of 8s and no other repeated digit.,badgePacks/pack_everyday.ts
+ev-pair-only-9,Cloud Nine Pair,digits,7859139,Rare,96,99,Contains exactly one pair of 9s and no other repeated digit.,badgePacks/pack_everyday.ts
