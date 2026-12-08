@@ -1,6 +1,11 @@
 name: Deploy RNG Roll to Devvit
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/devvit-deploy-trigger
   workflow_dispatch:
     inputs:
       bump:
@@ -53,7 +58,7 @@ jobs:
       - name: Upload new Devvit version
         env:
           DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_TOKEN }}
-          DEVVIT_BUMP: ${{ inputs.bump }}
+          DEVVIT_BUMP: ${{ inputs.bump || 'patch' }}
         run: |
           if [[ -z "$DEVVIT_AUTH_TOKEN" ]]; then
             echo "::error::Missing DEVVIT_TOKEN repository secret. Add the full contents of ~/.devvit/token in Settings > Secrets and variables > Actions."
