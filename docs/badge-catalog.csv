@@ -1,9 +1,3 @@
-Badges compiled from awesome1184/rng-roll main as of 2026-12-08
-Non-exact badges: 877
-Exact-number-only badges excluded: 271
-Missing examples: 1
-Rarity and EP use src/shared/epFormula.ts.
-
 Badge ID,Badge,Category,Matching rolls (1B domain),Rarity,EP,Example roll,Explanation,Source file
 dr-1,The Monad Echo,math,111111111,Common,9,1,"Digital root equals 1 (n > 0, n ≡ 1 mod 9).",badgePacks/mathAndTheory.ts
 dr-2,The Dyad Pulse,math,111111111,Common,9,2,"Digital root equals 2 (n > 0, n ≡ 2 mod 9).",badgePacks/mathAndTheory.ts
