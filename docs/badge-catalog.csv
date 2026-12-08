@@ -882,3 +882,4 @@ ev-pair-only-6,Boxcars,digits,7859139,Rare,96,66,Contains exactly one pair of 6s
 ev-pair-only-7,Lucky Pair,digits,7859139,Rare,96,77,Contains exactly one pair of 7s and no other repeated digit.,badgePacks/pack_everyday.ts
 ev-pair-only-8,Snowman Pair,digits,7859139,Rare,96,88,Contains exactly one pair of 8s and no other repeated digit.,badgePacks/pack_everyday.ts
 ev-pair-only-9,Cloud Nine Pair,digits,7859139,Rare,96,99,Contains exactly one pair of 9s and no other repeated digit.,badgePacks/pack_everyday.ts
+base2-hex-0ff1ce,Hex 0FF1CE,special,107,Mythic,601318,17822158,Hexadecimal representation contains the substring 0FF1CE.,badgePacks/pack_base2.ts
