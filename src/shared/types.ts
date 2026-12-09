@@ -218,6 +218,7 @@ export interface InitResponse {
     utcDate: UtcDateString;
     nextResetAt: string;
     serverTime: string;
+    isHistorical?: boolean;
   };
   hasRolledToday: boolean;
   todayRoll: OfficialRollRecord | null;
