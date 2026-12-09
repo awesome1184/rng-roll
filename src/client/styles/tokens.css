@@ -733,3 +733,308 @@ body {
     animation: none !important;
   }
 }
+
+
+/* First-roll splash: paper, pencil-like lettering, an uneven rainbow frame.
+   These selectors only apply before the user's official daily roll. */
+.rng-app--splash {
+  min-height: 100dvh;
+  color: #171717;
+  background: #fffefa;
+}
+.rng-app--splash .rng-header {
+  background: #fffefa !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.rng-app--splash .rng-header > div {
+  max-width: 960px !important;
+  justify-content: flex-end !important;
+  padding: 12px 20px !important;
+}
+.rng-app--splash .rng-header .rng-wordmark,
+.rng-app--splash .rng-header .rng-range {
+  display: none !important;
+}
+.rng-app--splash .rng-nav {
+  padding: 0 !important;
+  gap: 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.rng-app--splash .rng-nav button {
+  padding: 6px 8px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #333 !important;
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+.rng-app--splash .rng-main {
+  max-width: 960px !important;
+  padding: 30px 20px 64px !important;
+}
+.rng-app--splash .demo-notice {
+  display: none !important;
+}
+
+.daily-roll-splash {
+  align-items: center;
+  gap: 12px !important;
+  color: #171717;
+}
+.daily-roll-splash > .daily-context-strip,
+.daily-roll-splash > .pre-roll-summary {
+  display: none !important;
+}
+.daily-roll-splash .hero-stage.splash-ready {
+  width: 100%;
+  min-height: 0;
+  padding: 12px 0 20px !important;
+  gap: 26px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: default !important;
+}
+.daily-roll-splash .hero-stage.splash-ready::before,
+.daily-roll-splash .hero-stage.splash-ready::after {
+  display: none !important;
+}
+.daily-roll-splash .splash-stage-kicker {
+  display: none !important;
+}
+.daily-roll-splash .splash-copy {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.daily-roll-splash .splash-hand-title {
+  margin: 0;
+  color: #171717;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Bradley Hand", "Segoe Print", cursive;
+  font-size: clamp(58px, 9.4vw, 104px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+  text-align: center;
+  transform: rotate(-1.25deg);
+}
+.daily-roll-splash .splash-range-copy {
+  margin: 2px 0 0;
+  color: #171717;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(15px, 2vw, 22px);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+}
+.daily-roll-splash .splash-number-window {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 760px);
+  min-height: clamp(136px, 18vw, 190px);
+  margin: 34px auto 22px;
+  padding: 22px clamp(14px, 4vw, 34px);
+  transform: rotate(-0.22deg);
+}
+.daily-roll-splash .splash-number-window::before,
+.daily-roll-splash .splash-number-window::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.daily-roll-splash .splash-number-window::before {
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    #ef5350 0%,
+    #f59e0b 17%,
+    #e8d34b 32%,
+    #55ae68 48%,
+    #31a8bd 63%,
+    #5578d8 79%,
+    #9a5ec5 91%,
+    #e65b9c 100%
+  );
+  clip-path: polygon(
+    1.1% 8%, 9% 3%, 22% 4%, 37% 1.5%, 53% 3%,
+    70% 1.5%, 86% 5%, 99% 11%, 98% 88%, 87% 94%,
+    70% 92%, 53% 98%, 34% 95%, 17% 97%, 2% 91%
+  );
+}
+.daily-roll-splash .splash-number-window::after {
+  z-index: -1;
+  inset: 5px;
+  background: #fffefa;
+  clip-path: polygon(
+    1.1% 8%, 9% 3%, 22% 4%, 37% 1.5%, 53% 3%,
+    70% 1.5%, 86% 5%, 99% 11%, 98% 88%, 87% 94%,
+    70% 92%, 53% 98%, 34% 95%, 17% 97%, 2% 91%
+  );
+}
+.daily-roll-splash .splash-number-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0px, 0.9vw, 9px);
+  max-width: 100%;
+  color: #171717;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Bradley Hand", cursive;
+  font-size: clamp(44px, 8.1vw, 86px);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.daily-roll-splash .splash-wheel {
+  display: block;
+  flex: 0 1 0.58em;
+  width: 0.58em;
+  height: 1.08em;
+  overflow: hidden;
+  text-align: center;
+}
+.daily-roll-splash .splash-wheel-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.08em;
+  animation-name: splash-reel-turn;
+  animation-timing-function: steps(10, end);
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.daily-roll-splash .splash-wheel-track > span {
+  display: block;
+  flex: 0 0 1.08em;
+  height: 1.08em;
+  line-height: 1.08em;
+}
+.daily-roll-splash .splash-number-comma {
+  align-self: center;
+  margin: 0 -0.02em;
+  color: #171717;
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+  font-size: 0.72em;
+}
+@keyframes splash-reel-turn {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10.8em); }
+}
+
+.daily-roll-splash .splash-roll-button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 720px) !important;
+  max-width: 720px !important;
+  min-height: clamp(92px, 12vw, 126px) !important;
+  height: auto !important;
+  margin: 6px auto 0;
+  padding: 16px 24px !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0;
+  background: #171717 !important;
+  color: #171717 !important;
+  box-shadow: none !important;
+  clip-path: polygon(
+    1% 7%, 13% 2%, 29% 4%, 46% 1%, 63% 3%,
+    81% 1.5%, 99% 8%, 98% 91%, 82% 96%,
+    62% 94%, 45% 99%, 27% 96%, 2% 91%
+  );
+  transform: rotate(-0.16deg);
+  transition: transform 140ms ease;
+}
+.daily-roll-splash .splash-roll-button::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 3px;
+  background: #fffefa;
+  clip-path: polygon(
+    1% 7%, 13% 2%, 29% 4%, 46% 1%, 63% 3%,
+    81% 1.5%, 99% 8%, 98% 91%, 82% 96%,
+    62% 94%, 45% 99%, 27% 96%, 2% 91%
+  );
+}
+.daily-roll-splash .splash-button-label {
+  position: relative;
+  z-index: 1;
+  color: #171717;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Bradley Hand", cursive;
+  font-size: clamp(34px, 6vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-transform: none;
+}
+.daily-roll-splash .splash-roll-button:hover:not(:disabled) {
+  background: #171717 !important;
+  transform: rotate(0.08deg) translateY(-2px);
+}
+.daily-roll-splash .splash-roll-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed !important;
+}
+.daily-roll-splash .splash-roll-button:disabled::before {
+  background: #f5f3ed;
+}
+.daily-roll-splash .splash-roll-button:disabled .splash-button-label {
+  color: #777;
+}
+.daily-roll-splash .roll-button:focus-visible {
+  outline: 3px dashed #222 !important;
+  outline-offset: 7px;
+}
+
+@media (max-width: 560px) {
+  .rng-app--splash .rng-main {
+    padding: 22px 12px 44px !important;
+  }
+  .daily-roll-splash .hero-stage.splash-ready {
+    gap: 18px !important;
+  }
+  .daily-roll-splash .splash-number-window {
+    min-height: 112px;
+    margin: 22px auto 16px;
+    padding: 18px 10px;
+  }
+  .daily-roll-splash .splash-number-row {
+    gap: 0;
+    font-size: clamp(32px, 8.4vw, 46px);
+  }
+  .daily-roll-splash .splash-wheel {
+    width: 0.55em;
+    flex-basis: 0.55em;
+  }
+  .daily-roll-splash .splash-roll-button {
+    min-height: 88px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily-roll-splash .splash-wheel-track {
+    animation: none !important;
+  }
+  .daily-roll-splash .splash-roll-button {
+    transition: none !important;
+  }
+}
