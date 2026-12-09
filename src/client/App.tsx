@@ -136,8 +136,10 @@ export const App: React.FC = () => {
     { id: 'community', label: 'Community' },
   ];
 
+  const showSplash = tab === 'roll' && !initData.hasRolledToday && !initData.clock.isHistorical;
+
   return (
-    <div className="rng-app" style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', paddingBottom: '68px' }}>
+    <div className={`rng-app${showSplash ? ' rng-app--splash' : ''}`} style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', paddingBottom: '68px' }}>
       <header className="rng-header"
         style={{
           position: 'sticky',
