@@ -217,6 +217,7 @@ export const App: React.FC = () => {
           <RollView
             demoMode={demoMode}
             utcDate={initData.clock.utcDate}
+            isHistorical={Boolean(initData.clock.isHistorical)}
             nextResetAt={initData.clock.nextResetAt}
             authenticated={initData.user.authenticated}
             hasRolledToday={initData.hasRolledToday}
