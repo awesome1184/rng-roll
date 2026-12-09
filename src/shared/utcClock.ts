@@ -9,7 +9,7 @@ export interface UtcDayWindow {
 }
 
 export function isUtcDateString(value: unknown): value is UtcDateString {
-  if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
   }
   const timestamp = Date.parse(`${value}T00:00:00.000Z`);
