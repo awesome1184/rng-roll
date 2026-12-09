@@ -3,7 +3,7 @@ import { evaluateRoll, ALL_BADGES } from '../src/shared/badges';
 import { isPrime, analyzeNumber } from '../src/shared/numberAnalyzer';
 import { classifyEpToRarity } from '../src/shared/rarity';
 import { computeEpFromCount } from '../src/shared/epFormula';
-import { computeUpdatedStreak, getEffectiveStreak, getUtcDayWindow } from '../src/shared/utcClock';
+import { computeUpdatedStreak, getEffectiveStreak, getPreviousUtcDate, getUtcDayWindow, isUtcDateString } from '../src/shared/utcClock';
 import { generateUnbiasedRoll, ROLL_MAX, ROLL_MIN } from '../src/server/rng';
 
 describe('RNG Roll — Number Generation', () => {
@@ -181,6 +181,15 @@ describe('RNG Roll — Badge-Family Stacking & Rarity', () => {
 });
 
 describe('RNG Roll — UTC Clock & Streaks', () => {
+  it('validates dated post metadata and handles UTC month, year, and leap-day rollovers', () => {
+    expect(isUtcDateString('2026-12-09')).toBe(true);
+    expect(isUtcDateString('2026-02-29')).toBe(false);
+    expect(isUtcDateString('not-a-date')).toBe(false);
+    expect(getPreviousUtcDate('2026-12-09')).toBe('2026-12-08');
+    expect(getPreviousUtcDate('2026-01-01')).toBe('2025-12-31');
+    expect(getPreviousUtcDate('2024-03-01')).toBe('2024-02-29');
+  });
+
   it('computes UTC midnight window and streaks accurately', () => {
     const win = getUtcDayWindow(Date.UTC(2026, 11, 2, 23, 59, 0));
     expect(win.utcDate).toBe('2026-12-02');
