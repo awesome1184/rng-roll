@@ -138,8 +138,36 @@ export const App: React.FC = () => {
 
   const showSplash = tab === 'roll' && !initData.hasRolledToday && !initData.clock.isHistorical;
 
+  useEffect(() => {
+    if (!showSplash) return;
+
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousBodyHeight = document.body.style.height;
+
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    document.body.style.height = '100dvh';
+
+    return () => {
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.body.style.height = previousBodyHeight;
+    };
+  }, [showSplash]);
+
   return (
-    <div className={`rng-app${showSplash ? ' rng-app--splash' : ''}`} style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', paddingBottom: '68px' }}>
+    <div
+      className={`rng-app${showSplash ? ' rng-app--splash' : ''}`}
+      style={{
+        minHeight: '100dvh',
+        height: showSplash ? '100dvh' : undefined,
+        overflow: showSplash ? 'hidden' : undefined,
+        display: 'flex',
+        flexDirection: 'column',
+        paddingBottom: showSplash ? 0 : '68px',
+      }}
+    >
       <header className="rng-header"
         style={{
           position: 'sticky',
