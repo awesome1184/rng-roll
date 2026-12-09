@@ -16,7 +16,6 @@ import { computeUpdatedStreak, getEffectiveStreak, getUtcDayWindow } from '../sh
 import { generateRollId } from './rng';
 
 const DAILY_STATS_TTL_BUFFER_SECONDS = 172_800; // 48h after UTC midnight so yesterday's summary always has data
-const DAILY_ROLL_RETENTION_DAYS = 365;
 
 const KEYS = {
   lock: (userId: string, utcDate: UtcDateString) => `rng:lock:${userId}:${utcDate}`,
@@ -321,15 +320,11 @@ export async function commitOfficialRoll(
 
     const dailyTtlSeconds = clock.secondsUntilReset + DAILY_STATS_TTL_BUFFER_SECONDS;
     const dailyTtlDate = new Date(nowMs + (clock.secondsUntilReset + 86_400) * 1000);
-    const rollRetentionDate = new Date(nowMs + DAILY_ROLL_RETENTION_DAYS * 86_400_000);
-
-    // Keep individual roll records available to their dated Reddit posts for one year.
+    // Full individual records remain available to their dated Reddit posts indefinitely.
     // Daily aggregate stats and concurrency locks still use the shorter cleanup window.
     const txn = await redis.watch(lockKey);
     await txn.multi();
-    await txn.set(KEYS.dailyRoll(userId, clock.utcDate), JSON.stringify(record), {
-      expiration: rollRetentionDate,
-    });
+    await txn.set(KEYS.dailyRoll(userId, clock.utcDate), JSON.stringify(record));
     await txn.set(lockKey, `committed:${rollId}`, { expiration: dailyTtlDate });
     const execResult = await txn.exec();
 
@@ -587,7 +582,6 @@ export async function markDailyRollShared(
 ): Promise<boolean> {
   const clock = getUtcDayWindow();
   const shareLockTtlDate = new Date(Date.now() + (clock.secondsUntilReset + 86_400) * 1000);
-  const rollRetentionDate = new Date(Date.now() + DAILY_ROLL_RETENTION_DAYS * 86_400_000);
   const key = KEYS.shareLock(userId, utcDate);
   const token = `shared:${generateRollId()}`;
   await redis.set(key, token, { nx: true, expiration: shareLockTtlDate });
@@ -597,9 +591,7 @@ export async function markDailyRollShared(
   const roll = await getTodayRoll(userId, utcDate);
   if (roll) {
     roll.shared = true;
-    await redis.set(KEYS.dailyRoll(userId, utcDate), JSON.stringify(roll), {
-      expiration: rollRetentionDate,
-    });
+    await redis.set(KEYS.dailyRoll(userId, utcDate), JSON.stringify(roll));
   }
   return true;
 }
@@ -608,13 +600,10 @@ export async function unmarkDailyRollShared(
   userId: string,
   utcDate: UtcDateString
 ): Promise<void> {
-  const rollRetentionDate = new Date(Date.now() + DAILY_ROLL_RETENTION_DAYS * 86_400_000);
   await redis.del(KEYS.shareLock(userId, utcDate));
   const roll = await getTodayRoll(userId, utcDate);
   if (roll && roll.shared) {
     roll.shared = false;
-    await redis.set(KEYS.dailyRoll(userId, utcDate), JSON.stringify(roll), {
-      expiration: rollRetentionDate,
-    });
+    await redis.set(KEYS.dailyRoll(userId, utcDate), JSON.stringify(roll));
   }
 }
