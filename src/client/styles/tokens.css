@@ -735,23 +735,35 @@ body {
 }
 
 
-/* First-roll splash only. The in-game result and all other views use the original styles. */
+/* First-roll splash only. Uses the game's charcoal, slate and gold palette. */
 .rng-app--splash {
-  min-height: 100dvh;
-  color: #171717;
-  background: #fff;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
 }
 
 .rng-app--splash .rng-header {
-  background: #fff !important;
-  border-bottom: 1px solid #ececec !important;
+  flex: 0 0 auto;
+  background: var(--bg-canvas) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
 
 .rng-app--splash .rng-header > div {
   max-width: 960px !important;
-  padding: 12px 20px !important;
+  min-height: 42px;
+  padding: 5px 16px !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-end !important;
 }
 
 .rng-app--splash .rng-header .rng-wordmark,
@@ -760,24 +772,42 @@ body {
 }
 
 .rng-app--splash .rng-nav {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 3px !important;
   padding: 0 !important;
-  gap: 8px !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
 }
 
 .rng-app--splash .rng-nav button {
+  padding: 6px 9px !important;
+  border: 0 !important;
   border-radius: 5px !important;
-  color: #383838 !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+}
+
+.rng-app--splash .rng-nav button[style*="accent-tint"] {
+  color: var(--accent-soft) !important;
 }
 
 .rng-app--splash .rng-main {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  justify-content: center;
+  width: 100% !important;
   max-width: 960px !important;
-  padding: clamp(32px, 6vh, 64px) 20px 64px !important;
+  min-height: 0 !important;
+  max-height: 100%;
+  margin: 0 auto !important;
+  padding: clamp(8px, 2vh, 18px) 16px !important;
+  overflow: hidden !important;
 }
 
 .rng-app--splash .demo-notice {
@@ -785,9 +815,18 @@ body {
 }
 
 .daily-roll-splash {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   align-items: center;
-  gap: 12px !important;
-  color: #171717;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  gap: 0 !important;
+  overflow: hidden !important;
+  color: var(--text-primary);
 }
 
 .daily-roll-splash > .daily-context-strip,
@@ -796,11 +835,19 @@ body {
 }
 
 .daily-roll-splash .hero-stage.splash-ready {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
   width: 100%;
+  height: 100%;
   min-height: 0;
-  padding: 8px 0 20px !important;
-  gap: clamp(18px, 3.5vh, 32px) !important;
-  overflow: visible !important;
+  max-height: 100%;
+  margin: 0;
+  padding: clamp(4px, 1vh, 12px) 0 !important;
+  gap: clamp(9px, 2vh, 20px) !important;
+  overflow: hidden !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -818,20 +865,21 @@ body {
 }
 
 .daily-roll-splash .splash-copy {
-  width: 100%;
   display: flex;
+  flex: 0 0 auto;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
-  margin: 4px 0 0;
+  width: 100%;
+  gap: 8px;
+  margin: 0 !important;
 }
 
 .daily-roll-splash .splash-brand-title {
   margin: 0;
-  color: #171717;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(42px, 7vw, 72px);
-  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: clamp(38px, 6.8vw, 66px);
+  font-weight: 750;
   line-height: 1;
   letter-spacing: -0.055em;
   text-align: center;
@@ -839,37 +887,39 @@ body {
 
 .daily-roll-splash .splash-range-copy {
   margin: 1px 0 0;
-  color: #282828;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(15px, 2vw, 19px);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.8vw, 18px);
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.35;
   text-align: center;
 }
 
 .daily-roll-splash .splash-number-window {
   position: relative;
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
   justify-content: center;
   width: min(100%, 760px);
-  min-height: clamp(132px, 18vw, 184px);
-  margin: 24px auto 12px;
-  padding: 20px clamp(14px, 4vw, 32px);
+  min-height: clamp(96px, 18vh, 158px);
+  max-height: 26vh;
+  margin: clamp(8px, 2vh, 18px) auto;
+  padding: 16px clamp(10px, 3vw, 28px);
   border: 3px solid transparent;
-  border-radius: 9px;
+  border-radius: 8px;
   background:
-    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(var(--bg-surface), var(--bg-surface)) padding-box,
     linear-gradient(
       105deg,
-      #ed4b4b 0%,
-      #ef8e32 16%,
-      #e5c83f 31%,
-      #57ad62 47%,
-      #27aab1 62%,
-      #477cdb 78%,
-      #8959c7 90%,
-      #d84e93 100%
+      #d95b58 0%,
+      #d68a45 17%,
+      #cbb34d 32%,
+      #659b62 48%,
+      #459ca2 63%,
+      #547fc2 79%,
+      #8263b2 91%,
+      #c05c8a 100%
     ) border-box;
 }
 
@@ -877,12 +927,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0px, 0.7vw, 7px);
+  gap: clamp(0px, 0.65vw, 6px);
   max-width: 100%;
-  color: #171717;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: clamp(39px, 7.8vw, 78px);
-  font-weight: 650;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: clamp(36px, 7.7vw, 76px);
+  font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -918,8 +968,8 @@ body {
 .daily-roll-splash .splash-number-comma {
   align-self: center;
   margin: 0 -0.02em;
-  color: #252525;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
   font-size: 0.72em;
 }
 
@@ -930,80 +980,104 @@ body {
 
 .daily-roll-splash .splash-roll-button {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   width: min(100%, 880px) !important;
   max-width: 880px !important;
-  min-height: clamp(88px, 11vw, 118px) !important;
+  min-height: clamp(68px, 11vh, 104px) !important;
   height: auto !important;
-  margin: 10px auto 0;
-  padding: 18px 24px !important;
-  border: 2px solid #222 !important;
-  border-radius: 8px !important;
-  background: #fff !important;
-  color: #171717 !important;
+  margin: 4px auto 0;
+  padding: 14px 22px !important;
+  border: 1px solid var(--accent-primary-hover) !important;
+  border-radius: 7px !important;
+  background: var(--accent-primary) !important;
+  color: #171A18 !important;
   box-shadow: none !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-family: var(--font-sans) !important;
   transition: background-color 140ms ease, transform 140ms ease;
 }
 
 .daily-roll-splash .splash-button-label {
-  color: #171717;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(28px, 5vw, 42px);
-  font-weight: 600;
+  color: #171A18;
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 4.7vw, 38px);
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.1;
   text-transform: none;
 }
 
 .daily-roll-splash .splash-roll-button:hover:not(:disabled) {
-  background: #f6f6f6 !important;
+  background: var(--accent-primary-hover) !important;
   transform: translateY(-1px);
 }
 
 .daily-roll-splash .splash-roll-button:active:not(:disabled) {
-  background: #eee !important;
+  background: var(--accent-primary) !important;
   transform: translateY(0);
 }
 
 .daily-roll-splash .splash-roll-button:disabled {
-  background: #f7f7f7 !important;
-  color: #777 !important;
-  border-color: #aaa !important;
+  background: var(--bg-elevated) !important;
+  color: var(--text-muted) !important;
+  border-color: var(--border-subtle) !important;
   box-shadow: none !important;
   opacity: 1;
   cursor: not-allowed !important;
 }
 
 .daily-roll-splash .splash-roll-button:disabled .splash-button-label {
-  color: #777;
+  color: var(--text-muted);
 }
 
 .daily-roll-splash .splash-roll-button:focus-visible {
-  outline: 3px solid #222 !important;
+  outline: 2px solid var(--accent-primary-hover) !important;
   outline-offset: 4px;
 }
 
 @media (max-width: 560px) {
+  .rng-app--splash .rng-header > div {
+    min-height: 38px;
+    padding: 3px 8px !important;
+  }
+
+  .rng-app--splash .rng-nav {
+    gap: 0 !important;
+  }
+
+  .rng-app--splash .rng-nav button {
+    padding: 5px 7px !important;
+    font-size: 11px !important;
+  }
+
   .rng-app--splash .rng-main {
-    padding: 26px 12px 44px !important;
+    padding: 6px 10px !important;
   }
 
   .daily-roll-splash .hero-stage.splash-ready {
-    gap: 18px !important;
+    gap: clamp(7px, 1.5vh, 12px) !important;
+  }
+
+  .daily-roll-splash .splash-brand-title {
+    font-size: clamp(34px, 8vw, 48px);
+  }
+
+  .daily-roll-splash .splash-range-copy {
+    font-size: clamp(12px, 3.2vw, 15px);
   }
 
   .daily-roll-splash .splash-number-window {
-    min-height: 108px;
-    margin: 20px auto 12px;
-    padding: 16px 8px;
+    min-height: clamp(82px, 15vh, 118px);
+    max-height: 20vh;
+    margin: 6px auto;
+    padding: 12px 6px;
     border-width: 2px;
   }
 
   .daily-roll-splash .splash-number-row {
     gap: 0;
-    font-size: clamp(30px, 8.2vw, 45px);
+    font-size: clamp(27px, 8.2vw, 42px);
   }
 
   .daily-roll-splash .splash-wheel {
@@ -1012,7 +1086,90 @@ body {
   }
 
   .daily-roll-splash .splash-roll-button {
-    min-height: 82px !important;
+    min-height: clamp(62px, 10vh, 82px) !important;
+  }
+
+  .daily-roll-splash .splash-button-label {
+    font-size: clamp(23px, 6vw, 30px);
+  }
+}
+
+@media (max-height: 600px) {
+  .rng-app--splash .rng-header > div {
+    min-height: 34px;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+
+  .rng-app--splash .rng-main {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+
+  .daily-roll-splash .hero-stage.splash-ready {
+    gap: 6px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+
+  .daily-roll-splash .splash-copy {
+    gap: 4px;
+  }
+
+  .daily-roll-splash .splash-brand-title {
+    font-size: clamp(30px, 7vh, 44px);
+  }
+
+  .daily-roll-splash .splash-range-copy {
+    font-size: 12px;
+  }
+
+  .daily-roll-splash .splash-number-window {
+    min-height: clamp(68px, 15vh, 92px);
+    max-height: 19vh;
+    margin: 3px auto;
+    padding: 8px 6px;
+  }
+
+  .daily-roll-splash .splash-number-row {
+    font-size: clamp(28px, 7.2vh, 40px);
+  }
+
+  .daily-roll-splash .splash-roll-button {
+    min-height: clamp(54px, 10vh, 66px) !important;
+    margin-top: 2px;
+  }
+
+  .daily-roll-splash .splash-button-label {
+    font-size: clamp(21px, 5vh, 28px);
+  }
+}
+
+@media (max-height: 440px) {
+  .daily-roll-splash .splash-brand-title {
+    font-size: 29px;
+  }
+
+  .daily-roll-splash .splash-range-copy {
+    font-size: 11px;
+  }
+
+  .daily-roll-splash .splash-number-window {
+    min-height: 58px;
+    max-height: 14vh;
+    padding: 4px;
+  }
+
+  .daily-roll-splash .splash-number-row {
+    font-size: 25px;
+  }
+
+  .daily-roll-splash .splash-roll-button {
+    min-height: 46px !important;
+  }
+
+  .daily-roll-splash .splash-button-label {
+    font-size: 19px;
   }
 }
 
