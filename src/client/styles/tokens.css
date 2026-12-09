@@ -509,3 +509,227 @@ body {
   .daily-roll .digit-slot,
   .daily-roll .roll-progress-fill { transition: none !important; }
 }
+
+ 
+/* High-energy first-run splash: luminous number chamber, animated scan beams,
+   and a bold daily challenge hierarchy. The actual number reveal stays separate. */
+@keyframes splashAura {
+  0%, 100% { opacity: 0.42; transform: translateX(-50%) scale(0.96); }
+  50% { opacity: 0.9; transform: translateX(-50%) scale(1.06); }
+}
+@keyframes splashSweep {
+  0% { background-position: 0 0, 0 0, -180% 0; }
+  100% { background-position: 0 0, 0 0, 180% 0; }
+}
+@keyframes splashFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.025); }
+}
+@keyframes splashDotPulse {
+  0%, 100% { opacity: 0.6; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.35), 0 0 7px rgba(74, 222, 128, 0.8); }
+  50% { opacity: 1; box-shadow: 0 0 0 7px rgba(74, 222, 128, 0), 0 0 13px rgba(74, 222, 128, 1); }
+}
+
+.daily-roll .hero-stage.splash-ready {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.78) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(34, 211, 238, 0.30), transparent 58%),
+    radial-gradient(ellipse at 100% 90%, rgba(168, 85, 247, 0.25), transparent 48%),
+    linear-gradient(145deg, #08172B 0%, #10182C 48%, #211334 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.18),
+    0 14px 52px rgba(0, 0, 0, 0.58),
+    0 0 42px rgba(34, 211, 238, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  padding: clamp(24px, 5vw, 38px) 18px !important;
+}
+.daily-roll .hero-stage.splash-ready::before {
+  display: block !important;
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.62;
+  background:
+    linear-gradient(rgba(125, 211, 252, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.055) 1px, transparent 1px),
+    linear-gradient(110deg, transparent 34%, rgba(34, 211, 238, 0.15) 49%, transparent 64%);
+  background-size: 32px 32px, 32px 32px, 220% 100%;
+  animation: splashSweep 9s linear infinite;
+}
+.daily-roll .hero-stage.splash-ready::after {
+  display: block !important;
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: -30%;
+  left: 50%;
+  width: min(76vw, 470px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(34, 211, 238, 0.13) 0%, rgba(34, 211, 238, 0.035) 40%, transparent 70%);
+  box-shadow:
+    0 0 35px rgba(34, 211, 238, 0.2),
+    inset 0 0 45px rgba(168, 85, 247, 0.14);
+  transform: translateX(-50%);
+  animation: splashAura 4.5s ease-in-out infinite;
+}
+.daily-roll .hero-stage.splash-ready > * {
+  position: relative;
+  z-index: 1;
+}
+.daily-roll .splash-copy {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  margin: 2px 0 0;
+}
+.daily-roll .splash-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 11px;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  border-radius: 999px;
+  background: rgba(4, 18, 23, 0.68);
+  color: #A7F3D0;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.daily-roll .splash-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  animation: splashDotPulse 1.5s ease-in-out infinite;
+}
+.daily-roll .splash-kicker-separator {
+  color: rgba(165, 243, 252, 0.48);
+}
+.daily-roll .splash-title {
+  margin: 5px 0 0;
+  max-width: 560px;
+  color: #F8FAFC;
+  font-size: clamp(25px, 6.1vw, 42px);
+  font-weight: 950;
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 4px 26px rgba(34, 211, 238, 0.22);
+}
+.daily-roll .splash-title span {
+  display: block;
+  margin-top: 5px;
+  background: linear-gradient(95deg, #67E8F9 4%, #F8FAFC 34%, #C4B5FD 67%, #F0ABFC 95%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rngShineSweep 4.2s linear infinite;
+}
+.daily-roll .splash-subtitle {
+  max-width: 390px;
+  margin: 2px auto 0;
+  color: #C3D3E5;
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+}
+.daily-roll .splash-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 4px 0 0;
+}
+.daily-roll .splash-tags span {
+  padding: 5px 8px;
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: 6px;
+  background: rgba(3, 10, 22, 0.66);
+  color: #BDEBFA;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+.daily-roll .hero-stage.splash-ready .shining-number {
+  background: linear-gradient(105deg, #94A3B8 4%, #F8FAFC 27%, #67E8F9 48%, #F8FAFC 60%, #C4B5FD 78%, #94A3B8 96%) !important;
+  background-size: 240% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.30));
+  animation: rngShineSweep 2.8s linear infinite !important;
+}
+.daily-roll .hero-stage.splash-ready .roll-button {
+  width: min(100%, 320px) !important;
+  height: 54px !important;
+  border: 1px solid rgba(236, 254, 255, 0.86) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(105deg, #A5F3FC 0%, #22D3EE 34%, #38BDF8 66%, #A78BFA 100%) !important;
+  background-size: 200% 100% !important;
+  box-shadow:
+    0 9px 28px rgba(34, 211, 238, 0.30),
+    0 0 25px rgba(56, 189, 248, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+  color: #07111F !important;
+  font-size: 13px !important;
+  font-weight: 950 !important;
+  letter-spacing: 0.11em !important;
+  animation: splashFloat 3s ease-in-out infinite, rngShineSweep 5s linear infinite;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+.daily-roll .hero-stage.splash-ready .roll-button:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 12px 34px rgba(34, 211, 238, 0.44), 0 0 35px rgba(167, 139, 250, 0.24) !important;
+}
+.daily-roll .archived-roll-note {
+  display: flex;
+  width: min(100%, 410px);
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #CBD5E1;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.daily-roll .archived-roll-note strong {
+  color: #93C5FD;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+@media (max-width: 440px) {
+  .daily-roll .splash-title { font-size: clamp(23px, 7vw, 31px); }
+  .daily-roll .splash-subtitle { font-size: 12px; }
+  .daily-roll .splash-tags span { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily-roll .hero-stage.splash-ready::before,
+  .daily-roll .hero-stage.splash-ready::after,
+  .daily-roll .splash-live-dot,
+  .daily-roll .splash-title span,
+  .daily-roll .hero-stage.splash-ready .roll-button {
+    animation: none !important;
+  }
+}
