@@ -58,6 +58,28 @@ export const App: React.FC = () => {
     [initData, discoveries]
   );
 
+  const showSplash = Boolean(
+    initData && tab === 'roll' && !initData.hasRolledToday && !initData.clock.isHistorical
+  );
+
+  useEffect(() => {
+    if (!showSplash) return;
+
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousBodyHeight = document.body.style.height;
+
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    document.body.style.height = '100dvh';
+
+    return () => {
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.body.style.height = previousBodyHeight;
+    };
+  }, [showSplash]);
+
   const handleOfficialRollComplete = (
     roll: OfficialRollRecord,
     evaluated: EvaluatedRoll,
@@ -136,25 +158,7 @@ export const App: React.FC = () => {
     { id: 'community', label: 'Community' },
   ];
 
-  const showSplash = tab === 'roll' && !initData.hasRolledToday && !initData.clock.isHistorical;
 
-  useEffect(() => {
-    if (!showSplash) return;
-
-    const previousHtmlOverflow = document.documentElement.style.overflow;
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousBodyHeight = document.body.style.height;
-
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-    document.body.style.height = '100dvh';
-
-    return () => {
-      document.documentElement.style.overflow = previousHtmlOverflow;
-      document.body.style.overflow = previousBodyOverflow;
-      document.body.style.height = previousBodyHeight;
-    };
-  }, [showSplash]);
 
   return (
     <div
