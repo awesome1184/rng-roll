@@ -8,6 +8,20 @@ export interface UtcDayWindow {
   serverTime: string;
 }
 
+export function isUtcDateString(value: unknown): value is UtcDateString {
+  if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
+    return false;
+  }
+  const timestamp = Date.parse(`${value}T00:00:00.000Z`);
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
+}
+
+export function getPreviousUtcDate(utcDate: UtcDateString): UtcDateString {
+  const date = new Date(`${utcDate}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
+
 export function getUtcDayWindow(nowMs = Date.now()): UtcDayWindow {
   const now = new Date(nowMs);
   const utcDate = now.toISOString().slice(0, 10);
