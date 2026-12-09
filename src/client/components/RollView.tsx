@@ -5,6 +5,11 @@ import { BadgeIcon } from './BadgeIcons';
 import { classifyEpToRarity, getRarityTierById } from '../../shared/rarity';
 import { apiFetch } from '../staticDemoApi';
 
+const SPLASH_DIGIT_COLORS = [
+  '#E34B4B', '#E58A32', '#D6B52F', '#62A64C', '#27A89D',
+  '#3D86D8', '#6858C8', '#A34DB8', '#D64E83',
+];
+
 interface RollViewProps {
   utcDate: UtcDateString;
   isHistorical?: boolean;
@@ -485,9 +490,9 @@ export const RollView: React.FC<RollViewProps> = ({
         : 'Final digit tension...';
 
   return (
-    <div className="daily-roll" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div className={`daily-roll${isIdleUnrolled && !isHistorical ? ' daily-roll-splash' : ''}`} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* Context Strip */}
-      <div
+      <div className="daily-context-strip"
         style={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -578,6 +583,7 @@ export const RollView: React.FC<RollViewProps> = ({
         }}
       >
         <div
+          className="splash-stage-kicker"
           style={{
             fontSize: '11px',
             fontWeight: 700,
@@ -597,22 +603,8 @@ export const RollView: React.FC<RollViewProps> = ({
 
         {isIdleUnrolled && !isHistorical && (
           <div className="splash-copy">
-            <div className="splash-kicker">
-              <span className="splash-live-dot" aria-hidden="true" />
-              DAILY DROP <span className="splash-kicker-separator">/</span> ONE OFFICIAL ROLL
-            </div>
-            <h1 className="splash-title">
-              ONE NUMBER.
-              <span>A BILLION POSSIBILITIES.</span>
-            </h1>
-            <p className="splash-subtitle">
-              Find the rare patterns hiding inside a random nine-digit number. Every badge counts.
-            </p>
-            <div className="splash-tags" aria-label="Game features">
-              <span>1,260+ DISCOVERABLE BADGES</span>
-              <span>7 RARITY TIERS</span>
-              <span>0–999,999,999</span>
-            </div>
+            <h1 className="splash-hand-title">RNG Roll</h1>
+            <p className="splash-range-copy">roll a number from 0–999,999,999</p>
           </div>
         )}
 
@@ -645,9 +637,35 @@ export const RollView: React.FC<RollViewProps> = ({
                 );
               })}
           </div>
+        ) : isIdleUnrolled && !isHistorical ? (
+          <div className="splash-number-window" role="img" aria-label="Nine slowly rolling rainbow digits">
+            <div className="splash-number-row tabular-nums">
+              {Array.from({ length: 9 }, (_, idx) => (
+                <React.Fragment key={idx}>
+                  {idx > 0 && idx % 3 === 0 && (
+                    <span className="splash-number-comma" aria-hidden="true">,</span>
+                  )}
+                  <span className="splash-wheel" aria-hidden="true">
+                    <span
+                      className="splash-wheel-track"
+                      style={{
+                        color: SPLASH_DIGIT_COLORS[idx],
+                        animationDuration: `${6.2 + idx * 0.24}s`,
+                        animationDelay: `${-idx * 0.31}s`,
+                      }}
+                    >
+                      {Array.from({ length: 11 }, (_, digitIndex) => (
+                        <span key={digitIndex}>{digitIndex % 10}</span>
+                      ))}
+                    </span>
+                  </span>
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
         ) : (
           <div
-            className={isIdleUnrolled ? 'tabular-nums shining-number' : 'tabular-nums'}
+            className="result-number tabular-nums"
             style={{
               fontFamily: 'var(--font-mono)',
               fontSize: 'clamp(2rem, 8.5vw, 3.25rem)',
@@ -670,7 +688,6 @@ export const RollView: React.FC<RollViewProps> = ({
             {isIdleUnrolled ? (isHistorical ? 'NO ROLL' : '???,???,???') : displayDigits}
           </div>
         )}
-
         {phase === 'rolling' && (
           <>
             <div className="roll-stage-label" aria-live="polite">
@@ -691,20 +708,7 @@ export const RollView: React.FC<RollViewProps> = ({
           </>
         )}
 
-        {isIdleUnrolled && (
-          <div
-            style={{
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: 'var(--accent-soft)',
-              marginTop: '-6px',
-            }}
-          >
-            (CLICK TO ROLL)
-          </div>
-        )}
+
 
         {/* Live Rarity Pill & EP Counter during Revealing */}
         {phase === 'revealing' && activeEval && (
@@ -805,7 +809,7 @@ export const RollView: React.FC<RollViewProps> = ({
           ) : (
           <button
             type="button"
-            className="roll-button"
+            className="roll-button splash-roll-button"
             onClick={(e) => {
               e.stopPropagation();
               handleRoll();
@@ -829,7 +833,7 @@ export const RollView: React.FC<RollViewProps> = ({
               opacity: !authenticated ? 0.55 : 1,
             }}
           >
-            {authenticated ? 'ROLL THE DAILY NUMBER' : 'SIGN IN TO ROLL'}
+            <span className="splash-button-label">{authenticated ? 'Click to roll' : 'Sign in to roll'}</span>
           </button>
           )
         )}
@@ -862,7 +866,7 @@ export const RollView: React.FC<RollViewProps> = ({
 
       {/* Pre-roll Summary Cards */}
       {phase === 'idle' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px' }}>
+        <div className="pre-roll-summary" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px' }}>
           <div
             style={{
               background: 'var(--bg-surface)',
