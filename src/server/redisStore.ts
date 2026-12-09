@@ -11,11 +11,12 @@ import {
   UserStats,
   UtcDateString,
 } from '../shared/types';
-import { getBadgeById } from '../shared/badges';
+import { evaluateRoll, getBadgeById } from '../shared/badges';
 import { computeUpdatedStreak, getEffectiveStreak, getUtcDayWindow } from '../shared/utcClock';
 import { generateRollId } from './rng';
 
 const DAILY_STATS_TTL_BUFFER_SECONDS = 172_800; // 48h after UTC midnight so yesterday's summary always has data
+const DAILY_ROLL_RETENTION_DAYS = 365;
 
 const KEYS = {
   lock: (userId: string, utcDate: UtcDateString) => `rng:lock:${userId}:${utcDate}`,
@@ -72,9 +73,40 @@ export async function getTodayRoll(
   utcDate: UtcDateString
 ): Promise<OfficialRollRecord | null> {
   const raw = await redis.get(KEYS.dailyRoll(userId, utcDate));
-  if (!raw) return null;
+  if (raw) {
+    try {
+      return JSON.parse(raw) as OfficialRollRecord;
+    } catch {
+      // Fall through to the compact history archive if the full record is malformed.
+    }
+  }
+
+  // Older releases retained complete daily records for only 48 hours. Recent history
+  // provides enough data to reconstruct a read-only result for those older posts.
+  const historyRaw = await redis.get(KEYS.userHistory(userId));
+  if (!historyRaw) return null;
   try {
-    return JSON.parse(raw) as OfficialRollRecord;
+    const history = JSON.parse(historyRaw) as UserStats['recentHistory'];
+    if (!Array.isArray(history)) return null;
+    const historyEntry = history.find((entry) => entry.utcDate === utcDate);
+    if (!historyEntry || !Number.isSafeInteger(historyEntry.value)) return null;
+
+    const evaluated = evaluateRoll(historyEntry.value);
+    return {
+      rollId: `history:${userId}:${utcDate}`,
+      utcDate,
+      rolledAt: `${utcDate}T12:00:00.000Z`,
+      value: historyEntry.value,
+      formatted: historyEntry.formatted || evaluated.formatted,
+      totalEp: Number.isFinite(historyEntry.totalEp) ? historyEntry.totalEp : evaluated.totalEp,
+      rarityId: historyEntry.rarityId || evaluated.rarity.id,
+      badgeIds: evaluated.matchedBadges.map((match) => match.badge.id),
+      epAwardingBadgeIds: evaluated.matchedBadges
+        .filter((match) => match.awardsEp)
+        .map((match) => match.badge.id),
+      newlyDiscoveredBadgeIds: [],
+      shared: false,
+    };
   } catch {
     return null;
   }
@@ -289,12 +321,14 @@ export async function commitOfficialRoll(
 
     const dailyTtlSeconds = clock.secondsUntilReset + DAILY_STATS_TTL_BUFFER_SECONDS;
     const dailyTtlDate = new Date(nowMs + (clock.secondsUntilReset + 86_400) * 1000);
+    const rollRetentionDate = new Date(nowMs + DAILY_ROLL_RETENTION_DAYS * 86_400_000);
 
-    // Commit daily roll and lock inside a watched transaction
+    // Keep individual roll records available to their dated Reddit posts for one year.
+    // Daily aggregate stats and concurrency locks still use the shorter cleanup window.
     const txn = await redis.watch(lockKey);
     await txn.multi();
     await txn.set(KEYS.dailyRoll(userId, clock.utcDate), JSON.stringify(record), {
-      expiration: dailyTtlDate,
+      expiration: rollRetentionDate,
     });
     await txn.set(lockKey, `committed:${rollId}`, { expiration: dailyTtlDate });
     const execResult = await txn.exec();
@@ -552,10 +586,11 @@ export async function markDailyRollShared(
   utcDate: UtcDateString
 ): Promise<boolean> {
   const clock = getUtcDayWindow();
-  const ttlDate = new Date(Date.now() + (clock.secondsUntilReset + 86_400) * 1000);
+  const shareLockTtlDate = new Date(Date.now() + (clock.secondsUntilReset + 86_400) * 1000);
+  const rollRetentionDate = new Date(Date.now() + DAILY_ROLL_RETENTION_DAYS * 86_400_000);
   const key = KEYS.shareLock(userId, utcDate);
   const token = `shared:${generateRollId()}`;
-  await redis.set(key, token, { nx: true, expiration: ttlDate });
+  await redis.set(key, token, { nx: true, expiration: shareLockTtlDate });
   const check = await redis.get(key);
   if (check !== token) return false;
 
@@ -563,7 +598,7 @@ export async function markDailyRollShared(
   if (roll) {
     roll.shared = true;
     await redis.set(KEYS.dailyRoll(userId, utcDate), JSON.stringify(roll), {
-      expiration: ttlDate,
+      expiration: rollRetentionDate,
     });
   }
   return true;
@@ -573,14 +608,13 @@ export async function unmarkDailyRollShared(
   userId: string,
   utcDate: UtcDateString
 ): Promise<void> {
-  const clock = getUtcDayWindow();
-  const ttlDate = new Date(Date.now() + (clock.secondsUntilReset + 86_400) * 1000);
+  const rollRetentionDate = new Date(Date.now() + DAILY_ROLL_RETENTION_DAYS * 86_400_000);
   await redis.del(KEYS.shareLock(userId, utcDate));
   const roll = await getTodayRoll(userId, utcDate);
   if (roll && roll.shared) {
     roll.shared = false;
     await redis.set(KEYS.dailyRoll(userId, utcDate), JSON.stringify(roll), {
-      expiration: ttlDate,
+      expiration: rollRetentionDate,
     });
   }
 }
