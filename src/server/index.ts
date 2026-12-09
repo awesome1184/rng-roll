@@ -1,7 +1,7 @@
 import express from 'express';
 import { createServer, context, getServerPort, reddit, redis } from '@devvit/web/server';
 import { evaluateRoll, ALL_BADGES } from '../shared/badges';
-import { getUtcDayWindow } from '../shared/utcClock';
+import { getPreviousUtcDate, getUtcDayWindow, isUtcDateString } from '../shared/utcClock';
 import { generateRollId, generateUnbiasedRoll } from './rng';
 import {
   cacheUserMeta,
@@ -37,10 +37,24 @@ async function resolveIdentity(): Promise<{
   }
 }
 
+function getPostDayWindow(nowMs = Date.now()) {
+  const liveClock = getUtcDayWindow(nowMs);
+  const rawPostDate = context.postData?.utcDate;
+  const postUtcDate = isUtcDateString(rawPostDate) ? rawPostDate : liveClock.utcDate;
+  const postClock = getUtcDayWindow(Date.parse(`${postUtcDate}T12:00:00.000Z`));
+
+  return {
+    ...liveClock,
+    utcDate: postUtcDate,
+    yesterdayUtcDate: postClock.yesterdayUtcDate,
+    isHistorical: postUtcDate !== liveClock.utcDate,
+  };
+}
+
 app.get('/api/init', async (_req, res) => {
   try {
     const identity = await resolveIdentity();
-    const clock = getUtcDayWindow();
+    const clock = getPostDayWindow();
 
     if (!identity.authenticated) {
       res.json({
@@ -111,7 +125,19 @@ app.post('/api/roll', async (_req, res) => {
     }
 
     const nowMs = Date.now();
-    const clock = getUtcDayWindow(nowMs);
+    const liveClock = getUtcDayWindow(nowMs);
+    const postClock = getPostDayWindow(nowMs);
+    if (postClock.isHistorical) {
+      res.status(409).json({
+        ok: false,
+        error: {
+          code: 'DAILY_POST_ARCHIVED',
+          message: 'This daily post is read-only. Open the current Daily Roll post to make today’s roll.',
+        },
+      });
+      return;
+    }
+    const clock = liveClock;
     const rollValue = generateUnbiasedRoll();
     const rollId = generateRollId();
     const evaluated = evaluateRoll(rollValue);
@@ -212,7 +238,7 @@ app.get('/api/stats', async (_req, res) => {
       });
       return;
     }
-    const clock = getUtcDayWindow();
+    const clock = getPostDayWindow();
     const stats = await getUserStats(identity.userId, clock.utcDate, clock.yesterdayUtcDate);
     res.json({ ok: true, stats });
     return;
@@ -229,7 +255,7 @@ app.get('/api/stats', async (_req, res) => {
 app.get('/api/leaderboard', async (req, res) => {
   try {
     const identity = await resolveIdentity();
-    const clock = getUtcDayWindow();
+    const clock = getPostDayWindow();
     const rawMetric = String(req.query.metric || 'ep');
     const metric: LeaderboardMetric = (['ep', 'rarest', 'badges', 'new_disc'] as const).includes(
       rawMetric as LeaderboardMetric
@@ -258,7 +284,7 @@ app.get('/api/leaderboard', async (req, res) => {
 
 app.get('/api/community', async (_req, res) => {
   try {
-    const clock = getUtcDayWindow();
+    const clock = getPostDayWindow();
     const overview = await getCommunityOverview(clock.utcDate);
     res.json({ ok: true, overview });
     return;
@@ -284,7 +310,7 @@ app.post('/api/share', async (req, res) => {
       return;
     }
 
-    const clock = getUtcDayWindow();
+    const clock = getPostDayWindow();
     const todayRoll = await getTodayRoll(identity.userId, clock.utcDate);
     if (!todayRoll) {
       res.status(400).json({
@@ -364,7 +390,7 @@ app.post('/api/share-post', async (req, res) => {
       return;
     }
 
-    const clock = getUtcDayWindow();
+    const clock = getPostDayWindow();
     const todayRoll = await getTodayRoll(identity.userId, clock.utcDate);
     if (!todayRoll) {
       res.status(400).json({
@@ -492,19 +518,33 @@ async function createDailyRollPost(
     }
   }
 
+  const yesterdayUtcDate = getPreviousUtcDate(utcDate);
+  let yesterdayRecordEp = 0;
+  try {
+    const yesterdayLeaderboard = await getDailyLeaderboard(yesterdayUtcDate, 'ep', undefined, 1);
+    const previousBest = yesterdayLeaderboard.entries[0]?.value ?? 0;
+    yesterdayRecordEp = Number.isFinite(previousBest) ? Math.max(0, Math.trunc(previousBest)) : 0;
+  } catch (recordErr) {
+    console.warn('Yesterday’s EP record unavailable; using 0 in daily title:', recordErr);
+  }
+
+  const title = `# [Daily Roll] ${utcDate}  —  Can you beat yesterday's record of ${yesterdayRecordEp.toLocaleString('en-US')} EP?`;
+
   let post: Awaited<ReturnType<typeof reddit.submitCustomPost>>;
   try {
     post = await reddit.submitCustomPost({
       subredditName,
-      title: `[Daily Roll] ${utcDate} UTC — >???,???,???< (CLICK TO ROLL)`,
+      title,
       entry: 'default',
       postData: {
         utcDate,
+        yesterdayUtcDate,
+        yesterdayRecordEp,
         heroPrompt: '???,???,???',
-        cta: 'CLICK TO ROLL',
+        cta: 'ROLL THE DAILY NUMBER',
       },
       textFallback: {
-        text: `Official ${utcDate} UTC RNG Roll daily thread (0–999,999,999). Open on Reddit to roll and discover badges.`,
+        text: `Official ${utcDate} UTC RNG Roll daily thread (0–999,999,999). Can you beat yesterday's record of ${yesterdayRecordEp.toLocaleString('en-US')} EP? Open on Reddit to roll and discover badges.`,
       },
     });
   } catch (err) {
@@ -532,7 +572,8 @@ async function createDailyRollPost(
         text: [
           `**RNG Roll — ${utcDate} UTC Official Daily Thread**`,
           ``,
-          `* Tap **CLICK TO ROLL** above to draw your 1 daily integer between \`0\` and \`999,999,999\`.`,
+          `* Yesterday's top result: **${yesterdayRecordEp.toLocaleString('en-US')} EP**. Can you beat it?`,
+          `* Tap **ROLL THE DAILY NUMBER** above to draw your 1 daily integer between \`0\` and \`999,999,999\`.`,
           `* **1,260+ badges** — every matched badge awards full EP.`,
           `* Use **Share to Reddit** after rolling to post your result here!`,
         ].join('\n'),
