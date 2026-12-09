@@ -559,7 +559,8 @@ export const RollView: React.FC<RollViewProps> = ({
       {/* Hero Number Stage */}
       <div
         onClick={() => {
-          if (phase === 'idle' && canRoll) {
+          // On the first-run splash, only the explicit button rolls the number.
+          if (phase === 'idle' && canRoll && !isIdleUnrolled) {
             handleRoll();
           }
         }}
@@ -603,7 +604,7 @@ export const RollView: React.FC<RollViewProps> = ({
 
         {isIdleUnrolled && !isHistorical && (
           <div className="splash-copy">
-            <h1 className="splash-hand-title">RNG Roll</h1>
+            <h1 className="splash-brand-title">RNG Roll</h1>
             <p className="splash-range-copy">roll a number from 0–999,999,999</p>
           </div>
         )}
