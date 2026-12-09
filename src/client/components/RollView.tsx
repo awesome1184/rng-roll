@@ -7,6 +7,7 @@ import { apiFetch } from '../staticDemoApi';
 
 interface RollViewProps {
   utcDate: UtcDateString;
+  isHistorical?: boolean;
   nextResetAt: string;
   authenticated: boolean;
   hasRolledToday: boolean;
@@ -60,6 +61,7 @@ function hexWithAlpha(hex: string, alpha: number): string {
 
 export const RollView: React.FC<RollViewProps> = ({
   utcDate,
+  isHistorical = false,
   nextResetAt,
   authenticated,
   hasRolledToday,
@@ -462,6 +464,7 @@ export const RollView: React.FC<RollViewProps> = ({
     : {};
   const heroStageClass = [
     'hero-stage',
+    phase === 'idle' && displayDigits === '000,000,000' && !isHistorical ? 'splash-ready' : '',
     displayRarity ? 'rarity-border-persistent' : '',
     phase === 'revealing' ? 'number-flash' : '',
     displayRarity?.id === 'mythic'
@@ -473,7 +476,7 @@ export const RollView: React.FC<RollViewProps> = ({
     .filter(Boolean)
     .join(' ');
   const isIdleUnrolled = phase === 'idle' && displayDigits === '000,000,000';
-  const canRoll = authenticated && !isSubmitting;
+  const canRoll = authenticated && !isSubmitting && !isHistorical;
   const rollingStageLabel =
     rollProgress < 0.18 && lockedDigitCount === 0
       ? 'Scanning 1,000,000,000 possibilities...'
@@ -585,10 +588,33 @@ export const RollView: React.FC<RollViewProps> = ({
         >
           {phase === 'rolling'
               ? 'Generating 0 – 999,999,999...'
-              : hasRolledToday
-                ? 'Official Daily Result'
-                : 'Ready for Today’s Official Roll'}
+              : isHistorical
+                ? 'Archived Daily Roll'
+                : hasRolledToday
+                  ? 'Official Daily Result'
+                  : 'Today’s Daily Challenge'}
         </div>
+
+        {isIdleUnrolled && !isHistorical && (
+          <div className="splash-copy">
+            <div className="splash-kicker">
+              <span className="splash-live-dot" aria-hidden="true" />
+              DAILY DROP <span className="splash-kicker-separator">/</span> ONE OFFICIAL ROLL
+            </div>
+            <h1 className="splash-title">
+              ONE NUMBER.
+              <span>A BILLION POSSIBILITIES.</span>
+            </h1>
+            <p className="splash-subtitle">
+              Find the rare patterns hiding inside a random nine-digit number. Every badge counts.
+            </p>
+            <div className="splash-tags" aria-label="Game features">
+              <span>1,260+ DISCOVERABLE BADGES</span>
+              <span>7 RARITY TIERS</span>
+              <span>0–999,999,999</span>
+            </div>
+          </div>
+        )}
 
         {phase === 'rolling' ? (
           <div className="digit-slots-row tabular-nums" aria-label={displayDigits}>
@@ -641,7 +667,7 @@ export const RollView: React.FC<RollViewProps> = ({
               lineHeight: 1.1,
             }}
           >
-            {isIdleUnrolled ? '???,???,???' : displayDigits}
+            {isIdleUnrolled ? (isHistorical ? 'NO ROLL' : '???,???,???') : displayDigits}
           </div>
         )}
 
@@ -767,6 +793,16 @@ export const RollView: React.FC<RollViewProps> = ({
 
         {/* Primary CTA or Skip */}
         {phase === 'idle' && (
+          isHistorical ? (
+            <div className="archived-roll-note" role="status">
+              <strong>ARCHIVED · READ ONLY</strong>
+              <span>
+                {hasRolledToday
+                  ? 'Your recorded result for this date is preserved above.'
+                  : 'No official roll was recorded for your account on this date.'}
+              </span>
+            </div>
+          ) : (
           <button
             type="button"
             className="roll-button"
@@ -793,8 +829,9 @@ export const RollView: React.FC<RollViewProps> = ({
               opacity: !authenticated ? 0.55 : 1,
             }}
           >
-            {authenticated ? 'Roll Daily Number' : 'Sign In to Roll Daily'}
+            {authenticated ? 'ROLL THE DAILY NUMBER' : 'SIGN IN TO ROLL'}
           </button>
+          )
         )}
 
 
@@ -1118,17 +1155,19 @@ export const RollView: React.FC<RollViewProps> = ({
         </div>
       )}
 
-      {/* Reset Countdown Footer */}
-      <div
-        className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`}
-        style={{
-          textAlign: 'center',
-          fontSize: '12px',
-          color: 'var(--text-muted)',
-        }}
-      >
-        Next Official Daily Roll in {countdown} (00:00 UTC)
-      </div>
+      {/* Archived posts retain their original day and do not show today's reset countdown. */}
+      {!isHistorical && (
+        <div
+          className={`tabular-nums ${showResultStage ? 'number-radiant' : ''}`}
+          style={{
+            textAlign: 'center',
+            fontSize: '12px',
+            color: 'var(--text-muted)',
+          }}
+        >
+          Next Official Daily Roll in {countdown} (00:00 UTC)
+        </div>
+      )}
     </div>
   );
 };
