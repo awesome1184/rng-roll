@@ -497,24 +497,38 @@ async function createDailyRollPost(
   if (!force) {
     const existingId = await redis.get(idKey);
     if (existingId) {
-      return {
-        created: false,
-        postId: existingId,
-        postUrl: `https://reddit.com/r/${subredditName}/comments/${existingId.replace(/^t3_/, '')}`,
-      };
+      const existingPost = await reddit.getPostById(existingId as `t3_${string}`);
+      if (!existingPost.removed) {
+        return {
+          created: false,
+          postId: existingId,
+          postUrl: existingPost.url ?? `https://reddit.com/r/${subredditName}/comments/${existingId.replace(/^t3_/, '')}`,
+        };
+      }
+      console.warn(`RNG Roll: cached daily post ${existingId} for ${utcDate} was removed; recreating it.`);
+      await redis.del(idKey);
+      await redis.del(lockKey);
     }
     token = `post:${generateRollId()}`;
     await redis.set(lockKey, token, { nx: true, expiration: new Date(Date.now() + 30_000) });
     const owner = await redis.get(lockKey);
     if (owner !== token) {
-      const winnerId = await redis.get(idKey);
-      return {
-        created: false,
-        postId: winnerId ?? undefined,
-        postUrl: winnerId
-          ? `https://reddit.com/r/${subredditName}/comments/${winnerId.replace(/^t3_/, '')}`
-          : undefined,
-      };
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const winnerId = await redis.get(idKey);
+        if (winnerId) {
+          const winnerPost = await reddit.getPostById(winnerId as `t3_${string}`);
+          if (!winnerPost.removed) {
+            return {
+              created: false,
+              postId: winnerId,
+              postUrl: winnerPost.url ?? `https://reddit.com/r/${subredditName}/comments/${winnerId.replace(/^t3_/, '')}`,
+            };
+          }
+          await redis.del(idKey);
+        }
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+      throw new Error(`Daily post lock for ${utcDate} was held, but no live post appeared.`);
     }
   }
 
@@ -619,13 +633,11 @@ app.post('/internal/menu/create-post', async (_req, res) => {
 app.post('/internal/triggers/app-install', async (_req, res) => {
   try {
     const subredditName = context.subredditName;
-    if (!subredditName) {
-      res.json({ ok: true, skipped: 'no_subreddit' });
-      return;
-    }
+    if (!subredditName) throw new Error('Missing subredditName in app-install trigger context.');
     const clock = getUtcDayWindow();
     const result = await createDailyRollPost(subredditName, clock.utcDate, false);
-    res.json({ ok: true, ...result });
+    console.info(`RNG Roll install trigger: ${result.created ? 'created' : 'verified'} ${result.postId ?? 'no post id'} for ${clock.utcDate} in r/${subredditName}`);
+    res.json({ ok: true, utcDate: clock.utcDate, ...result });
     return;
   } catch (err) {
     console.error('App install daily post error:', err);
@@ -634,13 +646,26 @@ app.post('/internal/triggers/app-install', async (_req, res) => {
   }
 });
 
+app.post('/internal/triggers/app-upgrade', async (_req, res) => {
+  try {
+    const subredditName = context.subredditName;
+    if (!subredditName) throw new Error('Missing subredditName in app-upgrade trigger context.');
+    const clock = getUtcDayWindow();
+    const result = await createDailyRollPost(subredditName, clock.utcDate, false);
+    console.info(`RNG Roll upgrade trigger: ${result.created ? 'created' : 'verified'} ${result.postId ?? 'no post id'} for ${clock.utcDate} in r/${subredditName}`);
+    res.json({ ok: true, utcDate: clock.utcDate, ...result });
+    return;
+  } catch (err) {
+    console.error('App upgrade daily post error:', err);
+    res.status(500).json({ ok: false, message: err instanceof Error ? err.message : String(err) });
+    return;
+  }
+});
+
 app.post('/internal/scheduler/daily-summary', async (_req, res) => {
   try {
     const subredditName = context.subredditName;
-    if (!subredditName) {
-      res.json({ ok: true, skipped: 'no_subreddit' });
-      return;
-    }
+    if (!subredditName) throw new Error('Missing subredditName in daily scheduler context.');
     const clock = getUtcDayWindow();
 
     // Post yesterday's top roll recap if yesterday's daily post exists
@@ -663,11 +688,13 @@ app.post('/internal/scheduler/daily-summary', async (_req, res) => {
     }
 
     const result = await createDailyRollPost(subredditName, clock.utcDate, false);
-    res.json({ ok: true, utcDate: clock.utcDate, ...result });
+    console.info(`RNG Roll scheduler completed: ${result.created ? 'created' : 'verified'} ${result.postId ?? 'no post id'} for ${clock.utcDate} in r/${subredditName}`);
+    res.status(200).json({ status: 'ok', utcDate: clock.utcDate, ...result });
     return;
   } catch (err) {
-    console.error('Daily scheduler error:', err);
-    res.status(500).json({ ok: false });
+    const message = err instanceof Error ? err.message : String(err);
+    console.error('Daily scheduler error:', message);
+    res.status(500).json({ status: 'error', message });
     return;
   }
 });
